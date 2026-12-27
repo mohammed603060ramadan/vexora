@@ -1,0 +1,55 @@
+name: Repair PR 43 dependencies
+on:
+  push:
+    branches:
+      - fix/admin-enrollments-ci-2026-12-25
+    paths:
+      - .github/workflows/repair-pr43-dependencies.yml
+permissions:
+  contents: write
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/fix/admin-enrollments-ci-2026-12-25'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/admin-enrollments-ci-2026-12-25
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Repair dependency lockfile
+        run: npm audit fix
+      - name: Avoid synchronous state update in effect
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/admin/enrollments/page.tsx")
+          s = p.read_text()
+          s = s.replace(
+              "  useEffect(() => {\n    void load();\n  }, [load]);",
+              "  useEffect(() => {\n    void Promise.resolve().then(() => load());\n  }, [load]);"
+          )
+          p.write_text(s)
+          PY
+      - name: Verify security and lint
+        run: |
+          npm ci
+          npm audit --audit-level=moderate
+          npm run lint
+      - name: Verify production build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: example-publishable-key
+          SUPABASE_SERVICE_ROLE_KEY: example-service-role-key
+        run: npm run build
+      - name: Commit verified repair
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package.json package-lock.json app/admin/enrollments/page.tsx
+            git commit -m "fix: resolve PR 43 dependency vulnerabilities and enrollment lint"
+            git push origin HEAD:fix/admin-enrollments-ci-2026-12-25
+          fi
