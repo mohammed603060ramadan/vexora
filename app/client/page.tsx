@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 /* =========================================================
    TYPES
@@ -103,12 +104,12 @@ const navItems: {
 }[] = [
   {
     id: "overview",
-    label: "Overview",
+    label: t("overview"),
     description: "Command center",
   },
   {
     id: "projects",
-    label: "Projects",
+    label: t("projects"),
     description: "Delivery & progress",
   },
   {
@@ -118,7 +119,7 @@ const navItems: {
   },
   {
     id: "tasks",
-    label: "Tasks",
+    label: t("tasks"),
     description: "Work & deadlines",
   },
   {
@@ -589,6 +590,7 @@ function AnalyticsCard({
 ========================================================= */
 
 export default function ClientPage() {
+  const { t } = useLanguage();
   const router = useRouter();
 
   const [user, setUser] = useState<User | null>(null);
@@ -1610,7 +1612,7 @@ export default function ClientPage() {
                         ? "..."
                         : projects.length
                     }
-                    description="Projects currently linked to your client record."
+                    description={t("clientProjectsDesc")}
                     icon="projects"
                     accent="blue"
                   />
@@ -2164,8 +2166,8 @@ export default function ClientPage() {
             <div className="view-enter">
               <SectionTitle
                 eyebrow="DELIVERY & PROGRESS"
-                title="My Projects"
-                description="Projects currently associated with your VEXORA client record. All values below are loaded directly from the workspace database."
+                title={t("myProjects")}
+                description={t("clientProjectsDesc")}
               />
 
               <div className="analytics-grid">
