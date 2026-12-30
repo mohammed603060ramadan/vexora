@@ -5,9 +5,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 export default function AccountSecurityPage() {
   const router = useRouter();
+  const { t } = useLanguage();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -52,12 +54,12 @@ export default function AccountSecurityPage() {
     setSuccess(false);
 
     if (password.length < 8) {
-      setMessage("The new password must contain at least 8 characters.");
+      setMessage(t("passwordMin"));
       return;
     }
 
     if (password !== confirmPassword) {
-      setMessage("The passwords do not match.");
+      setMessage(t("passwordMismatch"));
       return;
     }
 
@@ -73,12 +75,12 @@ export default function AccountSecurityPage() {
       setPassword("");
       setConfirmPassword("");
       setSuccess(true);
-      setMessage("Your password has been changed successfully.");
+      setMessage(t("passwordChanged"));
     } catch (error) {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Unable to update your password. Please try again."
+          : t("passwordUpdateFailed")
       );
     } finally {
       setLoading(false);
@@ -89,7 +91,7 @@ export default function AccountSecurityPage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 text-white">
         <p className="text-sm text-slate-400">
-          Checking your account...
+          {t("checkingAccount")}
         </p>
       </main>
     );
@@ -106,16 +108,16 @@ export default function AccountSecurityPage() {
         </Link>
 
         <h1 className="mt-8 text-3xl font-bold">
-          Account security
+          {t("accountSecurity")}
         </h1>
 
         <p className="mt-3 text-sm leading-6 text-slate-400">
-          Change your password to help keep your account secure.
+          {t("changePasswordHelp")}
         </p>
 
         <div className="mt-6 rounded-lg border border-white/10 bg-slate-900 p-4">
           <p className="text-xs uppercase tracking-wider text-slate-500">
-            Signed in as
+            {t("signedInAs")}
           </p>
           <p className="mt-1 break-all text-sm text-slate-200">
             {email}
@@ -128,7 +130,7 @@ export default function AccountSecurityPage() {
               htmlFor="newPassword"
               className="mb-2 block text-sm text-slate-300"
             >
-              New password
+              {t("newPassword")}
             </label>
 
             <input
@@ -140,7 +142,7 @@ export default function AccountSecurityPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="w-full rounded-lg border border-white/10 bg-slate-900 px-4 py-3 outline-none focus:border-cyan-400"
-              placeholder="At least 8 characters"
+              placeholder="{t("atLeast8")}"
             />
           </div>
 
@@ -149,7 +151,7 @@ export default function AccountSecurityPage() {
               htmlFor="confirmPassword"
               className="mb-2 block text-sm text-slate-300"
             >
-              Confirm new password
+              {t("confirmNewPassword")}
             </label>
 
             <input
@@ -163,7 +165,7 @@ export default function AccountSecurityPage() {
                 setConfirmPassword(event.target.value)
               }
               className="w-full rounded-lg border border-white/10 bg-slate-900 px-4 py-3 outline-none focus:border-cyan-400"
-              placeholder="Enter the new password again"
+              placeholder="{t("enterPasswordAgain")}"
             />
           </div>
 
@@ -186,7 +188,7 @@ export default function AccountSecurityPage() {
             disabled={loading}
             className="w-full rounded-lg bg-cyan-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loading ? "Updating..." : "Update password"}
+            {loading ? t("updating") : t("updatePassword")}
           </button>
         </form>
 
@@ -195,14 +197,14 @@ export default function AccountSecurityPage() {
             href="/student"
             className="text-slate-400 hover:text-white"
           >
-            Student portal
+            {t("studentPortal")}
           </Link>
 
           <Link
             href="/client"
             className="text-slate-400 hover:text-white"
           >
-            Client portal
+            {t("clientPortal")}
           </Link>
 
           <Link
