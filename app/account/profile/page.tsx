@@ -4,11 +4,13 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type AccountType = "student" | "client";
 type Activity = { id: string; title: string; description: string | null; created_at: string; activity_type: string };
 
 export default function AccountProfilePage() {
+  const { t } = useLanguage();
   const router = useRouter();
   const [accountType, setAccountType] = useState<AccountType>("client");
   const [fullName, setFullName] = useState("");
@@ -116,7 +118,7 @@ export default function AccountProfilePage() {
     <main className="min-h-screen bg-[#060b14] px-4 py-10 text-white">
       <div className="mx-auto max-w-5xl">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div><Link href={accountType === "student" ? "/student" : "/client"} className="text-sm text-cyan-300 hover:text-white">← Back to {accountType === "student" ? "Student Space" : "Client Portal"}</Link><p className="mt-4 text-xs font-bold uppercase tracking-[.28em] text-cyan-400">VEXORA / ACCOUNT CENTER</p><h1 className="mt-2 text-3xl font-semibold tracking-tight">Profile & Security</h1><p className="mt-2 text-sm text-slate-400">Manage your identity, credentials and account activity.</p></div>
+          <div><Link href={accountType === "student" ? "/student" : "/client"} className="text-sm text-cyan-300 hover:text-white">← Back to {accountType === "student" ? t("backStudent") : t("backClient")}</Link><p className="mt-4 text-xs font-bold uppercase tracking-[.28em] text-cyan-400">{t("accountCenter")}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight">{t("profileSecurity")}</h1><p className="mt-2 text-sm text-slate-400">{t("manageIdentity")}</p></div>
           <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-200">{accountType} account</span>
         </header>
         {(error || notice) && <div role="status" className={`mb-5 rounded-xl border px-4 py-3 text-sm ${error ? "border-rose-400/30 bg-rose-400/10 text-rose-200" : "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"}`}>{error || notice}</div>}
@@ -137,7 +139,7 @@ export default function AccountProfilePage() {
               <label className="block text-sm text-slate-300">Confirm new password<input type="password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" minLength={8} required className="mt-2 w-full rounded-xl border border-white/10 bg-[#080f1b] px-4 py-3 outline-none focus:border-cyan-300" /></label>
               <button disabled={passwordBusy} className="rounded-xl border border-cyan-300/40 bg-cyan-300/10 px-5 py-3 text-sm font-semibold text-cyan-100 hover:bg-cyan-300/20 disabled:opacity-50">{passwordBusy ? "Updating…" : "Change password"}</button>
             </form>
-            <div className="mt-8 border-t border-white/10 pt-5"><button onClick={()=>void signOut()} disabled={signingOut} className="w-full rounded-xl border border-rose-400/30 bg-rose-400/[.07] px-4 py-3 text-sm font-semibold text-rose-200 hover:bg-rose-400/15 disabled:opacity-50">{signingOut ? "Signing out…" : "Sign out of VEXORA"}</button><p className="mt-2 text-xs text-slate-500">Your session will end on this device.</p></div>
+            <div className="mt-8 border-t border-white/10 pt-5"><button onClick={()=>void signOut()} disabled={signingOut} className="w-full rounded-xl border border-rose-400/30 bg-rose-400/[.07] px-4 py-3 text-sm font-semibold text-rose-200 hover:bg-rose-400/15 disabled:opacity-50">{signingOut ? t("signingOut") : t("signOut")}</button><p className="mt-2 text-xs text-slate-500">{t("sessionEnds")}</p></div>
           </section>
         </div>
         <section className="mt-6 rounded-2xl border border-white/10 bg-[#0c1523] p-6">
