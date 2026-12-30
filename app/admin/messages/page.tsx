@@ -494,7 +494,7 @@ export default function AdminMessagesPage() {
                         <span
                           className={`rounded-full border px-2.5 py-1 text-[10px] font-medium ${statusStyles[message.status]}`}
                         >
-                          {message.status}
+                          {t(`inboxStatus_${message.status.toLowerCase()}`)}
                         </span>
                         <span
                           className={`text-[11px] ${priorityStyles[message.priority]}`}
@@ -612,7 +612,7 @@ export default function AdminMessagesPage() {
                 <span
                   className={`rounded-full border px-3 py-1 text-xs ${statusStyles[selectedMessage.status]}`}
                 >
-                  {selectedMessage.status}
+                  {t(`inboxStatus_${selectedMessage.status.toLowerCase()}`)}
                 </span>
                 <span
                   className={`rounded-full border border-white/10 px-3 py-1 text-xs ${priorityStyles[selectedMessage.priority]}`}
