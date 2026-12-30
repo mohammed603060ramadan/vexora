@@ -633,6 +633,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "eventStatus_published": "منشور",
     "eventStatus_completed": "مكتمل",
     "eventStatus_cancelled": "ملغى",
+    "eventDateNotSet": "لم يُحدد التاريخ",
+    "eventTitlePlaceholder": "مثال: قمة VEXORA للأمن السيبراني",
+    "eventLocationPlaceholder": "عبر الإنترنت / مكان الفعالية",
+    "eventUrlPlaceholder": "https://...",
+    "eventDescriptionPlaceholder": "اكتب وصف الفعالية والجمهور والموضوعات الرئيسية.",
   },
   "en": {
     "language": "Language",
@@ -1263,6 +1268,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "eventStatus_published": "Published",
     "eventStatus_completed": "Completed",
     "eventStatus_cancelled": "Cancelled",
+    "eventDateNotSet": "Date not set",
+    "eventTitlePlaceholder": "e.g. VEXORA Cybersecurity Summit",
+    "eventLocationPlaceholder": "Online / venue",
+    "eventUrlPlaceholder": "https://...",
+    "eventDescriptionPlaceholder": "Describe the event, audience and key topics.",
   },
   "fr": {
     "language": "Langue",
@@ -1893,6 +1903,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "eventStatus_published": "Publié",
     "eventStatus_completed": "Terminé",
     "eventStatus_cancelled": "Annulé",
+    "eventDateNotSet": "Date non définie",
+    "eventTitlePlaceholder": "Ex. : sommet VEXORA sur la cybersécurité",
+    "eventLocationPlaceholder": "En ligne / lieu",
+    "eventUrlPlaceholder": "https://...",
+    "eventDescriptionPlaceholder": "Décrivez l’événement, le public et les sujets principaux.",
   },
   "de": {
     "language": "Sprache",
@@ -2523,6 +2538,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "eventStatus_published": "Veröffentlicht",
     "eventStatus_completed": "Abgeschlossen",
     "eventStatus_cancelled": "Abgesagt",
+    "eventDateNotSet": "Datum nicht festgelegt",
+    "eventTitlePlaceholder": "z. B. VEXORA Cybersecurity Summit",
+    "eventLocationPlaceholder": "Online / Veranstaltungsort",
+    "eventUrlPlaceholder": "https://...",
+    "eventDescriptionPlaceholder": "Beschreiben Sie die Veranstaltung, Zielgruppe und Hauptthemen.",
   },
   "es": {
     "language": "Idioma",
@@ -3138,6 +3158,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "eventStatus_published": "Publicado",
     "eventStatus_completed": "Completado",
     "eventStatus_cancelled": "Cancelado",
+    "eventDateNotSet": "Fecha no establecida",
+    "eventTitlePlaceholder": "p. ej., Cumbre de ciberseguridad VEXORA",
+    "eventLocationPlaceholder": "En línea / lugar",
+    "eventUrlPlaceholder": "https://...",
+    "eventDescriptionPlaceholder": "Describe el evento, el público y los temas principales.",
   }
 };
 type LanguageContextValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: string) => string };
