@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import { TranslatedText } from "@/components/i18n/translated-text";
 import { createClient } from "@/lib/supabase/server";
 
 type Quotation = {
@@ -90,30 +91,30 @@ export default async function QuotationsPage() {
           href="/admin"
           className="text-sm text-blue-400 transition hover:text-blue-300"
         >
-          ← Back to dashboard
+          ← <TranslatedText k="quoteBackDashboard" />
         </Link>
 
         <header className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
-              Sales & Finance
+              <TranslatedText k="quoteWorkspace" />
             </p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
               Quotations
             </h1>
             <p className="mt-2 text-sm text-slate-400">
-              Review customer quotations and their current status.
+              <TranslatedText k="quoteIntro" />
             </p>
           </div>
         </header>
 
         <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
-            { label: "Total quotations", value: String(total) },
-            { label: "Accepted", value: String(accepted) },
-            { label: "Awaiting response", value: String(pending) },
+            { label: "quoteTotal", value: String(total) },
+            { label: "quoteAccepted", value: String(accepted) },
+            { label: "quoteAwaiting", value: String(pending) },
             {
-              label: "Combined value",
+              label: "quoteCombinedValue",
               value: formatAmount(totalValue, "EGP"),
             },
           ].map((item) => (
@@ -121,7 +122,7 @@ export default async function QuotationsPage() {
               key={item.label}
               className="rounded-2xl border border-white/10 bg-[#0d121b] p-5"
             >
-              <p className="text-sm text-slate-400">{item.label}</p>
+              <p className="text-sm text-slate-400"><TranslatedText k={item.label} /></p>
               <p className="mt-3 break-words text-2xl font-semibold">
                 {item.value}
               </p>
@@ -131,26 +132,26 @@ export default async function QuotationsPage() {
 
         <section className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0d121b]">
           <div className="border-b border-white/10 p-5">
-            <h2 className="text-lg font-semibold">All quotations</h2>
+            <h2 className="text-lg font-semibold"><TranslatedText k="quoteAll" /></h2>
             <p className="mt-1 text-sm text-slate-400">
-              Latest quotations appear first.
+              <TranslatedText k="quoteLatestFirst" />
             </p>
           </div>
 
           {error ? (
             <div className="p-6">
               <p className="font-medium text-red-300">
-                Unable to load quotations
+                <TranslatedText k="quoteLoadFailed" />
               </p>
               <p className="mt-2 text-sm text-slate-400">
-                Check the quotations table schema and your account permissions.
+                <TranslatedText k="quoteLoadHelp" />
               </p>
             </div>
           ) : quotations.length === 0 ? (
             <div className="p-10 text-center">
-              <p className="font-medium">No quotations found</p>
+              <p className="font-medium"><TranslatedText k="quoteEmpty" /></p>
               <p className="mt-2 text-sm text-slate-400">
-                Quotations will appear here once they exist in the database.
+                <TranslatedText k="quoteEmptyHelp" />
               </p>
             </div>
           ) : (
@@ -158,12 +159,12 @@ export default async function QuotationsPage() {
               <table className="w-full min-w-[900px] text-left text-sm">
                 <thead className="bg-white/[0.03] text-xs uppercase tracking-wider text-slate-400">
                   <tr>
-                    <th className="px-5 py-4">Quotation</th>
-                    <th className="px-5 py-4">Value</th>
-                    <th className="px-5 py-4">Status</th>
-                    <th className="px-5 py-4">Valid until</th>
-                    <th className="px-5 py-4">Created</th>
-                    <th className="px-5 py-4">Related records</th>
+                    <th className="px-5 py-4"><TranslatedText k="quoteColumnQuotation" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="quoteColumnValue" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="quoteColumnStatus" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="quoteColumnValidUntil" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="quoteColumnCreated" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="quoteColumnRelated" /></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.06]">
@@ -173,12 +174,12 @@ export default async function QuotationsPage() {
                         <p className="font-medium">
                           {item.title ||
                             (item.quotation_number
-                              ? `Quotation #${item.quotation_number}`
-                              : `Quotation ${item.id.slice(0, 8)}`)}
+                              ? <> <TranslatedText k="quoteTitle" /> #{item.quotation_number}</>
+                              : <> <TranslatedText k="quoteTitle" /> {item.id.slice(0, 8)}</>)}
                         </p>
                         <p className="mt-1 text-xs text-slate-500">
                           {item.quotation_number
-                            ? `Reference #${item.quotation_number}`
+                            ? `#${item.quotation_number}`
                             : item.id}
                         </p>
                       </td>
@@ -192,7 +193,7 @@ export default async function QuotationsPage() {
                         <span
                           className={`inline-flex rounded-full border px-2.5 py-1 text-xs capitalize ${statusStyle(item.status)}`}
                         >
-                          {(item.status || "unknown").replaceAll("_", " ")}
+                          <TranslatedText k={`quoteStatus_${(item.status || "unknown").toLowerCase().replaceAll(" ", "_")}`} />
                         </span>
                       </td>
                       <td className="whitespace-nowrap px-5 py-4 text-slate-400">
@@ -202,8 +203,8 @@ export default async function QuotationsPage() {
                         {formatDate(item.created_at)}
                       </td>
                       <td className="px-5 py-4 text-xs text-slate-400">
-                        <p>Client: {item.client_id || "—"}</p>
-                        <p className="mt-1">Request: {item.request_id || "—"}</p>
+                        <p><TranslatedText k="quoteClient" />: {item.client_id || "—"}</p>
+                        <p className="mt-1"><TranslatedText k="quoteRequest" />: {item.request_id || "—"}</p>
                       </td>
                     </tr>
                   ))}
@@ -213,7 +214,7 @@ export default async function QuotationsPage() {
           )}
 
           <div className="border-t border-white/10 px-5 py-3 text-xs text-slate-500">
-            {total} quotation{total === 1 ? "" : "s"} found
+            {total} <TranslatedText k={total === 1 ? "quoteFoundSingular" : "quoteFoundPlural"} />
           </div>
         </section>
       </div>
