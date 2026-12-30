@@ -10,11 +10,6 @@ type Registration = {
   education_level: string | null; track: string; experience: string | null; motivation: string | null;
   status: Status; source: string; admin_notes: string | null; created_at: string; updated_at: string;
 };
-const options: { value: Status; label: string }[] = [
-  { value: "new", label: t("new") }, { value: "reviewing", label: t("reviewingStatus") },
-  { value: "contacted", label: t("contacted") }, { value: "accepted", label: t("accepted") },
-  { value: "rejected", label: t("rejected") },
-];
 const badge: Record<Status, string> = {
   new: "border-blue-400/20 bg-blue-400/10 text-blue-200",
   reviewing: "border-amber-400/20 bg-amber-400/10 text-amber-200",
@@ -26,6 +21,11 @@ const field = "w-full rounded-xl border border-white/10 bg-[#080d16] px-3 py-2.5
 
 export default function StudentRegistrationsAdminPage() {
   const { t } = useLanguage();
+  const options: { value: Status; label: string }[] = [
+    { value: "new", label: t("new") }, { value: "reviewing", label: t("reviewingStatus") },
+    { value: "contacted", label: t("contacted") }, { value: "accepted", label: t("accepted") },
+    { value: "rejected", label: t("rejected") },
+  ];
   const [items, setItems] = useState<Registration[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState("");
