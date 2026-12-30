@@ -104,12 +104,12 @@ const navItems: {
 }[] = [
   {
     id: "overview",
-    label: t("overview"),
+    label: "Overview",
     description: "Command center",
   },
   {
     id: "projects",
-    label: t("projects"),
+    label: "Projects",
     description: "Delivery & progress",
   },
   {
@@ -119,7 +119,7 @@ const navItems: {
   },
   {
     id: "tasks",
-    label: t("tasks"),
+    label: "Tasks",
     description: "Work & deadlines",
   },
   {
@@ -1322,7 +1322,7 @@ export default function ClientPage() {
                 </span>
 
                 <span className="sidebar-nav-text">
-                  <strong>{item.label}</strong>
+                  <strong>{item.label === "Overview" ? t("overview") : item.label === "Projects" ? t("projects") : item.label === "Tasks" ? t("tasks") : item.label}</strong>
                   <small>{item.description}</small>
                 </span>
 
