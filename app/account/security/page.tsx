@@ -142,7 +142,7 @@ export default function AccountSecurityPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="w-full rounded-lg border border-white/10 bg-slate-900 px-4 py-3 outline-none focus:border-cyan-400"
-              placeholder="{t("atLeast8")}"
+              placeholder={t("atLeast8")}
             />
           </div>
 
@@ -165,7 +165,7 @@ export default function AccountSecurityPage() {
                 setConfirmPassword(event.target.value)
               }
               className="w-full rounded-lg border border-white/10 bg-slate-900 px-4 py-3 outline-none focus:border-cyan-400"
-              placeholder="{t("enterPasswordAgain")}"
+              placeholder={t("enterPasswordAgain")}
             />
           </div>
 
