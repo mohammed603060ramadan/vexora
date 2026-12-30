@@ -59,7 +59,7 @@ export default function AdminNavigation({ compact = false }: { compact?: boolean
       const active = item.href === "/admin" ? pathname === "/admin" : pathname === item.href || pathname.startsWith(item.href + "/");
       return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} title={item.label} className={`group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5 text-[12px] font-medium transition-all duration-300 ${compact ? "min-w-max" : "w-full"} ${active ? "border-sky-300/25 bg-gradient-to-r from-sky-400/[0.16] to-blue-500/[0.06] text-sky-100 shadow-[inset_2px_0_0_#38bdf8,0_0_24px_rgba(14,165,233,0.08)]" : "border-transparent text-slate-400 hover:translate-x-0.5 hover:border-white/[0.08] hover:bg-white/[0.045] hover:text-white"}`}>
         <span className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 ${active ? "border-sky-300/25 bg-sky-300/10 text-sky-200 shadow-[0_0_14px_rgba(56,189,248,0.15)]" : "border-white/[0.06] bg-white/[0.025] text-slate-500 group-hover:border-sky-300/20 group-hover:bg-sky-400/[0.08] group-hover:text-sky-200"}`}><NavIcon name={item.icon} /></span>
-        <span className="whitespace-nowrap">{t("")}{t(item.key)}</span>
+        <span className="whitespace-nowrap">{t(item.key)}</span>
         {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_9px_#38bdf8]" />}
       </Link>;
     })}
