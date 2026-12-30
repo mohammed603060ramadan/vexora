@@ -174,7 +174,7 @@ export default function AdminEventsPage() {
   }
 
   async function deleteEvent(event: EventRecord) {
-    if (!window.confirm(`Delete "${event.title}"? This action cannot be undone.`)) return;
+    if (!window.confirm(`${t("eventDeleteConfirm")} "${event.title}"? ${t("eventCannotUndo")}`)) return;
     setDeletingId(event.id);
     setError("");
     const { error: deleteError } = await supabase.from("events").delete().eq("id", event.id);
