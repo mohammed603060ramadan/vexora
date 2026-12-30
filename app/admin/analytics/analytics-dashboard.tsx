@@ -307,10 +307,10 @@ export default function AnalyticsDashboard({
         )}
 
         <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <MetricCard label=t("totalClients") number={clients.length} detail={`${filtered.clients.length} {t("createdSelected")}`} icon="◉" accent="bg-blue-500/20" />
-          <MetricCard label=t("totalProjects") number={projects.length} detail={`${activeProjects} {t("currentlyActive")}` } icon="▦" accent="bg-violet-500/20" />
-          <MetricCard label=t("openServiceRequests") number={openRequests} detail={`${filtered.requests.length} {t("requestsSelected")}`} icon="↗" accent="bg-cyan-500/20" />
-          <MetricCard label=t("overdueTasks") number={overdueTasks} detail={`${completedTasks} {t("tasksCompletedOverall")}`} icon="◷" accent="bg-rose-500/20" />
+          <MetricCard label={t("totalClients")} number={clients.length} detail={`${filtered.clients.length} ${t("createdSelected")}`} icon="◉" accent="bg-blue-500/20" />
+          <MetricCard label={t("totalProjects")} number={projects.length} detail={`${activeProjects} ${t("currentlyActive")}`} icon="▦" accent="bg-violet-500/20" />
+          <MetricCard label={t("openServiceRequests")} number={openRequests} detail={`${filtered.requests.length} ${t("requestsSelected")}`} icon="↗" accent="bg-cyan-500/20" />
+          <MetricCard label={t("overdueTasks")} number={overdueTasks} detail={`${completedTasks} ${t("tasksCompletedOverall")}` icon="◷" accent="bg-rose-500/20" />
         </section>
 
         <section className="mt-5 grid gap-5 xl:grid-cols-[1.65fr_1fr]">
@@ -354,7 +354,7 @@ export default function AnalyticsDashboard({
                 </p>
               </div>
             ) : (
-              <div className="mt-6"><EmptyChart message="{t("noDatedRecords")}" /></div>
+              <div className="mt-6"><EmptyChart message={t("noDatedRecords")} /></div>
             )}
           </div>
 
@@ -369,7 +369,7 @@ export default function AnalyticsDashboard({
                     className="relative h-44 w-44 shrink-0 rounded-full"
                     style={{ background: donutGradient }}
                     role="img"
-                    aria-label="{t("projectStatusChart")}"
+                    aria-label={t("projectStatusChart")}
                   >
                     <div className="absolute inset-[22%] flex flex-col items-center justify-center rounded-full border border-white/[0.06] bg-[#0d121b]">
                       <span className="text-3xl font-semibold tabular-nums">{projects.length}</span>
@@ -396,7 +396,7 @@ export default function AnalyticsDashboard({
                 </div>
               </>
             ) : (
-              <div className="mt-6"><EmptyChart message="{t("projectStatusEmpty")}" /></div>
+              <div className="mt-6"><EmptyChart message={t("projectStatusEmpty")} /></div>
             )}
           </div>
         </section>
@@ -475,7 +475,7 @@ export default function AnalyticsDashboard({
           </div>
 
           {recentActivity.length === 0 ? (
-            <div className="p-8"><EmptyChart message="{t("recentEmpty")}" /></div>
+            <div className="p-8"><EmptyChart message={t("recentEmpty")} /></div>
           ) : (
             <div className="divide-y divide-white/[0.06]">
               {recentActivity.map((entry, index) => {
