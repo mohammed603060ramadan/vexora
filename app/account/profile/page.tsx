@@ -118,7 +118,7 @@ export default function AccountProfilePage() {
     <main className="min-h-screen bg-[#060b14] px-4 py-10 text-white">
       <div className="mx-auto max-w-5xl">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div><Link href={accountType === "student" ? "/student" : "/client"} className="text-sm text-cyan-300 hover:text-white">← Back to {accountType === "student" ? t("backStudent") : t("backClient")}</Link><p className="mt-4 text-xs font-bold uppercase tracking-[.28em] text-cyan-400">{t("accountCenter")}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight">{t("profileSecurity")}</h1><p className="mt-2 text-sm text-slate-400">{t("manageIdentity")}</p></div>
+          <div><Link href={accountType === "student" ? "/student" : "/client"} className="text-sm text-cyan-300 hover:text-white">← {accountType === "student" ? t("backStudent") : t("backClient")}</Link><p className="mt-4 text-xs font-bold uppercase tracking-[.28em] text-cyan-400">{t("accountCenter")}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight">{t("profileSecurity")}</h1><p className="mt-2 text-sm text-slate-400">{t("manageIdentity")}</p></div>
           <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-200">{accountType} account</span>
         </header>
         {(error || notice) && <div role="status" className={`mb-5 rounded-xl border px-4 py-3 text-sm ${error ? "border-rose-400/30 bg-rose-400/10 text-rose-200" : "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"}`}>{error || notice}</div>}
