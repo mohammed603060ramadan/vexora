@@ -351,7 +351,7 @@ export default function AdminSettingsPage() {
   }
 
   function deleteModule(module: ModuleItem) {
-    if (!window.confirm(`Remove "${module.name}" from the configured modules?`)) return;
+    if (!window.confirm(`${t("settingsConfirmRemoveModule")} "${module.name}"?`)) return;
     setModules((current) => current.filter((item) => item.id !== module.id));
     setNotice("Module removed. Save settings to share this change.");
   }
@@ -399,7 +399,7 @@ export default function AdminSettingsPage() {
   }
 
   function resetPreview() {
-    if (!window.confirm("Reset all settings on this page to the initial preview values?")) return;
+    if (!window.confirm(t("settingsConfirmReset"))) return;
     setCompany({
       name: "VEXORA Technology", legalName: "VEXORA Technology", email: "contact@vexora.com",
       phone: "", website: "https://vexora.com", address: "", country: "Egypt", currency: "USD",
@@ -533,7 +533,7 @@ export default function AdminSettingsPage() {
               </div>
             ))}
             <div className="mt-3 rounded-xl border border-amber-300/10 bg-amber-300/[0.035] p-3">
-              <p className="text-xs font-medium text-emerald-200">Shared configuration</p>
+              <p className="text-xs font-medium text-emerald-200">{t("settingsSharedConfiguration")}</p>
               <p className="mt-1 text-[11px] leading-5 text-slate-400">{loadingSettings ? "Loading saved settings..." : settingsLoadError ? "Unable to load saved settings. Check the message above." : "Connected to the shared settings database."}</p>
             </div>
           </aside>
@@ -550,7 +550,7 @@ export default function AdminSettingsPage() {
 
             {activeTab === "overview" && (
               <>
-                <Panel title="System configuration map" description="Jump directly to the area you want to manage.">
+                <Panel title={t("settingsConfigurationMap")} description={t("settingsJumpToArea")}>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {[
                       { tab: "company" as TabId, title: t("companyIdentity"), description: t("companyIdentityDesc"), icon: "▤" },
@@ -571,7 +571,7 @@ export default function AdminSettingsPage() {
                     ))}
                   </div>
                 </Panel>
-                <Panel title="Platform overview" description="A snapshot of the current editable preview.">
+                <Panel title={t("settingsPlatformOverview")} description={t("settingsPreviewSnapshot")}>
                   <div className="space-y-4">
                     {[
                       { label: "companyProfile", value: company.name, color: "bg-blue-400" },
@@ -592,16 +592,16 @@ export default function AdminSettingsPage() {
 
             {activeTab === "company" && (
               <>
-                <Panel title="Company profile" description="Core business details used to configure your company identity.">
+                <Panel title={t("settingsCompanyProfile")} description={t("settingsCompanyProfileDesc")}>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Company display name" value={company.name} onChange={(v) => updateCompany("name", v)} />
-                    <Field label="Legal company name" value={company.legalName} onChange={(v) => updateCompany("legalName", v)} />
-                    <Field label="Business email" type="email" value={company.email} onChange={(v) => updateCompany("email", v)} />
-                    <Field label="Business phone" value={company.phone} onChange={(v) => updateCompany("phone", v)} placeholder="+20 ..." />
-                    <Field label="Company website" value={company.website} onChange={(v) => updateCompany("website", v)} />
-                    <Field label="Tax / registration number" value={company.taxNumber} onChange={(v) => updateCompany("taxNumber", v)} placeholder={t("optional")} />
-                    <Field label="Country" value={company.country} onChange={(v) => updateCompany("country", v)} />
-                    <Field label="Business address" value={company.address} onChange={(v) => updateCompany("address", v)} placeholder={t("addressPlaceholder")} />
+                    <Field label={t("settingsCompanyDisplayName")} value={company.name} onChange={(v) => updateCompany("name", v)} />
+                    <Field label={t("settingsLegalCompanyName")} value={company.legalName} onChange={(v) => updateCompany("legalName", v)} />
+                    <Field label={t("settingsBusinessEmail")} type="email" value={company.email} onChange={(v) => updateCompany("email", v)} />
+                    <Field label={t("settingsBusinessPhone")} value={company.phone} onChange={(v) => updateCompany("phone", v)} placeholder="+20 ..." />
+                    <Field label={t("settingsCompanyWebsite")} value={company.website} onChange={(v) => updateCompany("website", v)} />
+                    <Field label={t("settingsTaxRegistration")} value={company.taxNumber} onChange={(v) => updateCompany("taxNumber", v)} placeholder={t("optional")} />
+                    <Field label={t("settingsCountry")} value={company.country} onChange={(v) => updateCompany("country", v)} />
+                    <Field label={t("settingsBusinessAddress")} value={company.address} onChange={(v) => updateCompany("address", v)} placeholder={t("addressPlaceholder")} />
                   </div>
                   <label className="block text-sm text-slate-300">{t("companyDescription")}
                     <textarea rows={4} value={company.description} onChange={(event) => updateCompany("description", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3.5 py-3 text-sm leading-6 text-white outline-none focus:border-blue-400/60" />
@@ -632,35 +632,35 @@ export default function AdminSettingsPage() {
               <>
                 <Panel title={t("websiteConfiguration")} description={t("publicWebsitePreferences")}>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Website title" value={website.title} onChange={(v) => updateWebsite("title", v)} />
-                    <Field label="Domain name" value={website.domain} onChange={(v) => updateWebsite("domain", v)} />
-                    <Field label="Homepage tagline" value={website.tagline} onChange={(v) => updateWebsite("tagline", v)} />
-                    <Field label="Support email" value={website.supportEmail} onChange={(v) => updateWebsite("supportEmail", v)} type="email" />
-                    <Field label="SEO keywords" value={website.keywords} onChange={(v) => updateWebsite("keywords", v)} hint={t("separateKeywords")} />
+                    <Field label={t("settingsWebsiteTitle")} value={website.title} onChange={(v) => updateWebsite("title", v)} />
+                    <Field label={t("settingsDomainName")} value={website.domain} onChange={(v) => updateWebsite("domain", v)} />
+                    <Field label={t("settingsHomepageTagline")} value={website.tagline} onChange={(v) => updateWebsite("tagline", v)} />
+                    <Field label={t("settingsSupportEmail")} value={website.supportEmail} onChange={(v) => updateWebsite("supportEmail", v)} type="email" />
+                    <Field label={t("settingsSeoKeywords")} value={website.keywords} onChange={(v) => updateWebsite("keywords", v)} hint={t("separateKeywords")} />
                   </div>
                   <label className="block text-sm text-slate-300">{t("seoMetaDescription")}
                     <textarea rows={4} maxLength={320} value={website.seoDescription} onChange={(event) => updateWebsite("seoDescription", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3.5 py-3 text-sm leading-6 text-white outline-none focus:border-blue-400/60" />
                     <span className="mt-1 block text-right text-xs text-slate-600">{website.seoDescription.length}/320</span>
                   </label>
                 </Panel>
-                <Panel title="Public website behavior" description="These switches describe intended preferences only; they do not alter deployed routes.">
-                  <PreferenceRow title="Allow account registration" description="Intended preference for allowing public account registration." checked={website.registration} onChange={(v) => updateWebsite("registration", v)} />
-                  <PreferenceRow title="Enable public inquiries" description="Intended preference for accepting contact and inquiry submissions." checked={website.publicInquiries} onChange={(v) => updateWebsite("publicInquiries", v)} />
-                  <PreferenceRow title="Allow search engine indexing" description="Intended preference for search engine visibility." checked={website.indexing} onChange={(v) => updateWebsite("indexing", v)} />
-                  <PreferenceRow title="Maintenance mode preference" description="Preview switch only. It does not take the live website offline." checked={website.maintenance} onChange={(v) => updateWebsite("maintenance", v)} />
+                <Panel title={t("settingsPublicWebsiteBehavior")} description={t("settingsPublicWebsiteBehaviorDesc")}>
+                  <PreferenceRow title={t("settingsAllowRegistration")} description={t("settingsAllowRegistrationDesc")} checked={website.registration} onChange={(v) => updateWebsite("registration", v)} />
+                  <PreferenceRow title={t("settingsPublicInquiries")} description={t("settingsPublicInquiriesDesc")} checked={website.publicInquiries} onChange={(v) => updateWebsite("publicInquiries", v)} />
+                  <PreferenceRow title={t("settingsSearchIndexing")} description={t("settingsSearchIndexingDesc")} checked={website.indexing} onChange={(v) => updateWebsite("indexing", v)} />
+                  <PreferenceRow title={t("settingsMaintenancePreference")} description={t("settingsMaintenancePreferenceDesc")} checked={website.maintenance} onChange={(v) => updateWebsite("maintenance", v)} />
                 </Panel>
               </>
             )}
 
             {activeTab === "branding" && (
               <>
-                <Panel title="Brand identity" description="Manage the design tokens and asset paths used by the site.">
+                <Panel title={t("settingsBrandIdentity")} description={t("settingsBrandIdentityDesc")}>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Primary brand color" value={branding.primary} onChange={(v) => updateBranding("primary", v)} hint="Hex color, for example #1687ff." />
-                    <Field label="Secondary brand color" value={branding.secondary} onChange={(v) => updateBranding("secondary", v)} />
-                    <Field label="Accent color" value={branding.accent} onChange={(v) => updateBranding("accent", v)} />
-                    <Field label="Logo asset path" value={branding.logoPath} onChange={(v) => updateBranding("logoPath", v)} hint="Current project uses /vexora-logo.png." />
-                    <Field label="Favicon asset path" value={branding.faviconPath} onChange={(v) => updateBranding("faviconPath", v)} />
+                    <Field label={t("settingsPrimaryBrandColor")} value={branding.primary} onChange={(v) => updateBranding("primary", v)} hint="Hex color, for example #1687ff." />
+                    <Field label={t("settingsSecondaryBrandColor")} value={branding.secondary} onChange={(v) => updateBranding("secondary", v)} />
+                    <Field label={t("settingsAccentColor")} value={branding.accent} onChange={(v) => updateBranding("accent", v)} />
+                    <Field label={t("settingsLogoPath")} value={branding.logoPath} onChange={(v) => updateBranding("logoPath", v)} hint="Current project uses /vexora-logo.png." />
+                    <Field label={t("settingsFaviconPath")} value={branding.faviconPath} onChange={(v) => updateBranding("faviconPath", v)} />
                   </div>
                   <div className="rounded-2xl border border-white/[0.08] bg-[#080c14] p-5">
                     <p className="text-xs uppercase tracking-[0.18em] text-slate-500">{t("brandPreview")}</p>
@@ -682,16 +682,16 @@ export default function AdminSettingsPage() {
                     </div>
                   </div>
                 </Panel>
-                <Panel title="Appearance preferences">
-                  <PreferenceRow title="Prefer dark administration interface" description="Design preference for the admin workspace." checked={branding.darkMode} onChange={(v) => updateBranding("darkMode", v)} />
-                  <PreferenceRow title="Show website footer" description="Preference for displaying the public site footer." checked={branding.showFooter} onChange={(v) => updateBranding("showFooter", v)} />
+                <Panel title={t("settingsAppearancePreferences")}>
+                  <PreferenceRow title={t("settingsDarkAdmin")} description={t("settingsDarkAdminDesc")} checked={branding.darkMode} onChange={(v) => updateBranding("darkMode", v)} />
+                  <PreferenceRow title={t("settingsShowFooter")} description={t("settingsShowFooterDesc")} checked={branding.showFooter} onChange={(v) => updateBranding("showFooter", v)} />
                 </Panel>
               </>
             )}
 
             {activeTab === "departments" && (
               <>
-                <Panel title="Departments & modules" description="Control the module list in this preview, organize entries, and add custom items." action={<button type="button" onClick={() => setShowModuleForm(!showModuleForm)} className="rounded-lg bg-blue-500 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-400">{showModuleForm ? "Cancel" : "+ Add module"}</button>}>
+                <Panel title={t("settingsDepartmentsModules")} description={t("settingsDepartmentsModulesDesc")} action={<button type="button" onClick={() => setShowModuleForm(!showModuleForm)} className="rounded-lg bg-blue-500 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-400">{showModuleForm ? t("cancel") : `+ ${t("settingsAddModule")}`}</button>}>
                   {showModuleForm && (
                     <form onSubmit={addModule} className="grid gap-3 rounded-xl border border-blue-400/20 bg-blue-400/[0.035] p-4 sm:grid-cols-[1fr_180px_auto] sm:items-end">
                       <Field label="Module name" value={newModuleName} onChange={setNewModuleName} placeholder={t("moduleNameExample")} />
@@ -733,12 +733,12 @@ export default function AdminSettingsPage() {
 
             {activeTab === "security" && (
               <>
-                <Panel title="Authentication preferences" description="Review desired security controls before implementing them on the server.">
-                  <PreferenceRow title="Multi-factor authentication" description="Preferred requirement for privileged accounts. Real enforcement must be configured in the authentication provider." checked={security.mfa} onChange={(v) => updateSecurity("mfa", v)} />
-                  <PreferenceRow title="Login notifications" description="Preference for alerting administrators about login activity." checked={security.loginAlerts} onChange={(v) => updateSecurity("loginAlerts", v)} />
+                <Panel title={t("settingsAuthenticationPreferences")} description={t("settingsAuthenticationPreferencesDesc")}>
+                  <PreferenceRow title={t("settingsMfa")} description={t("settingsMfaDesc")} checked={security.mfa} onChange={(v) => updateSecurity("mfa", v)} />
+                  <PreferenceRow title={t("settingsLoginNotifications")} description={t("settingsLoginNotificationsDesc")} checked={security.loginAlerts} onChange={(v) => updateSecurity("loginAlerts", v)} />
                   <PreferenceRow title="Allow public registration" description="Desired registration policy; this switch does not change the authentication provider." checked={security.allowRegistration} onChange={(v) => updateSecurity("allowRegistration", v)} />
-                  <PreferenceRow title="Require HTTPS" description="Desired transport-security policy. Configure this at the hosting and deployment layers." checked={security.enforceHttps} onChange={(v) => updateSecurity("enforceHttps", v)} />
-                  <PreferenceRow title="Audit log preference" description="Preference to maintain a trace of administrative actions. A real audit log requires server-side storage." checked={security.auditLog} onChange={(v) => updateSecurity("auditLog", v)} />
+                  <PreferenceRow title={t("settingsRequireHttps")} description={t("settingsRequireHttpsDesc")} checked={security.enforceHttps} onChange={(v) => updateSecurity("enforceHttps", v)} />
+                  <PreferenceRow title={t("settingsAuditLog")} description={t("settingsAuditLogDesc")} checked={security.auditLog} onChange={(v) => updateSecurity("auditLog", v)} />
                 </Panel>
                 <Panel title="Session and password policy" description="Proposed policy values; not enforced by these form fields.">
                   <div className="grid gap-5 sm:grid-cols-3">
@@ -758,10 +758,10 @@ export default function AdminSettingsPage() {
             )}
 
             {activeTab === "notifications" && (
-              <Panel title="Notification preferences" description="Toggle the notification preferences you intend to enable. Delivery requires actual providers and server-side workflows.">
+              <Panel title={t("settingsNotificationPreferences")} description={t("settingsNotificationPreferencesDesc")}>
                 {preferences.map((item) => <PreferenceRow key={item.id} title={item.title} description={item.description} checked={item.enabled} onChange={(value) => togglePreference(item.id, value)} />)}
                 <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4">
-                  <p className="text-sm font-medium text-slate-200">Delivery configuration</p>
+                  <p className="text-sm font-medium text-slate-200">{t("settingsDeliveryConfiguration")}</p>
                   <p className="mt-1 text-xs leading-5 text-slate-500">Email provider, sender verification, notification templates and delivery logs must be configured separately before messages can be sent.</p>
                   <button type="button" onClick={() => setActiveTab("integrations")} className="mt-3 text-xs font-medium text-blue-300 hover:text-blue-200">Review integrations →</button>
                 </div>
@@ -792,8 +792,8 @@ export default function AdminSettingsPage() {
                 <Panel title="Website availability" description="Operational preferences and planned maintenance controls.">
                   <PreferenceRow title="Maintenance mode preference" description="Preview only. Activating this does not block public traffic or deploy a maintenance page." checked={website.maintenance} onChange={(v) => updateWebsite("maintenance", v)} />
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">Application status</p><p className="mt-2 font-medium text-emerald-300">No live health check</p><p className="mt-2 text-xs leading-5 text-slate-600">A server-side health endpoint is required to measure actual availability.</p></div>
-                    <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">Deployment status</p><p className="mt-2 font-medium text-slate-200">Not connected</p><p className="mt-2 text-xs leading-5 text-slate-600">This page does not trigger deployments or control Vercel.</p></div>
+                    <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">{t("settingsApplicationStatus")}</p><p className="mt-2 font-medium text-emerald-300">{t("settingsNoLiveHealthCheck")}</p><p className="mt-2 text-xs leading-5 text-slate-600">{t("settingsHealthEndpointRequired")}</p></div>
+                    <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">{t("settingsDeploymentStatus")}</p><p className="mt-2 font-medium text-slate-200">{t("settingsNotConnected")}</p><p className="mt-2 text-xs leading-5 text-slate-600">{t("settingsNoDeploymentControl")}</p></div>
                   </div>
                 </Panel>
                 <Panel title="Operational safeguards" description="Preferences for operational practices.">
@@ -820,27 +820,27 @@ export default function AdminSettingsPage() {
                 </Panel>
                 <Panel title="Configuration management" description="Export your current preview or restore the initial values.">
                   <div className="flex flex-col gap-3 sm:flex-row">
-                    <button type="button" onClick={exportSettings} className="rounded-xl border border-blue-400/20 bg-blue-400/[0.06] px-4 py-3 text-sm font-medium text-blue-200 hover:bg-blue-400/[0.12]">Export JSON configuration ↓</button>
+                    <button type="button" onClick={exportSettings} className="rounded-xl border border-blue-400/20 bg-blue-400/[0.06] px-4 py-3 text-sm font-medium text-blue-200 hover:bg-blue-400/[0.12]">{t("settingsExportJson")} ↓</button>
                     <button type="button" onClick={resetPreview} className="rounded-xl border border-rose-400/20 px-4 py-3 text-sm text-rose-300 transition hover:bg-rose-400/[0.06]">{t("resetPreviewDefaults")}</button>
                   </div>
-                  <p className="text-xs leading-5 text-slate-500">Export downloads a JSON snapshot of the current form state. Reset changes this page state only; neither action modifies the live database.</p>
+                  <p className="text-xs leading-5 text-slate-500">{t("settingsExportResetNotice")}</p>
                 </Panel>
               </>
             )}
 
             <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0c111b] p-4 sm:flex-row sm:items-center sm:p-5">
-              <div><p className="text-sm font-medium text-slate-200">Shared configuration</p><p className="mt-1 text-xs leading-5 text-slate-500">{loadingSettings ? "Loading saved settings..." : "Save your changes to make them available across the admin workspace."}</p></div>
+              <div><p className="text-sm font-medium text-slate-200">{t("settingsSharedConfiguration")}</p><p className="mt-1 text-xs leading-5 text-slate-500">{loadingSettings ? t("settingsLoadingSaved") : t("settingsSaveSharedHint")}</p></div>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={exportSettings} className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 hover:bg-white/[0.04]">Export</button>
-                <button type="button" onClick={saveSettings} disabled={saving || loadingSettings} className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-400">{saving ? "Saving..." : "Save settings"}</button>
+                <button type="button" onClick={exportSettings} className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 hover:bg-white/[0.04]">{t("settingsExport")}</button>
+                <button type="button" onClick={saveSettings} disabled={saving || loadingSettings} className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-400">{saving ? t("settingsSaving") : t("settingsSave")}</button>
               </div>
             </div>
           </div>
         </div>
 
         <footer className="flex flex-col gap-2 border-t border-white/[0.06] pt-5 text-xs leading-5 text-slate-600 sm:flex-row sm:justify-between">
-          <p>VEXORA Command Center · Administration</p>
-          <p>Shared settings · Operational controls remain subject to their server-side implementation</p>
+          <p>VEXORA {t("settingsCommandCenter")} · {t("managerAdminLabel")}</p>
+          <p>{t("settingsSharedConfiguration")} · {t("settingsServerSideNotice")}</p>
         </footer>
       </div>
     </main>
