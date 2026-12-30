@@ -711,7 +711,7 @@ export default function ContactPage() {
                   className="group relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-[#1687ff]/40 bg-[#1687ff] px-6 py-3.5 font-semibold shadow-[0_12px_35px_rgba(22,135,255,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0875e5] hover:shadow-[0_18px_45px_rgba(22,135,255,0.28)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
                   <span className="relative z-10">
-                    {isSubmitting ? "{t("sending")}" : "{t("sendInquiry")}"}
+                    {isSubmitting ? t("sending") : t("sendInquiry")}
                   </span>
 
                   {!isSubmitting && (
