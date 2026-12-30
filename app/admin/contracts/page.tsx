@@ -204,12 +204,12 @@ export default async function AdminContractsPage() {
                     <tr key={contract.id} className="transition hover:bg-white/[0.025]">
                       <td className="px-6 py-4">
                         <p className="font-medium text-white">
-                          <Link href={`/admin/contracts/${encodeURIComponent(contract.id)}`} className="transition hover:text-blue-400">{contract.title || contract.name || "contractUntitled"}</Link>
+                          <Link href={`/admin/contracts/${encodeURIComponent(contract.id)}`} className="transition hover:text-blue-400">{contract.title || contract.name || <TranslatedText k="contractUntitled" />}</Link>
                         </p>
                         <p className="mt-1 text-xs text-slate-500">
                           {contract.contract_number != null
-                            ? `#${contract.contract_number}`
-                            : `ID: ${contract.id}`}
+                            ? <><TranslatedText k="contractNumberPrefix" /> #{contract.contract_number}</>
+                            : <>ID: {contract.id}</>}
                         </p>
                       </td>
                       <td className="px-6 py-4 font-mono text-xs text-slate-400">
@@ -229,7 +229,7 @@ export default async function AdminContractsPage() {
                       </td>
                       <td className="px-6 py-4">
                         <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs ${statusStyle(contract.status)}`}>
-                          {(contract.status || "Unknown").replaceAll("_", " ")}
+                          <TranslatedText k={`contractStatus_${(contract.status || "unknown").toLowerCase().replaceAll(" ", "_")}`} />
                         </span>
                       </td>
                     </tr>
