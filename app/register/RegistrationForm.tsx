@@ -98,10 +98,10 @@ export default function RegistrationForm({ kind }: { kind: FormKind }) {
                 </label>
               </div>
               <label className="block text-sm text-slate-300">{t("experienceLabel")}
-                <textarea className={fieldClass} rows={3} maxLength={2000} value={form.experience} onChange={(e) => update("experience", e.target.value)} placeholder=t("experienceHint") />
+                <textarea className={fieldClass} rows={3} maxLength={2000} value={form.experience} onChange={(e) => update("experience", e.target.value)} placeholder={t("experienceHint")} />
               </label>
               <label className="block text-sm text-slate-300">{t("motivationLabel")}
-                <textarea className={fieldClass} rows={4} maxLength={3000} value={form.motivation} onChange={(e) => update("motivation", e.target.value)} placeholder=t("motivationHint") />
+                <textarea className={fieldClass} rows={4} maxLength={3000} value={form.motivation} onChange={(e) => update("motivation", e.target.value)} placeholder={t("motivationHint")} />
               </label>
             </>
           ) : (
