@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type MessageStatus = "Unread" | "Read" | "Archived";
 type MessagePriority = "Normal" | "Important" | "Urgent";
@@ -33,8 +34,8 @@ const priorityStyles: Record<MessagePriority, string> = {
   Urgent: "text-rose-300",
 };
 
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat("en", {
+function formatDate(value: string, locale: string) {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : locale === "es" ? "es-ES" : "en", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -53,6 +54,7 @@ function initials(name: string) {
 }
 
 export default function AdminMessagesPage() {
+  const { t, locale } = useLanguage();
   const [messages, setMessages] = useState<MessageItem[]>(initialMessages);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -419,7 +421,7 @@ export default function AdminMessagesPage() {
                 }}
                 className="mt-4 text-sm text-blue-300 hover:text-blue-200"
               >
-                Clear all filters
+                {t("inboxClearFilters")}
               </button>
             </div>
           ) : (
@@ -513,7 +515,7 @@ export default function AdminMessagesPage() {
 
                   <div className="flex flex-wrap items-center gap-2 lg:justify-end">
                     <span className="mr-1 text-xs text-slate-500">
-                      {formatDate(message.date)}
+                      {formatDate(message.date, locale)}
                     </span>
                     <button
                       type="button"
@@ -574,7 +576,7 @@ export default function AdminMessagesPage() {
                   {selectedMessage.subject}
                 </h2>
                 <p className="mt-2 text-xs text-slate-500">
-                  {selectedMessage.id} · {formatDate(selectedMessage.date)}
+                  {selectedMessage.id} · {formatDate(selectedMessage.date, locale)}
                 </p>
               </div>
               <button
