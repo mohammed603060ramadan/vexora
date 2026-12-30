@@ -6695,7 +6695,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "adminCourseHoursPlaceholder": "p. ej., 20",
   }
 };
-type LanguageContextValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: string) => string };
+type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
  const [locale,setLocaleState]=useState<Locale>("en");
@@ -6703,7 +6703,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
  useEffect(()=>{document.documentElement.lang=locale;document.documentElement.dir=locale==="ar"?"rtl":"ltr";document.documentElement.dataset.locale=locale;window.localStorage.setItem(STORAGE_KEY,locale);},[locale]);
  const setLocale=useCallback((next:Locale)=>setLocaleState(next),[]);
  const t=useCallback((key:string)=>messages[locale][key]??messages.en[key]??key,[locale]);
- const value=useMemo(()=>({locale,setLocale,t}),[locale,setLocale,t]);
+ const dir=locale==="ar"?"rtl":"ltr";
+ const value=useMemo(()=>({locale,dir,setLocale,t}),[locale,dir,setLocale,t]);
  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 export function useLanguage(){const context=useContext(LanguageContext);if(!context)throw new Error("useLanguage must be used inside LanguageProvider");return context;}
