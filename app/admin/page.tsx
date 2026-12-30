@@ -68,7 +68,7 @@ export default async function AdminPage() {
           <div className="flex items-start gap-4 sm:gap-6">
             <div className="hidden shrink-0 sm:block"><Image src="/vexora-logo.png" alt="Official VEXORA logo" width={112} height={112} priority className="h-24 w-24 rounded-full object-contain drop-shadow-[0_0_28px_rgba(38,151,255,.4)] transition duration-700 hover:rotate-6 hover:scale-105" /></div>
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.2em] text-emerald-200"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300 shadow-[0_0_10px_#34d399]" /> Command systems operational</div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.2em] text-emerald-200"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300 shadow-[0_0_10px_#34d399]" /> <TranslatedText k="adminDashSystemsOperational" /></div>
               <p className="mt-5 text-[10px] font-semibold uppercase tracking-[.32em] text-sky-300"><TranslatedText k="adminDashDivision" /></p>
               <h1 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-5xl xl:text-6xl"><TranslatedText k="adminDashCommand" /> <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-slate-100 bg-clip-text text-transparent"><TranslatedText k="adminDashCenter" /></span></h1>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300/75 sm:text-base"><TranslatedText k="adminDashIntro" /></p>
