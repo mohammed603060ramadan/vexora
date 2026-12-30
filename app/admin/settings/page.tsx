@@ -694,7 +694,7 @@ export default function AdminSettingsPage() {
                 <Panel title={t("settingsDepartmentsModules")} description={t("settingsDepartmentsModulesDesc")} action={<button type="button" onClick={() => setShowModuleForm(!showModuleForm)} className="rounded-lg bg-blue-500 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-400">{showModuleForm ? t("cancel") : `+ ${t("settingsAddModule")}`}</button>}>
                   {showModuleForm && (
                     <form onSubmit={addModule} className="grid gap-3 rounded-xl border border-blue-400/20 bg-blue-400/[0.035] p-4 sm:grid-cols-[1fr_180px_auto] sm:items-end">
-                      <Field label="Module name" value={newModuleName} onChange={setNewModuleName} placeholder={t("moduleNameExample")} />
+                      <Field label={t("settingsModuleName")} value={newModuleName} onChange={setNewModuleName} placeholder={t("moduleNameExample")} />
                       <label className="block text-sm text-slate-300">Category
                         <select value={newModuleCategory} onChange={(event) => setNewModuleCategory(event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
                           {["Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((category) => <option key={category} value={category}>{category}</option>)}
@@ -704,7 +704,7 @@ export default function AdminSettingsPage() {
                     </form>
                   )}
                   <div className="grid gap-3 sm:grid-cols-3">
-                    <label className="sm:col-span-2"><span className="sr-only">Search modules</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchDepartmentsModules")} className="w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" /></label>
+                    <label className="sm:col-span-2"><span className="sr-only">{t("settingsSearchModules")}</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchDepartmentsModules")} className="w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" /></label>
                     <select value={moduleFilter} onChange={(event) => setModuleFilter(event.target.value)} aria-label={t("filterModules")} className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
                       {["All", "Enabled", "Disabled", "Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((item) => <option key={item} value={item}>{item}</option>)}
                     </select>
@@ -809,7 +809,7 @@ export default function AdminSettingsPage() {
                 <Panel title={t("settingsAdvancedPreferences")} description={t("settingsAdvancedPreferencesDesc")}>
                   <label className="block text-sm text-slate-300">{t("settingsEnvironmentLabel")}
                     <select value={advanced.environment} onChange={(event) => updateAdvanced("environment", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60 sm:max-w-sm">
-                      <option value="Development">Development</option><option value="Staging">Staging</option><option value="Production">Production</option>
+                      <option value="Development">{t("settingsDevelopment")}</option><option value="Staging">{t("settingsStaging")}</option><option value="Production">{t("settingsProduction")}</option>
                     </select>
                   </label>
                   <PreferenceRow title={t("settingsDebugMode")} description={t("settingsDebugModeDesc")} checked={advanced.debugMode} onChange={(v) => updateAdvanced("debugMode", v)} />
