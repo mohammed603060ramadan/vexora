@@ -45,8 +45,8 @@ function dateOf(row: AnalyticsRow): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function formatDate(date: Date | null): string {
-  if (!date) return t("dateUnavailable");
+function formatDate(date: Date | null, unavailable: string): string {
+  if (!date) return unavailable;
   return new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
     month: "short",
@@ -492,7 +492,7 @@ export default function AnalyticsDashboard({
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-blue-300">{entry.icon}</div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{title}</p>
-                      <p className="mt-1 text-xs text-slate-500">{entry.type} · {formatDate(dateOf(entry.row))}</p>
+                      <p className="mt-1 text-xs text-slate-500">{entry.type} · {formatDate(dateOf(entry.row), t("dateUnavailable"))}</p>
                     </div>
                     <span className="hidden rounded-full border border-white/[0.08] px-2.5 py-1 text-xs capitalize text-slate-400 sm:inline-flex">{normalizedStatus(entry.row) || t("recorded")}</span>
                     <span className="text-slate-500">↗</span>
