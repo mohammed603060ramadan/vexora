@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Service = {
   number: string;
@@ -525,6 +526,7 @@ function ServiceVisual({ service }: { service: Service }) {
 }
 
 export default function ServicesPage() {
+  const { t } = useLanguage();
   const [activeService, setActiveService] = useState(services[0]);
   const [time, setTime] = useState("");
 
@@ -701,7 +703,7 @@ ${code}`}
               </span>
 
               <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-emerald-300/80">
-                Technology Systems Online
+                {t("systemsOnline")}
               </span>
 
               {time && (
@@ -716,17 +718,14 @@ ${code}`}
             </p>
 
             <h1 className="max-w-5xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:text-5xl lg:text-7xl">
-              Technology that
+              {t("serviceHero").split(" ").slice(0,2).join(" ")}
               <span className="block bg-gradient-to-r from-blue-300 via-white to-cyan-300 bg-clip-text text-transparent animate-[gradientShift_7s_ease_infinite]">
-                moves your business forward.
+                {t("serviceHero").split(" ").slice(2).join(" ")}
               </span>
             </h1>
 
             <p className="mt-7 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
-              From software development to digital strategy, VEXORA brings
-              technology and practical thinking together to help your business
-              move forward with better systems, stronger infrastructure, and
-              smarter digital solutions.
+              {t("serviceIntro")}
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -736,7 +735,7 @@ ${code}`}
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
-                <span className="relative">Discuss Your Project</span>
+                <span className="relative">{t("discussProject")}</span>
 
                 <span
                   aria-hidden="true"
@@ -750,7 +749,7 @@ ${code}`}
                 href="#services"
                 className="group inline-flex w-fit items-center justify-center rounded-xl border border-white/10 bg-white/[0.025] px-6 py-3.5 text-sm font-medium text-slate-300 transition duration-300 hover:border-blue-400/25 hover:bg-blue-500/[0.04] hover:text-white"
               >
-                Explore Services
+                {t("exploreServices")}
 
                 <span className="ml-2 text-blue-400/60 transition-transform duration-300 group-hover:translate-y-1">
                   ↓
