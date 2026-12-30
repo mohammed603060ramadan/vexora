@@ -425,18 +425,18 @@ export default function InquiriesPage() {
               </label>
 
               <label className="space-y-2 text-sm text-slate-300">
-                <span>Lead Source</span>
+                <span>{t("leadSource")}</span>
                 <select
                   className={inputClass}
                   value={form.source}
                   onChange={(e) => setForm({ ...form, source: e.target.value })}
                 >
-                  <option value="website">Website</option>
-                  <option value="referral">Referral</option>
-                  <option value="social_media">Social Media</option>
+                  <option value="website">{t("website")}</option>
+                  <option value="referral">{t("referral")}</option>
+                  <option value="social_media">{t("socialMedia")}</option>
                   <option value="email">Email</option>
                   <option value="phone">Phone</option>
-                  <option value="other">Other</option>
+                  <option value="other">{t("other")}</option>
                 </select>
               </label>
 
@@ -467,24 +467,24 @@ export default function InquiriesPage() {
               </label>
 
               <label className="space-y-2 text-sm text-slate-300 sm:col-span-2">
-                <span>Inquiry Details</span>
+                <span>{t("inquiryDetails")}</span>
                 <textarea
                   className={inputClass}
                   rows={3}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="What does the client need?"
+                  placeholder={t("whatClientNeeds")}
                 />
               </label>
 
               <label className="space-y-2 text-sm text-slate-300 sm:col-span-2">
-                <span>Internal Notes</span>
+                <span>{t("internalNotes")}</span>
                 <textarea
                   className={inputClass}
                   rows={3}
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  placeholder="Follow-up details for the team"
+                  placeholder={t("followUpDetails")}
                 />
               </label>
 
@@ -494,7 +494,7 @@ export default function InquiriesPage() {
                   disabled={saving}
                   className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold hover:bg-blue-400 disabled:opacity-50"
                 >
-                  {saving ? "Saving..." : editing ? "Save Changes" : "Create Inquiry"}
+                  {saving ? t("saving") : editing ? t("save") : t("createInquiry")}
                 </button>
                 <button type="button" className={buttonClass} onClick={() => setShowForm(false)}>
                   Cancel
@@ -510,16 +510,16 @@ export default function InquiriesPage() {
               className={inputClass}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search name, email, company, or service..."
+              placeholder={t("searchNameEmailCompanyService")}
               aria-label="Search inquiries"
             />
             <select
               className={inputClass}
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              aria-label="Filter by status"
+              aria-label={t("filterByStatus")}
             >
-              <option value="all">All statuses</option>
+              <option value="all">{t("allStatuses")}</option>
               {statuses.map((status) => (
                 <option key={status.value} value={status.value}>{status.label}</option>
               ))}
@@ -528,9 +528,9 @@ export default function InquiriesPage() {
               className={inputClass}
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              aria-label="Filter by priority"
+              aria-label={t("filterByPriority")}
             >
-              <option value="all">All priorities</option>
+              <option value="all">{t("allPriorities")}</option>
               {priorities.map((priority) => (
                 <option key={priority} value={priority}>{priority.toUpperCase()}</option>
               ))}
@@ -538,12 +538,12 @@ export default function InquiriesPage() {
           </div>
 
           {loading ? (
-            <div className="p-10 text-center text-sm text-slate-400">Loading inquiries...</div>
+            <div className="p-10 text-center text-sm text-slate-400">{t("loadingInquiries")}</div>
           ) : filteredInquiries.length === 0 ? (
             <div className="p-10 text-center">
-              <p className="font-medium">No inquiries found</p>
+              <p className="font-medium">{t("noInquiriesFound")}</p>
               <p className="mt-2 text-sm text-slate-400">
-                Add an inquiry or adjust your search and filters.
+                {t("adjustSearchFilters")}
               </p>
             </div>
           ) : (
@@ -551,12 +551,12 @@ export default function InquiriesPage() {
               <table className="w-full min-w-[1050px] text-left text-sm">
                 <thead className="bg-white/[0.03] text-xs uppercase tracking-wider text-slate-400">
                   <tr>
-                    <th className="px-5 py-4">Client</th>
-                    <th className="px-5 py-4">Service</th>
-                    <th className="px-5 py-4">Priority</th>
-                    <th className="px-5 py-4">Status</th>
-                    <th className="px-5 py-4">Received</th>
-                    <th className="px-5 py-4">Actions</th>
+                    <th className="px-5 py-4">{t("client")}</th>
+                    <th className="px-5 py-4">{t("service")}</th>
+                    <th className="px-5 py-4">{t("priority")}</th>
+                    <th className="px-5 py-4">{t("status")}</th>
+                    <th className="px-5 py-4">{t("received")}</th>
+                    <th className="px-5 py-4">{t("actions")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.06]">
@@ -577,7 +577,7 @@ export default function InquiriesPage() {
                           item.priority === "low" ? "bg-slate-400/15 text-slate-300" :
                           "bg-blue-400/15 text-blue-300"
                         }`}>
-                          {item.priority.toUpperCase()}
+                          {t(item.priority)}
                         </span>
                       </td>
                       <td className="px-5 py-4">
@@ -604,7 +604,7 @@ export default function InquiriesPage() {
                               onClick={() => void convertInquiry(item)}
                               disabled={convertingId === item.id}
                             >
-                              {convertingId === item.id ? "Converting..." : "Convert to Client"}
+                              {convertingId === item.id ? t("converting") : t("convertToClient")}
                             </button>
                           )}
                           <button type="button" className={buttonClass} onClick={() => startEdit(item)}>
