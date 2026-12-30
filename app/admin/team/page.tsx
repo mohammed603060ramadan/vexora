@@ -743,7 +743,7 @@ export default function TeamPage() {
               >
                 <thead>
                   <tr style={{ color: "#94a3b8", fontSize: "13px" }}>
-                    {["Email", "Administrator Since", "Access"].map(
+                    {["teamEmailHeading", "teamAdministratorSince", "teamAccess"].map(
                       (heading) => (
                         <th
                           key={heading}
@@ -1145,14 +1145,14 @@ export default function TeamPage() {
             <div style={{ padding: "35px 10px", textAlign: "center" }}>
               <p style={{ fontSize: "18px", fontWeight: 650 }}>
                 {query || statusFilter !== "all"
-                  ? "No matching team members"
-                  : "No team members yet"}
+                  ? t("teamNoMatchingMembers")
+                  : t("teamNoMembers")}
               </p>
 
               <p style={{ color: "#94a3b8" }}>
                 {query || statusFilter !== "all"
-                  ? "Try changing your search or status filter."
-                  : "Add your first team member to get started."}
+                  ? t("teamAdjustFilters")
+                  : t("teamAddFirstMember")}
               </p>
             </div>
           ) : (
@@ -1168,11 +1168,11 @@ export default function TeamPage() {
                 <thead>
                   <tr style={{ color: "#94a3b8", fontSize: "13px" }}>
                     {[
-                      "Member",
-                      "Contact",
-                      "{t("teamDepartment")}",
-                      "Status",
-                      "Added",
+                      "teamMember",
+                      "teamContact",
+                      "teamDepartment",
+                      "teamStatus",
+                      "teamAdded",
                       t("teamActions"),
                     ].map((heading) => (
                       <th
