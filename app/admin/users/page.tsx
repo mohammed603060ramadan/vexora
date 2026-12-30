@@ -183,7 +183,7 @@ export default function AdminUsersPage() {
               {t("userManagement")}<span className="text-blue-400">.</span>
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-              Manage your user directory, review account status, and organize access roles.
+              {t("manageUsersDesc")}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -205,10 +205,10 @@ export default function AdminUsersPage() {
 
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
-            { label: "Total users", value: stats.total, icon: "◎", note: "Live Supabase Auth directory", color: "text-white" },
-            { label: "Active accounts", value: stats.active, icon: "✓", note: "Confirmed and not suspended", color: "text-emerald-300" },
-            { label: "Pending review", value: stats.pending, icon: "◷", note: "Awaiting review", color: "text-amber-300" },
-            { label: "Internal team", value: stats.internal, icon: "⌘", note: "Admins, managers and staff", color: "text-blue-300" },
+            { label: t("totalUsers"), value: stats.total, icon: "◎", note: t("liveAuth"), color: "text-white" },
+            { label: t("activeAccounts"), value: stats.active, icon: "✓", note: t("confirmedActive"), color: "text-emerald-300" },
+            { label: t("pendingReview"), value: stats.pending, icon: "◷", note: t("awaitingReview"), color: "text-amber-300" },
+            { label: t("internalTeam"), value: stats.internal, icon: "⌘", note: t("adminsManagersStaff"), color: "text-blue-300" },
           ].map((stat) => (
             <article key={stat.label} className="rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#111a2a] to-[#0b101a] p-5">
               <div className="flex items-center justify-between">
@@ -224,13 +224,13 @@ export default function AdminUsersPage() {
         <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0c111b]">
           <div className="flex flex-col gap-4 border-b border-white/[0.07] p-5 xl:flex-row xl:items-center xl:justify-between">
             <div>
-              <h2 className="text-lg font-semibold">User directory</h2>
-              <p className="mt-1 text-xs text-slate-500">{filteredUsers.length} users displayed</p>
+              <h2 className="text-lg font-semibold">{t("userDirectory")}</h2>
+              <p className="mt-1 text-xs text-slate-500">{filteredUsers.length} {t("usersDisplayed")}</p>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:min-w-[700px]">
-              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, email, company..." aria-label="Search users" className="min-w-0 rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" />
+              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchUsers")} aria-label={t("searchUsers")} className="min-w-0 rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" />
               <select value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)} aria-label="Filter by role" className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
-                <option value="All">All roles</option>
+                <option value="All">{t("allRoles")}</option>
                 <option value="Admin">Admin</option>
                 <option value="Manager">Manager</option>
                 <option value="Employee">Employee</option>
@@ -238,10 +238,10 @@ export default function AdminUsersPage() {
                 <option value="Student">Student</option>
               </select>
               <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filter by status" className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
-                <option value="All">All statuses</option>
-                <option value="Active">Active</option>
-                <option value="Pending">Pending</option>
-                <option value="Suspended">Suspended</option>
+                <option value="All">{t("allStatuses")}</option>
+                <option value="Active">{t("active")}</option>
+                <option value="Pending">{t("pending")}</option>
+                <option value="Suspended">{t("suspended")}</option>
               </select>
             </div>
           </div>
