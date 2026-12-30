@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { supabase } from "@/lib/supabase/browser";
 
 type Enrollment = {
   id: string;
@@ -31,41 +30,29 @@ export default function AdminCourseEnrollmentsPage() {
   const [filter, setFilter] = useState("all");
 
   const load = useCallback(async () => {
-    const { data, error: queryError } = await supabase
-      .from("enrollments")
-      .select("id,student_id,course_id,status,progress_percent,enrolled_at")
-      .order("enrolled_at", { ascending: false });
+    try {
+      const response = await fetch("/api/admin/enrollments", {
+        method: "GET",
+        cache: "no-store",
+        credentials: "same-origin",
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(typeof payload.error === "string" ? payload.error : "Could not load course enrollments.");
+      }
 
-    if (queryError) {
-      setError(queryError.message);
-      setItems([]);
-      setLoading(false);
-      return;
-    }
-
-    const rows = (data ?? []) as Enrollment[];
-    setItems(rows);
-    const courseIds = [...new Set(rows.map((row) => row.course_id))];
-    const studentIds = [...new Set(rows.map((row) => row.student_id))];
-    const [courseResult, profileResult] = await Promise.all([
-      courseIds.length
-        ? supabase.from("courses").select("id,title,slug").in("id", courseIds)
-        : Promise.resolve({ data: [], error: null }),
-      studentIds.length
-        ? supabase.from("profiles").select("id,full_name").in("id", studentIds)
-        : Promise.resolve({ data: [], error: null }),
-    ]);
-
-    if (courseResult.error) {
-      setError("Enrollments loaded, but course titles could not be loaded: " + courseResult.error.message);
-    } else if (profileResult.error) {
-      setError("Enrollments loaded, but student names could not be loaded: " + profileResult.error.message);
-    } else {
+      setItems(Array.isArray(payload.enrollments) ? payload.enrollments : []);
+      setCourses(payload.courses && typeof payload.courses === "object" ? payload.courses : {});
+      setProfiles(payload.profiles && typeof payload.profiles === "object" ? payload.profiles : {});
       setError("");
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Could not load course enrollments.");
+      setItems([]);
+      setCourses({});
+      setProfiles({});
+    } finally {
+      setLoading(false);
     }
-    setCourses(Object.fromEntries((courseResult.data ?? []).map((row) => [row.id, row as Course])));
-    setProfiles(Object.fromEntries((profileResult.data ?? []).map((row) => [row.id, row as Profile])));
-    setLoading(false);
   }, []);
 
   const refresh = useCallback(() => {
