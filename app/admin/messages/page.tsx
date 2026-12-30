@@ -281,7 +281,7 @@ export default function AdminMessagesPage() {
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-400"
             >
               <span className="text-lg leading-none">+</span>
-              Add inquiry
+              {t("inboxAddInquiry")}
             </button>
           </div>
         </header>
@@ -296,7 +296,7 @@ export default function AdminMessagesPage() {
               type="button"
               onClick={clearNotice}
               className="text-blue-200 hover:text-white"
-              aria-label="Dismiss notification"
+              aria-label={t("inboxDismiss")}
             >
               ✕
             </button>
@@ -306,31 +306,31 @@ export default function AdminMessagesPage() {
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
             {
-              label: "Total messages",
+              label: t("inboxTotal"),
               value: stats.total,
               icon: "✉",
-              detail: "All conversations",
+              detail: t("inboxAllConversations"),
               accent: "text-white",
             },
             {
-              label: "Unread messages",
+              label: t("inboxUnread"),
               value: stats.unread,
               icon: "●",
-              detail: "Need your attention",
+              detail: t("inboxNeedAttention"),
               accent: "text-blue-300",
             },
             {
-              label: "Starred messages",
+              label: t("inboxStarred"),
               value: stats.starred,
               icon: "★",
-              detail: "Important conversations",
+              detail: t("inboxImportantConversations"),
               accent: "text-amber-300",
             },
             {
-              label: "Archived",
+              label: t("inboxArchived"),
               value: stats.archived,
               icon: "▤",
-              detail: "Stored conversations",
+              detail: t("inboxStoredConversations"),
               accent: "text-slate-300",
             },
           ].map((stat) => (
@@ -353,23 +353,22 @@ export default function AdminMessagesPage() {
         <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0c111b]">
           <div className="flex flex-col gap-4 border-b border-white/[0.07] p-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-lg font-semibold">Inbox</h2>
+              <h2 className="text-lg font-semibold">{t("inboxTitle")}</h2>
               <p className="mt-1 text-xs text-slate-500">
-                {filteredMessages.length} conversation
-                {filteredMessages.length === 1 ? "" : "s"} shown
+                {filteredMessages.length} {t("inboxConversationsShown")}
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:min-w-[650px]">
               <label className="relative block">
-                <span className="sr-only">Search messages</span>
+                <span className="sr-only">{t("inboxSearch")}</span>
                 <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">
                   ⌕
                 </span>
                 <input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search messages..."
+                  placeholder={t("inboxSearch")}
                   className="w-full rounded-xl border border-white/10 bg-[#080c14] py-3 pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-600 focus:border-blue-400/60"
                 />
               </label>
@@ -377,39 +376,39 @@ export default function AdminMessagesPage() {
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
-                aria-label="Filter by message status"
+                aria-label={t("inboxFilterStatus")}
                 className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60"
               >
-                <option value="All">All statuses</option>
-                <option value="Unread">Unread</option>
-                <option value="Read">Read</option>
-                <option value="Archived">Archived</option>
+                <option value="All">{t("inboxAllStatuses")}</option>
+                <option value="Unread">{t("inboxStatusUnread")}</option>
+                <option value="Read">{t("inboxStatusRead")}</option>
+                <option value="Archived">{t("inboxStatusArchived")}</option>
               </select>
 
               <select
                 value={priorityFilter}
                 onChange={(event) => setPriorityFilter(event.target.value)}
-                aria-label="Filter by priority"
+                aria-label={t("inboxFilterPriority")}
                 className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60"
               >
-                <option value="All">All priorities</option>
-                <option value="Urgent">Urgent</option>
-                <option value="Important">Important</option>
-                <option value="Normal">Normal</option>
+                <option value="All">{t("inboxAllPriorities")}</option>
+                <option value="Urgent">{t("inboxPriorityUrgent")}</option>
+                <option value="Important">{t("inboxPriorityImportant")}</option>
+                <option value="Normal">{t("inboxPriorityNormal")}</option>
               </select>
             </div>
           </div>
 
           {loading ? (
-            <div className="px-6 py-20 text-center text-sm text-slate-400">Loading live inquiries...</div>
+            <div className="px-6 py-20 text-center text-sm text-slate-400">{t("inboxLoading")}</div>
           ) : filteredMessages.length === 0 ? (
             <div className="px-6 py-20 text-center">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-2xl text-slate-400">
                 ✉
               </div>
-              <h3 className="mt-5 font-medium">No messages found</h3>
+              <h3 className="mt-5 font-medium">{t("inboxNoMessages")}</h3>
               <p className="mt-2 text-sm text-slate-500">
-                Try changing your search or filters, or add an inquiry.
+                {t("inboxEmptyHint")}
               </p>
               <button
                 type="button"
@@ -442,10 +441,10 @@ export default function AdminMessagesPage() {
                       }
                       aria-label={
                         message.starred
-                          ? "Remove star from message"
-                          : "Star message"
+                          ? t("inboxUnstarMessage")
+                          : t("inboxStarMessage")
                       }
-                      title={message.starred ? "Unstar" : "Star"}
+                      title={message.starred ? t("inboxUnstar") : t("inboxStar")}
                       className={`mt-1 shrink-0 text-lg transition hover:scale-110 ${
                         message.starred
                           ? "text-amber-300"
@@ -503,7 +502,7 @@ export default function AdminMessagesPage() {
                             : message.priority === "Important"
                               ? "◆ "
                               : "— "}
-                          {message.priority}
+                          {t(`inboxPriority_${message.priority.toLowerCase()}`)}
                         </span>
                         <span className="text-[11px] text-slate-600">
                           {message.id}
@@ -528,7 +527,7 @@ export default function AdminMessagesPage() {
                       }
                       className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400 transition hover:border-amber-400/30 hover:text-amber-200"
                     >
-                      {message.status === "Archived" ? "Restore" : "Archive"}
+                      {message.status === "Archived" ? t("inboxRestore") : t("inboxArchive")}
                     </button>
                   </div>
                 </article>
@@ -538,15 +537,15 @@ export default function AdminMessagesPage() {
 
           <div className="flex flex-col gap-2 border-t border-white/[0.07] px-5 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
             <span>
-              Showing {filteredMessages.length} of {messages.length} messages
+              {t("inboxShowing")} {filteredMessages.length} {t("inboxOf")} {messages.length} {t("inboxMessages")}
             </span>
-            <span>VEXORA Communication Center</span>
+            <span>{t("inboxCommunicationCenter")}</span>
           </div>
         </section>
 
         <footer className="flex flex-col gap-2 border-t border-white/[0.06] pt-5 text-xs leading-5 text-slate-600 sm:flex-row sm:justify-between">
-          <p>VEXORA Admin · Messages workspace</p>
-          <p>Live data from VEXORA inquiries · Updates are saved to Supabase</p>
+          <p>{t("inboxFooterTitle")}</p>
+          <p>{t("inboxFooterDescription")}</p>
         </footer>
       </div>
 
@@ -566,7 +565,7 @@ export default function AdminMessagesPage() {
             <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] p-5 sm:p-6">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-blue-300">
-                  Message details
+                  {t("inboxMessageDetails")}
                 </p>
                 <h2
                   id="message-detail-title"
@@ -581,7 +580,7 @@ export default function AdminMessagesPage() {
               <button
                 type="button"
                 onClick={() => setSelectedId(null)}
-                aria-label="Close message details"
+                aria-label={t("inboxCloseDetails")}
                 className="rounded-lg border border-white/10 px-3 py-2 text-slate-400 hover:bg-white/5 hover:text-white"
               >
                 ✕
@@ -616,11 +615,11 @@ export default function AdminMessagesPage() {
                 <span
                   className={`rounded-full border border-white/10 px-3 py-1 text-xs ${priorityStyles[selectedMessage.priority]}`}
                 >
-                  {selectedMessage.priority} priority
+                  {t(`inboxPriority_${selectedMessage.priority.toLowerCase()}`)} {t("inboxPrioritySuffix")}
                 </span>
                 {selectedMessage.starred && (
                   <span className="rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1 text-xs text-amber-200">
-                    ★ Starred
+                    ★ {t("inboxStarredBadge")}
                   </span>
                 )}
               </div>
@@ -648,9 +647,9 @@ export default function AdminMessagesPage() {
                   }
                   className="w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60"
                 >
-                  <option value="Normal">Normal</option>
-                  <option value="Important">Important</option>
-                  <option value="Urgent">Urgent</option>
+                  <option value="Normal">{t("inboxPriorityNormal")}</option>
+                  <option value="Important">{t("inboxPriorityImportant")}</option>
+                  <option value="Urgent">{t("inboxPriorityUrgent")}</option>
                 </select>
               </div>
 
@@ -659,7 +658,7 @@ export default function AdminMessagesPage() {
                   href={`mailto:${selectedMessage.email}?subject=${encodeURIComponent(`Re: ${selectedMessage.subject}`)}`}
                   className="inline-flex flex-1 items-center justify-center rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-400"
                 >
-                  Reply by email ↗
+                  {t("inboxReplyEmail")} ↗
                 </a>
                 <button
                   type="button"
@@ -670,7 +669,7 @@ export default function AdminMessagesPage() {
                   }
                   className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 hover:bg-white/[0.04]"
                 >
-                  {selectedMessage.starred ? "★ Unstar" : "☆ Star"}
+                  {selectedMessage.starred ? `★ ${t("inboxUnstar")}` : `☆ ${t("inboxStar")}`}
                 </button>
                 <button
                   type="button"
@@ -685,8 +684,8 @@ export default function AdminMessagesPage() {
                   className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 hover:bg-white/[0.04]"
                 >
                   {selectedMessage.status === "Archived"
-                    ? "Restore"
-                    : "Archive"}
+                    ? t("inboxRestore")
+                    : t("inboxArchive")}
                 </button>
               </div>
             </div>
@@ -710,16 +709,16 @@ export default function AdminMessagesPage() {
             <div className="flex items-center justify-between border-b border-white/[0.08] p-5">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-blue-300">
-                  Workspace tools
+                  {t("inboxWorkspaceTools")}
                 </p>
                 <h2 id="compose-title" className="mt-2 text-xl font-semibold">
-                  Add inquiry
+                  {t("inboxAddInquiry")}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCompose(false)}
-                aria-label="Close form"
+                aria-label={t("inboxCloseForm")}
                 className="rounded-lg border border-white/10 px-3 py-2 text-slate-400 hover:text-white"
               >
                 ✕
@@ -728,13 +727,12 @@ export default function AdminMessagesPage() {
 
             <form onSubmit={createMessage} className="space-y-4 p-5">
               <p className="rounded-xl border border-amber-300/15 bg-amber-300/[0.05] p-3 text-xs leading-5 text-amber-100/80">
-                This form creates a local test record only. It does not send a
-                message or contact a real recipient.
+                {t("inboxTestRecordNotice")}
               </p>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="text-xs text-slate-400">
-                  Sender name *
+                  {t("inboxSenderName")} *
                   <input
                     required
                     maxLength={100}
@@ -743,11 +741,11 @@ export default function AdminMessagesPage() {
                       setCompose({ ...compose, name: event.target.value })
                     }
                     className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60"
-                    placeholder="Full name"
+                    placeholder={t("inboxFullNamePlaceholder")}
                   />
                 </label>
                 <label className="text-xs text-slate-400">
-                  Email address *
+                  {t("inboxEmail")} *
                   <input
                     required
                     type="email"
@@ -757,7 +755,7 @@ export default function AdminMessagesPage() {
                       setCompose({ ...compose, email: event.target.value })
                     }
                     className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60"
-                    placeholder="name@example.com"
+                    placeholder={t("inboxEmailPlaceholder")}
                   />
                 </label>
               </div>
@@ -771,12 +769,12 @@ export default function AdminMessagesPage() {
                     setCompose({ ...compose, company: event.target.value })
                   }
                   className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60"
-                  placeholder="Company name (optional)"
+                  placeholder={t("inboxCompanyPlaceholder")}
                 />
               </label>
 
               <label className="block text-xs text-slate-400">
-                Subject *
+                {t("inboxSubject")} *
                 <input
                   required
                   maxLength={200}
@@ -785,12 +783,12 @@ export default function AdminMessagesPage() {
                     setCompose({ ...compose, subject: event.target.value })
                   }
                   className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60"
-                  placeholder="Message subject"
+                  placeholder={t("inboxSubjectPlaceholder")}
                 />
               </label>
 
               <label className="block text-xs text-slate-400">
-                Message content *
+                {t("inboxMessageContent")} *
                 <textarea
                   required
                   rows={5}
@@ -800,7 +798,7 @@ export default function AdminMessagesPage() {
                     setCompose({ ...compose, message: event.target.value })
                   }
                   className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60"
-                  placeholder="Write the inquiry details..."
+                  placeholder={t("inboxMessagePlaceholder")}
                 />
               </label>
 
@@ -816,9 +814,9 @@ export default function AdminMessagesPage() {
                   }
                   className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60"
                 >
-                  <option value="Normal">Normal</option>
-                  <option value="Important">Important</option>
-                  <option value="Urgent">Urgent</option>
+                  <option value="Normal">{t("inboxPriorityNormal")}</option>
+                  <option value="Important">{t("inboxPriorityImportant")}</option>
+                  <option value="Urgent">{t("inboxPriorityUrgent")}</option>
                 </select>
               </label>
 
@@ -835,7 +833,7 @@ export default function AdminMessagesPage() {
                   disabled={saving}
                   className="flex-1 rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-400 disabled:opacity-60"
                 >
-                  {saving ? "Saving..." : "Add inquiry"}
+                  {saving ? "Saving..." : "{t("inboxAddInquiry")}"}
                 </button>
               </div>
             </form>
