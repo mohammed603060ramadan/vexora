@@ -86,12 +86,12 @@ function escapeCsv(value: unknown) {
   return `"${text.replace(/"/g, '""')}"`;
 }
 
-function downloadClientsCsv(clients: Client[]) {
+function downloadClientsCsv(clients: Client[], companyLabel: string) {
   const headers = [
     "Name",
     "Email",
     "Phone",
-    t("company"),
+    companyLabel,
     "Notes",
     "Created At",
   ];
@@ -536,7 +536,7 @@ export default function ClientsPage() {
             <button
               type="button"
               disabled={loading || clients.length === 0}
-              onClick={() => downloadClientsCsv(filteredClients)}
+              onClick={() => downloadClientsCsv(filteredClients, t("company"))}
               className={buttonClass}
             >
               {t("exportCsv")}
