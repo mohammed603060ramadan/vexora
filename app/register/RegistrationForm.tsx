@@ -37,7 +37,7 @@ export default function RegistrationForm({ kind }: { kind: FormKind }) {
     } : {
       name: form.fullName, email: form.email, phone: form.phone, company: form.company,
       service: form.service,
-      subject: form.budget ? "{t("budgetLabel")}: " + form.budget : "Website client inquiry",
+      subject: form.budget ? t("budgetLabel") + ": " + form.budget : "Website client inquiry",
       message: form.message, website: form.website,
     };
     try {
