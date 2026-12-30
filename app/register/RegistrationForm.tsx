@@ -119,14 +119,14 @@ export default function RegistrationForm({ kind }: { kind: FormKind }) {
                 </label>
               </div>
               <label className="block text-sm text-slate-300">{t("projectDetails")}
-                <textarea className={fieldClass} rows={6} minLength={10} maxLength={5000} required value={form.message} onChange={(e) => update("message", e.target.value)} placeholder="{t("projectHint")}" />
+                <textarea className={fieldClass} rows={6} minLength={10} maxLength={5000} required value={form.message} onChange={(e) => update("message", e.target.value)} placeholder={t("projectHint")} />
               </label>
             </>
           )}
           <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
             <label>{t("leaveEmpty")}<input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} /></label>
           </div>
-          <button type="submit" disabled={busy} className={"inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 " + (isStudent ? "bg-cyan-500 text-slate-950 hover:bg-cyan-300" : "bg-blue-500 text-white hover:bg-blue-400")}>{busy ? "{t("submitting")}" : isStudent ? "{t("submitStudent")}" : "{t("sendInquiry")}"}</button>
+          <button type="submit" disabled={busy} className={"inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 " + (isStudent ? "bg-cyan-500 text-slate-950 hover:bg-cyan-300" : "bg-blue-500 text-white hover:bg-blue-400")}>{busy ? t("submitting") : isStudent ? t("submitStudent") : t("sendInquiry")}</button>
           <p className="text-xs leading-5 text-slate-500">{isStudent ? t("studentNotice") : t("clientNotice")}</p>
         </form>
       </div>
