@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Service = {
   id: string;
@@ -140,6 +141,7 @@ async function requestApi<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export default function AdminServicesPage() {
+  const { t } = useLanguage();
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -287,19 +289,19 @@ export default function AdminServicesPage() {
     }
 
     if (days !== null && (!Number.isInteger(days) || days < 0)) {
-      setError("Duration must be a whole number of days greater than or equal to zero.");
+      setError("{t("duration")} must be a whole number of days greater than or equal to zero.");
       return;
     }
 
     if (!Number.isInteger(displayOrder)) {
-      setError("Display order must be a whole number.");
+      setError("{t("displayOrder")} must be a whole number.");
       return;
     }
 
     const currency = form.currency.trim().toUpperCase();
 
     if (!/^[A-Z]{3}$/.test(currency)) {
-      setError("Currency must be a three-letter code, such as USD or EGP.");
+      setError("{t("currency")} must be a three-letter code, such as USD or EGP.");
       return;
     }
 
@@ -482,19 +484,19 @@ export default function AdminServicesPage() {
         <section className="grid gap-4 sm:grid-cols-3">
           {[
             {
-              label: "Total Services",
+              label: t("totalServices"),
               value: services.length,
-              detail: "All registered services",
+              detail: t("allRegisteredServices"),
             },
             {
-              label: "Active Services",
+              label: t("activeServices"),
               value: activeCount,
-              detail: "Currently marked active",
+              detail: t("currentlyMarkedActive"),
             },
             {
-              label: "Other Statuses",
+              label: t("otherStatuses"),
               value: inactiveCount,
-              detail: "Services not marked active",
+              detail: t("servicesNotActive"),
             },
           ].map((item) => (
             <article
@@ -514,21 +516,21 @@ export default function AdminServicesPage() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search by name, slug, or description..."
+              placeholder={t("searchServicesPlaceholder")}
               className={`${inputClass} flex-1`}
-              aria-label="Search services"
+              aria-label={t("searchServices")}
             />
 
             <select
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value)}
               className={`${inputClass} sm:max-w-52`}
-              aria-label="Filter by status"
+              aria-label={t("filterByStatus")}
             >
-              <option value="all">All statuses</option>
-              <option value="active">Active</option>
-              <option value="inactive">Inactive</option>
-              <option value="archived">Archived</option>
+              <option value="all">{t("allStatuses")}</option>
+              <option value="active">{t("active")}</option>
+              <option value="inactive">{t("inactive")}</option>
+              <option value="archived">{t("archived")}</option>
             </select>
 
             <button
@@ -537,21 +539,21 @@ export default function AdminServicesPage() {
               disabled={loading}
               className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 transition hover:bg-white/5 disabled:opacity-50"
             >
-              {loading ? "Loading..." : "Refresh"}
+              {loading ? t("loading") : t("refresh")}
             </button>
           </div>
 
           {loading ? (
             <div className="p-12 text-center text-sm text-slate-400">
-              Loading services...
+              {t("loadingServices")}
             </div>
           ) : filteredServices.length === 0 ? (
             <div className="p-12 text-center">
               <p className="font-semibold text-slate-200">
-                No services found
+                {t("noServicesFound")}
               </p>
               <p className="mt-2 text-sm text-slate-500">
-                Add a service or change your search filters.
+                {t("addServiceOrChangeFilters")}
               </p>
             </div>
           ) : (
@@ -560,13 +562,13 @@ export default function AdminServicesPage() {
                 <table className="w-full text-left text-sm">
                   <thead className="bg-white/[0.03] text-xs uppercase tracking-wider text-slate-400">
                     <tr>
-                      <th className="px-5 py-4 font-medium">Service</th>
-                      <th className="px-5 py-4 font-medium">Price</th>
-                      <th className="px-5 py-4 font-medium">Duration</th>
-                      <th className="px-5 py-4 font-medium">Status</th>
-                      <th className="px-5 py-4 font-medium">Order</th>
+                      <th className="px-5 py-4 font-medium">{t("service")}</th>
+                      <th className="px-5 py-4 font-medium">{t("price")}</th>
+                      <th className="px-5 py-4 font-medium">{t("duration")}</th>
+                      <th className="px-5 py-4 font-medium">{t("status")}</th>
+                      <th className="px-5 py-4 font-medium">{t("order")}</th>
                       <th className="px-5 py-4 text-right font-medium">
-                        Actions
+                        {t("actions")}
                       </th>
                     </tr>
                   </thead>
@@ -591,12 +593,12 @@ export default function AdminServicesPage() {
                         </td>
                         <td className="px-5 py-4 text-slate-300">
                           {service.starting_price === null
-                            ? "Contact us"
+                            ? t("contactUs")
                             : `${service.starting_price} ${service.currency.trim()}`}
                         </td>
                         <td className="px-5 py-4 text-slate-300">
                           {service.estimated_days === null
-                            ? "Not set"
+                            ? t("notSet")
                             : `${service.estimated_days} days`}
                         </td>
                         <td className="px-5 py-4">
@@ -630,10 +632,10 @@ export default function AdminServicesPage() {
                               className="rounded-lg border border-white/10 px-3 py-2 text-xs hover:bg-white/5 disabled:opacity-50"
                             >
                               {busyId === service.id
-                                ? "Processing..."
+                                ? t("processing")
                                 : service.status === "active"
-                                  ? "Deactivate"
-                                  : "Activate"}
+                                  ? t("deactivate")
+                                   : t("activate")}}
                             </button>
                             <button
                               type="button"
@@ -677,18 +679,18 @@ export default function AdminServicesPage() {
 
                     <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                       <div>
-                        <p className="text-xs text-slate-500">Starting price</p>
+                        <p className="text-xs text-slate-500">{t("startingPrice")}</p>
                         <p className="mt-1 text-slate-200">
                           {service.starting_price === null
-                            ? "Contact us"
+                            ? t("contactUs")
                             : `${service.starting_price} ${service.currency.trim()}`}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs text-slate-500">Duration</p>
+                        <p className="text-xs text-slate-500">{t("duration")}</p>
                         <p className="mt-1 text-slate-200">
                           {service.estimated_days === null
-                            ? "Not set"
+                            ? t("notSet")
                             : `${service.estimated_days} days`}
                         </p>
                       </div>
@@ -710,10 +712,10 @@ export default function AdminServicesPage() {
                         className="rounded-lg border border-white/10 px-3 py-2 text-xs disabled:opacity-50"
                       >
                         {busyId === service.id
-                          ? "Processing..."
+                          ? t("processing")
                           : service.status === "active"
-                            ? "Deactivate"
-                            : "Activate"}
+                            ? t("deactivate")
+                             : t("activate")}}
                       </button>
                       <button
                         type="button"
@@ -731,7 +733,7 @@ export default function AdminServicesPage() {
           )}
 
           <div className="border-t border-white/10 px-5 py-4 text-xs text-slate-500">
-            Showing {filteredServices.length} of {services.length} services
+            {t("showing")} {filteredServices.length} {t("of")} {services.length} {t("services")}
           </div>
         </section>
 
@@ -751,17 +753,17 @@ export default function AdminServicesPage() {
               <div className="flex items-center justify-between border-b border-white/10 p-5">
                 <div>
                   <h2 id="service-form-title" className="text-xl font-bold">
-                    {editingId ? "Edit Service" : "Add New Service"}
+                    {editingId ? t("editService") : t("addNewService")}
                   </h2>
                   <p className="mt-1 text-sm text-slate-400">
-                    Enter the service details below.
+                    {t("enterServiceDetails")}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={closeForm}
                   disabled={saving}
-                  aria-label="Close form"
+                  aria-label={t("closeForm")}
                   className="rounded-lg px-3 py-2 text-slate-400 hover:bg-white/5 hover:text-white"
                 >
                   ×
@@ -771,7 +773,7 @@ export default function AdminServicesPage() {
               <form onSubmit={handleSubmit} className="space-y-5 p-5">
                 <div>
                   <label htmlFor="service-name" className={labelClass}>
-                    Service name *
+                    {t("serviceName")} *
                   </label>
                   <input
                     id="service-name"
@@ -789,13 +791,13 @@ export default function AdminServicesPage() {
                       }));
                     }}
                     className={inputClass}
-                    placeholder="Software Development"
+                    placeholder={t("serviceNameExample")}
                   />
                 </div>
 
                 <div>
                   <label htmlFor="service-slug" className={labelClass}>
-                    URL slug *
+                    {t("urlSlug")} *
                   </label>
                   <input
                     id="service-slug"
@@ -810,13 +812,13 @@ export default function AdminServicesPage() {
                     placeholder="software-development"
                   />
                   <p className="mt-2 text-xs text-slate-500">
-                    The slug must be unique. It will be normalized before saving.
+                    {t("slugUniqueHint")}
                   </p>
                 </div>
 
                 <div>
                   <label htmlFor="service-description" className={labelClass}>
-                    Description
+                    {t("description")}
                   </label>
                   <textarea
                     id="service-description"
@@ -826,14 +828,14 @@ export default function AdminServicesPage() {
                       updateForm("description", event.target.value)
                     }
                     className={inputClass}
-                    placeholder="Describe what this service offers..."
+                    placeholder={t("serviceDescriptionPlaceholder")}
                   />
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="service-price" className={labelClass}>
-                      Starting price
+                      {t("startingPrice")}
                     </label>
                     <input
                       id="service-price"
@@ -845,13 +847,13 @@ export default function AdminServicesPage() {
                         updateForm("starting_price", event.target.value)
                       }
                       className={inputClass}
-                      placeholder="Leave empty if not set"
+                      placeholder={t("leaveEmptyIfUnset")}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="service-currency" className={labelClass}>
-                      Currency
+                      {t("currency")}
                     </label>
                     <input
                       id="service-currency"
@@ -869,7 +871,7 @@ export default function AdminServicesPage() {
 
                   <div>
                     <label htmlFor="service-days" className={labelClass}>
-                      Estimated days
+                      {t("estimatedDays")}
                     </label>
                     <input
                       id="service-days"
@@ -881,7 +883,7 @@ export default function AdminServicesPage() {
                         updateForm("estimated_days", event.target.value)
                       }
                       className={inputClass}
-                      placeholder="Optional"
+                      placeholder={t("optional")}
                     />
                   </div>
 
@@ -897,15 +899,15 @@ export default function AdminServicesPage() {
                       }
                       className={inputClass}
                     >
-                      <option value="active">Active</option>
-                      <option value="inactive">Inactive</option>
-                      <option value="archived">Archived</option>
+                      <option value="active">{t("active")}</option>
+                      <option value="inactive">{t("inactive")}</option>
+                      <option value="archived">{t("archived")}</option>
                     </select>
                   </div>
 
                   <div className="sm:col-span-2">
                     <label htmlFor="service-order" className={labelClass}>
-                      Display order
+                      {t("displayOrder")}
                     </label>
                     <input
                       id="service-order"
@@ -918,7 +920,7 @@ export default function AdminServicesPage() {
                       className={inputClass}
                     />
                     <p className="mt-2 text-xs text-slate-500">
-                      Smaller numbers appear first.
+                      {t("smallerNumbersFirst")}
                     </p>
                   </div>
                 </div>
@@ -930,7 +932,7 @@ export default function AdminServicesPage() {
                     disabled={saving}
                     className="rounded-xl border border-white/10 px-5 py-3 text-sm text-slate-300 hover:bg-white/5 disabled:opacity-50"
                   >
-                    Cancel
+                    {t("cancel")}
                   </button>
                   <button
                     type="submit"
@@ -938,10 +940,10 @@ export default function AdminServicesPage() {
                     className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {saving
-                      ? "Saving..."
+                      ? t("saving")
                       : editingId
-                        ? "Save Changes"
-                        : "Create Service"}
+                        ? t("saveChanges")
+                         : t("createService")}}
                   </button>
                 </div>
               </form>
