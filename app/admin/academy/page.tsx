@@ -413,11 +413,11 @@ export default function AcademyPage() {
                 onChange={(event) => updateForm("category", event.target.value as CourseForm["category"])}
                 className={fieldClass}
               >
-                <option value="Cybersecurity">Cybersecurity</option>
-                <option value="Software Development">Software Development</option>
-                <option value="Networks & Infrastructure">Networks &amp; Infrastructure</option>
-                <option value="Data Analytics">Data Analytics</option>
-                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="Cybersecurity">{t("adminCourseCategoryCybersecurity")}</option>
+                <option value="Software Development">{t("adminCourseCategorySoftware")}</option>
+                <option value="Networks & Infrastructure">{t("adminCourseCategoryNetworks")}</option>
+                <option value="Data Analytics">{t("adminCourseCategoryAnalytics")}</option>
+                <option value="Digital Marketing">{t("adminCourseCategoryMarketing")}</option>
               </select>
               <p className="mt-2 text-xs text-gray-500">{t("adminCoursePublishedTrackHint")}</p>
             </div>
@@ -489,7 +489,7 @@ export default function AcademyPage() {
                   onChange={(event) =>
                     updateForm("estimated_hours", event.target.value)
                   }
-                  placeholder="e.g. 20"
+                  placeholder={t("adminCourseHoursPlaceholder")}
                   className={fieldClass}
                 />
               </div>
@@ -625,7 +625,7 @@ export default function AcademyPage() {
           </div>
         ) : error ? (
           <div className="py-8 text-center text-sm text-gray-500">
-            Fix the error, then select “{t("adminCourseRefresh")}”.
+            {t("adminCourseFixRefresh")}
           </div>
         ) : filteredCourses.length === 0 ? (
           <div className="py-16 text-center">
