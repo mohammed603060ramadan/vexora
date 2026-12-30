@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type StudentProfile = {
   full_name: string | null;
@@ -102,9 +103,9 @@ const resources = [
 ];
 
 const navigation = [
-  { label: "Overview", href: "/student", icon: "▦" },
-  { label: "Academy", href: "/academy", icon: "▤" },
-  { label: "Profile & Security", href: "/account/profile", icon: "◉" },
+  { label: t("overview"), href: "/student", icon: "▦" },
+  { label: t("academy"), href: "/academy", icon: "▤" },
+  { label: t("profileSecurity"), href: "/account/profile", icon: "◉" },
   { label: "Main Website", href: "/", icon: "⌂" },
 ];
 
@@ -155,6 +156,7 @@ function safeProgress(value: number) {
 }
 
 export default function StudentDashboard() {
+  const { t } = useLanguage();
   const router = useRouter();
 
   const [profile, setProfile] = useState<StudentProfile | null>(null);
@@ -613,7 +615,7 @@ export default function StudentDashboard() {
               technologies and keep building your technical skills.
             </p>
             <Link href="/academy" className="primary-button">
-              Explore the Academy <span aria-hidden="true">→</span>
+              {t("exploreAcademy")} <span aria-hidden="true">→</span>
             </Link>
           </div>
 
@@ -679,8 +681,8 @@ export default function StudentDashboard() {
         <section className="section-block">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">YOUR WORKSPACE</p>
-              <h2>My Projects</h2>
+              <p className="eyebrow">{t("workspace")}</p>
+              <h2>{t("myProjects")}</h2>
               <p className="section-description">Projects associated with your client account, including completed work.</p>
             </div>
             <span className="resource-count">{studentProjects.length} projects</span>
