@@ -289,19 +289,19 @@ export default function AdminServicesPage() {
     }
 
     if (days !== null && (!Number.isInteger(days) || days < 0)) {
-      setError("{t("duration")} must be a whole number of days greater than or equal to zero.");
+      setError(`${t("duration")} must be a whole number of days greater than or equal to zero.`);
       return;
     }
 
     if (!Number.isInteger(displayOrder)) {
-      setError("{t("displayOrder")} must be a whole number.");
+      setError(`${t("displayOrder")} must be a whole number.`);
       return;
     }
 
     const currency = form.currency.trim().toUpperCase();
 
     if (!/^[A-Z]{3}$/.test(currency)) {
-      setError("{t("currency")} must be a three-letter code, such as USD or EGP.");
+      setError(`${t("currency")} must be a three-letter code, such as USD or EGP.`);
       return;
     }
 
