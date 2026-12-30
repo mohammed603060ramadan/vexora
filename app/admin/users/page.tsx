@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type UserRole = "Admin" | "Manager" | "Employee" | "Client" | "Student";
 type UserStatus = "Active" | "Pending" | "Suspended";
@@ -38,6 +39,7 @@ function initials(name: string) {
 }
 
 export default function AdminUsersPage() {
+  const { t } = useLanguage();
   const [users, setUsers] = useState<UserItem[]>(initialUsers);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -178,7 +180,7 @@ export default function AdminUsersPage() {
               VEXORA / Administration
             </div>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              User Management<span className="text-blue-400">.</span>
+              {t("userManagement")}<span className="text-blue-400">.</span>
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
               Manage your user directory, review account status, and organize access roles.
@@ -186,10 +188,10 @@ export default function AdminUsersPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/admin" className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.04]">
-              ← Dashboard
+              ← {t("dashboard")}
             </Link>
             <button type="button" onClick={() => { setNotice(""); setShowForm(true); }} className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-400">
-              + Invite user
+              + {t("inviteUser")}
             </button>
           </div>
         </header>
@@ -400,7 +402,7 @@ export default function AdminUsersPage() {
             <div className="flex items-center justify-between border-b border-white/[0.08] p-5">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-blue-300">Directory tools</p>
-                <h2 id="add-user-title" className="mt-2 text-xl font-semibold">Invite user</h2>
+                <h2 id="add-user-title" className="mt-2 text-xl font-semibold">{t("inviteUser")}</h2>
               </div>
               <button type="button" onClick={() => setShowForm(false)} aria-label="Close form" className="rounded-lg border border-white/10 px-3 py-2 text-slate-400">✕</button>
             </div>
