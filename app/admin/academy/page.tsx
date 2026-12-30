@@ -4,6 +4,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 import { supabase } from "@/lib/supabase/browser";
 
 type Course = {
@@ -48,24 +49,6 @@ const initialForm: CourseForm = {
   status: "draft",
 };
 
-const difficultyLabels: Record<string, string> = {
-  beginner: "Beginner",
-  intermediate: "Intermediate",
-  advanced: "Advanced",
-};
-
-const typeLabels: Record<string, string> = {
-  online: "Online",
-  in_person: "In person",
-  hybrid: "Hybrid",
-};
-
-const statusLabels: Record<string, string> = {
-  draft: "Draft",
-  published: "Published",
-  archived: "Archived",
-};
-
 const statusStyles: Record<string, string> = {
   draft: "border-amber-400/20 bg-amber-400/10 text-amber-300",
   published: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
@@ -86,6 +69,14 @@ function createSlug(value: string) {
 }
 
 export default function AcademyPage() {
+  const { t, dir, locale } = useLanguage();
+  const categoryKeys: Record<string, string> = {
+    "Cybersecurity": "adminCourseCategoryCybersecurity",
+    "Software Development": "adminCourseCategorySoftware",
+    "Networks & Infrastructure": "adminCourseCategoryNetworks",
+    "Data Analytics": "adminCourseCategoryAnalytics",
+    "Digital Marketing": "adminCourseCategoryMarketing",
+  };
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -124,12 +115,12 @@ export default function AcademyPage() {
         setCourses((data ?? []) as Course[]);
       }
     } catch {
-      setError("An unexpected error occurred while loading courses.");
+      setError(t("adminCourseLoadUnexpected"));
       setCourses([]);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void loadCourses();
@@ -154,7 +145,7 @@ export default function AcademyPage() {
     const title = form.title.trim();
 
     if (!title) {
-      setFormError("Enter a course title first.");
+      setFormError(t("adminCourseTitleRequired"));
       return;
     }
 
@@ -165,7 +156,7 @@ export default function AcademyPage() {
 
     if (!slug) {
       setFormError(
-        "Could not generate a valid slug. Use English letters and numbers."
+        t("adminCourseSlugInvalid")
       );
       return;
     }
@@ -173,11 +164,11 @@ export default function AcademyPage() {
     const coverImageUrl = form.cover_image_url.trim();
     const promoVideoUrl = form.promo_video_url.trim();
     if (coverImageUrl && !/^https?:\/\//i.test(coverImageUrl)) {
-      setFormError("Cover image URL must start with http:// or https://.");
+      setFormError(t("adminCourseCoverUrlInvalid"));
       return;
     }
     if (promoVideoUrl && !/^https?:\/\//i.test(promoVideoUrl)) {
-      setFormError("Promo video URL must start with http:// or https://.");
+      setFormError(t("adminCourseVideoUrlInvalid"));
       return;
     }
 
@@ -190,7 +181,7 @@ export default function AcademyPage() {
       hours !== null &&
       (!Number.isInteger(hours) || hours < 1)
     ) {
-      setFormError("Estimated hours must be a positive whole number.");
+      setFormError(t("adminCourseHoursInvalid"));
       return;
     }
 
@@ -213,28 +204,28 @@ export default function AcademyPage() {
       if (insertError) {
         if (insertError.code === "23505") {
           setFormError(
-            "This slug is already in use. Choose a different slug."
+            t("adminCourseSlugExists")
           );
         } else if (
           insertError.code === "42501" ||
           insertError.message.toLowerCase().includes("row-level security")
         ) {
           setFormError(
-            "You do not have permission to add courses. Check the administrator role and Supabase RLS policies."
+            t("adminCoursePermissionDenied")
           );
         } else {
-          setFormError(`Could not save course: ${insertError.message}`);
+          setFormError(`${t("adminCourseSaveFailed")}: ${insertError.message}`);
         }
         return;
       }
 
       setForm(initialForm);
       setShowForm(false);
-      setSuccessMessage("Course created and saved successfully.");
+      setSuccessMessage(t("adminCourseCreated"));
 
       await loadCourses();
     } catch {
-      setFormError("An unexpected error occurred while saving the course. Please try again.");
+      setFormError(t("adminCourseSaveUnexpected"));
     } finally {
       setSaving(false);
     }
@@ -267,11 +258,11 @@ export default function AcademyPage() {
   ).length;
 
   return (
-    <div dir="ltr" className="mx-auto max-w-7xl text-white">
+    <div dir={dir} className="mx-auto max-w-7xl text-white">
       <header className="flex flex-col gap-5 border-b border-white/[0.08] pb-7 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-semibold tracking-[0.18em] text-blue-400">
-            VEXORA / ACADEMY
+            VEXORA / {t("adminCourseAcademy")}
           </p>
 
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -279,12 +270,12 @@ export default function AcademyPage() {
           </h1>
 
           <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-400">
-            Create training courses and monitor their publication status from the VEXORA control center.
+            {t("adminCourseIntro")}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <Link href="/academy/courses" target="_blank" className="inline-flex w-fit items-center justify-center gap-2 rounded-xl border border-blue-400/20 px-4 py-3 text-sm font-semibold text-blue-200 transition hover:border-blue-400/40 hover:bg-blue-400/[0.06]">View public courses ↗</Link>
+          <Link href="/academy/courses" target="_blank" className="inline-flex w-fit items-center justify-center gap-2 rounded-xl border border-blue-400/20 px-4 py-3 text-sm font-semibold text-blue-200 transition hover:border-blue-400/40 hover:bg-blue-400/[0.06]">{t("adminCourseViewPublic")} ↗</Link>
           <button
             type="button"
             onClick={() => {
@@ -295,7 +286,7 @@ export default function AcademyPage() {
             className="inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold transition hover:bg-blue-500"
           >
             <span aria-hidden="true">{showForm ? "×" : "+"}</span>
-            {showForm ? "Close form" : "Add new course"}
+            {showForm ? t("adminCourseCloseForm") : t("adminCourseAddNew")}
           </button>
 
           <button
@@ -305,7 +296,7 @@ export default function AcademyPage() {
             className="inline-flex w-fit items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm transition hover:border-blue-400/40 hover:bg-white/[0.04] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span aria-hidden="true">↻</span>
-            Refresh data
+            {t("adminCourseRefresh")}
           </button>
         </div>
       </header>
@@ -323,12 +314,11 @@ export default function AcademyPage() {
         <section className="mt-7 rounded-2xl border border-blue-400/20 bg-[#0d121d] p-5 sm:p-7">
           <div className="mb-6">
             <p className="text-xs font-semibold tracking-wider text-blue-400">
-              NEW COURSE
+              {t("adminCourseNewLabel")}
             </p>
-            <h2 className="mt-2 text-xl font-bold">Create a new course</h2>
+            <h2 className="mt-2 text-xl font-bold">{t("adminCourseCreateTitle")}</h2>
             <p className="mt-2 text-sm leading-7 text-gray-400">
-              Enter course details and save them to the database. Draft courses will not be visible to learners
-              until they are published.
+              {t("adminCourseCreateIntro")}
             </p>
           </div>
 
@@ -339,7 +329,7 @@ export default function AcademyPage() {
                   htmlFor="course-title"
                   className="mb-2 block text-sm font-medium text-gray-300"
                 >
-                  Course title <span className="text-red-400">*</span>
+                  {t("adminCourseTitle")} <span className="text-red-400">*</span>
                 </label>
                 <input
                   id="course-title"
@@ -349,7 +339,7 @@ export default function AcademyPage() {
                   onChange={(event) =>
                     updateForm("title", event.target.value)
                   }
-                  placeholder="e.g. Cybersecurity Fundamentals"
+                  placeholder={t("adminCourseTitlePlaceholder")}
                   className={fieldClass}
                 />
               </div>
@@ -359,7 +349,7 @@ export default function AcademyPage() {
                   htmlFor="course-slug"
                   className="mb-2 block text-sm font-medium text-gray-300"
                 >
-                  Course slug
+                  {t("adminCourseSlug")}
                 </label>
                 <input
                   id="course-slug"
@@ -368,12 +358,11 @@ export default function AcademyPage() {
                   onChange={(event) =>
                     updateForm("slug", event.target.value)
                   }
-                  placeholder="cybersecurity-basics"
+                  placeholder={t("adminCourseSlugPlaceholder")}
                   className={fieldClass}
                 />
                 <p className="mt-2 text-xs leading-5 text-gray-500">
-                  Leave this blank to generate it from the title. Use English letters
-                  and numbers.
+                  {t("adminCourseSlugHint")}
                 </p>
               </div>
             </div>
@@ -383,7 +372,7 @@ export default function AcademyPage() {
                 htmlFor="course-description"
                 className="mb-2 block text-sm font-medium text-gray-300"
               >
-                Course description
+                {t("adminCourseDescription")}
               </label>
               <textarea
                 id="course-description"
@@ -393,22 +382,22 @@ export default function AcademyPage() {
                 onChange={(event) =>
                   updateForm("description", event.target.value)
                 }
-                placeholder="Describe the course content and learning outcomes..."
+                placeholder={t("adminCourseDescriptionPlaceholder")}
                 className={`${fieldClass} resize-y`}
               />
             </div>
 
             <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-4 text-sm text-emerald-200">
-              <strong>Free course</strong>
-              <p className="mt-1 text-xs leading-5 text-emerald-100/70">Every VEXORA Academy course is free. Students can enroll directly with their account.</p>
+              <strong>{t("adminCourseFree")}</strong>
+              <p className="mt-1 text-xs leading-5 text-emerald-100/70">{t("adminCourseFreeNotice")}</p>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
               <div>
-                <label htmlFor="course-cover-image" className="mb-2 block text-sm font-medium text-gray-300">Cover image URL</label>
+                <label htmlFor="course-cover-image" className="mb-2 block text-sm font-medium text-gray-300">{t("adminCourseCoverUrl")}</label>
                 <input id="course-cover-image" type="url" value={form.cover_image_url} onChange={(event) => updateForm("cover_image_url", event.target.value)} placeholder="https://…" className={fieldClass} />
               </div>
               <div>
-                <label htmlFor="course-promo-video" className="mb-2 block text-sm font-medium text-gray-300">Preview video URL</label>
+                <label htmlFor="course-promo-video" className="mb-2 block text-sm font-medium text-gray-300">{t("adminCoursePreviewVideo")}</label>
                 <input id="course-promo-video" type="url" value={form.promo_video_url} onChange={(event) => updateForm("promo_video_url", event.target.value)} placeholder="https://…" className={fieldClass} />
               </div>
             </div>
@@ -430,7 +419,7 @@ export default function AcademyPage() {
                 <option value="Data Analytics">Data Analytics</option>
                 <option value="Digital Marketing">Digital Marketing</option>
               </select>
-              <p className="mt-2 text-xs text-gray-500">Published courses appear automatically in the matching Academy track.</p>
+              <p className="mt-2 text-xs text-gray-500">{t("adminCoursePublishedTrackHint")}</p>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -452,9 +441,9 @@ export default function AcademyPage() {
                   }
                   className={fieldClass}
                 >
-                  <option value="beginner">Beginner</option>
-                  <option value="intermediate">Intermediate</option>
-                  <option value="advanced">Advanced</option>
+                  <option value="beginner">{t("adminCourseDifficulty_beginner")}</option>
+                  <option value="intermediate">{t("adminCourseDifficulty_intermediate")}</option>
+                  <option value="advanced">{t("adminCourseDifficulty_advanced")}</option>
                   
                 </select>
               </div>
@@ -477,9 +466,9 @@ export default function AcademyPage() {
                   }
                   className={fieldClass}
                 >
-                  <option value="online">Online</option>
-                  <option value="in_person">In person</option>
-                  <option value="hybrid">Hybrid</option>
+                  <option value="online">{t("adminCourseFormat_online")}</option>
+                  <option value="in_person">{t("adminCourseFormat_in_person")}</option>
+                  <option value="hybrid">{t("adminCourseFormat_hybrid")}</option>
                   
                 </select>
               </div>
@@ -523,9 +512,9 @@ export default function AcademyPage() {
                   }
                   className={fieldClass}
                 >
-                  <option value="draft">Draft</option>
-                  <option value="published">Published</option>
-                  <option value="archived">Archived</option>
+                  <option value="draft">{t("adminCourseStatus_draft")}</option>
+                  <option value="published">{t("adminCourseStatus_published")}</option>
+                  <option value="archived">{t("adminCourseStatus_archived")}</option>
                 </select>
               </div>
             </div>
@@ -545,7 +534,7 @@ export default function AcademyPage() {
                 disabled={saving}
                 className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {saving ? "Saving..." : "Save course"}
+                {saving ? t("adminCourseSaving") : t("adminCourseSave")}
               </button>
 
               <button
@@ -567,18 +556,18 @@ export default function AcademyPage() {
 
       <section className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { label: "Total courses", value: courses.length },
-          { label: "Published courses", value: publishedCount },
-          { label: "Drafts", value: draftCount },
-          { label: "Archived courses", value: archivedCount },
+          { label: "adminCourseTotal", value: courses.length },
+          { label: "adminCoursePublished", value: publishedCount },
+          { label: "adminCourseDrafts", value: draftCount },
+          { label: "adminCourseArchived", value: archivedCount },
         ].map((item) => (
           <div
             key={item.label}
             className="rounded-2xl border border-white/[0.08] bg-[#0d121d] p-5"
           >
-            <p className="text-sm text-gray-400">{item.label}</p>
+            <p className="text-sm text-gray-400">{t(item.label)}</p>
             <p className="mt-3 text-3xl font-bold tabular-nums">
-              {loading ? "—" : item.value.toLocaleString("en-US")}
+              {loading ? "—" : item.value.toLocaleString(locale === "ar" ? "ar-EG" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : locale === "es" ? "es-ES" : "en-US")}
             </p>
           </div>
         ))}
@@ -587,9 +576,9 @@ export default function AcademyPage() {
       <section className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0d121d] p-5 sm:p-7">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="text-xl font-bold">Course records</h2>
+            <h2 className="text-xl font-bold">{t("adminCourseRecords")}</h2>
             <p className="mt-2 text-sm text-gray-400">
-              Search by title or slug, or filter results by status.
+              {t("adminCourseSearchHint")}
             </p>
           </div>
 
@@ -598,21 +587,21 @@ export default function AcademyPage() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search courses..."
-              aria-label="Search courses"
+              placeholder={t("adminCourseSearch")}
+              aria-label={t("adminCourseSearch")}
               className={fieldClass}
             />
 
             <select
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value)}
-              aria-label="Filter courses by status"
+              aria-label={t("adminCourseFilterStatus")}
               className={fieldClass}
             >
-              <option value="all">All statuses</option>
-              <option value="draft">Draft</option>
-              <option value="published">Published</option>
-              <option value="archived">Archived</option>
+              <option value="all">{t("adminCourseAllStatuses")}</option>
+              <option value="draft">{t("adminCourseStatus_draft")}</option>
+              <option value="published">{t("adminCourseStatus_published")}</option>
+              <option value="archived">{t("adminCourseStatus_archived")}</option>
             </select>
           </div>
         </div>
@@ -622,21 +611,21 @@ export default function AcademyPage() {
             role="alert"
             className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm leading-7 text-red-300"
           >
-            <p className="font-semibold">Could not load courses</p>
+            <p className="font-semibold">{t("adminCourseLoadFailed")}</p>
             <p className="mt-1 break-words">{error}</p>
             <p className="mt-2 text-red-200/80">
-              Check your sign-in status and SELECT permissions for the courses table and its RLS policies.
+              {t("adminCourseLoadHelp")}
             </p>
           </div>
         )}
 
         {loading ? (
           <div className="py-16 text-center text-sm text-gray-400">
-            Loading courses...
+            {t("adminCourseLoading")}
           </div>
         ) : error ? (
           <div className="py-8 text-center text-sm text-gray-500">
-            Fix the error, then select “Refresh data”.
+            Fix the error, then select “{t("adminCourseRefresh")}”.
           </div>
         ) : filteredCourses.length === 0 ? (
           <div className="py-16 text-center">
@@ -645,13 +634,13 @@ export default function AcademyPage() {
             </div>
             <p className="mt-4 font-semibold">
               {courses.length === 0
-                ? "No courses have been created yet"
-                : "No courses match your search"}
+                ? t("adminCourseNoneCreated")
+                : t("adminCourseNoMatch")}
             </p>
             <p className="mt-2 text-sm text-gray-500">
               {courses.length === 0
-                ? "Select “Add new course” to create your first course."
-                : "Try changing your search term or status filter."}
+                ? t("adminCourseFirstHint")
+                : t("adminCourseChangeFilters")}
             </p>
           </div>
         ) : (
@@ -668,7 +657,7 @@ export default function AcademyPage() {
                         {course.title}
                       </h3>
                       <span className="rounded-full border border-blue-400/20 bg-blue-400/5 px-2.5 py-1 text-xs text-blue-200">
-                        {course.category}
+                        {t(categoryKeys[course.category] ?? "adminCourseCategoryOther")}
                       </span>
 
                       <span
@@ -677,7 +666,7 @@ export default function AcademyPage() {
                           "border-white/10 text-gray-400"
                         }`}
                       >
-                        {statusLabels[course.status] ?? course.status}
+                        {t(`adminCourseStatus_${course.status}`)}
                       </span>
                     </div>
 
@@ -694,19 +683,19 @@ export default function AcademyPage() {
                     <div className="mt-4 flex flex-wrap gap-2">
                       {course.difficulty && (
                         <span className="rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs text-gray-300">
-                          Difficulty: {difficultyLabels[course.difficulty]}
+                          {t("adminCourseDifficulty")}: {t(`adminCourseDifficulty_${course.difficulty}`)}
                         </span>
                       )}
 
                       {course.course_type && (
                         <span className="rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs text-gray-300">
-                          Format: {typeLabels[course.course_type]}
+                          {t("adminCourseFormat")}: {t(`adminCourseFormat_${course.course_type}`)}
                         </span>
                       )}
 
                       {course.estimated_hours !== null && (
                         <span className="rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs text-gray-300">
-                          {course.estimated_hours} hours
+                          {course.estimated_hours} {t("adminCourseHours")}
                         </span>
                       )}
 
@@ -714,7 +703,7 @@ export default function AcademyPage() {
                   </div>
 
                   <p className="shrink-0 text-xs text-gray-500">
-                    {new Date(course.created_at).toLocaleDateString("ar-EG")}
+                    {new Date(course.created_at).toLocaleDateString(locale === "ar" ? "ar-EG" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : locale === "es" ? "es-ES" : "en-US")}
                   </p>
                 </div>
               </article>
@@ -724,7 +713,7 @@ export default function AcademyPage() {
 
         {!loading && !error && courses.length > 0 && (
           <p className="mt-5 border-t border-white/[0.07] pt-4 text-xs text-gray-500">
-            Showing {filteredCourses.length} of {courses.length} courses.
+            {t("adminCourseShowing")} {filteredCourses.length} {t("adminCourseOf")} {courses.length} {t("adminCourseCourses")}.
           </p>
         )}
       </section>
