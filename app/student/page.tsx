@@ -103,9 +103,9 @@ const resources = [
 ];
 
 const navigation = [
-  { label: t("overview"), href: "/student", icon: "▦" },
-  { label: t("academy"), href: "/academy", icon: "▤" },
-  { label: t("profileSecurity"), href: "/account/profile", icon: "◉" },
+  { label: "Overview", href: "/student", icon: "▦" },
+  { label: "Academy", href: "/academy", icon: "▤" },
+  { label: "Profile & Security", href: "/account/profile", icon: "◉" },
   { label: "Main Website", href: "/", icon: "⌂" },
 ];
 
@@ -544,7 +544,7 @@ export default function StudentDashboard() {
               <span className="nav-icon" aria-hidden="true">
                 {item.icon}
               </span>
-              <span>{item.label}</span>
+              <span>{item.label === "Overview" ? t("overview") : item.label === "Academy" ? t("academy") : item.label === "Profile & Security" ? t("profileSecurity") : item.label}</span>
               <span className="nav-arrow" aria-hidden="true">
                 ↗
               </span>
