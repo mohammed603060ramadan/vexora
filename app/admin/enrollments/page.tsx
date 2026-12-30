@@ -55,7 +55,7 @@ export default function AdminCourseEnrollmentsPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   const refresh = useCallback(() => {
     setLoading(true);
@@ -91,7 +91,7 @@ export default function AdminCourseEnrollmentsPage() {
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t("courseEnrollments")}<span className="text-cyan-300">.</span></h1>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">{t("enrollmentIntro")}</p>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {Object.entries({ [t("totalEnrollments")]: counts.total, [t("active")]: counts.active, [t("completed")]: counts.completed, [t("pendingLegacy")]: counts.pending }).map(([label, value]) => (
+          {Object.entries({ [t("totalEnrollments")]: counts.total, [t("enrollmentActive")]: counts.active, [t("enrollmentCompleted")]: counts.completed, [t("pendingLegacy")]: counts.pending }).map(([label, value]) => (
             <div key={label} className="rounded-2xl border border-white/10 bg-black/20 p-4"><p className="text-xs text-slate-400">{label}</p><p className="mt-2 text-2xl font-bold text-white">{value}</p></div>
           ))}
         </div>
@@ -101,18 +101,18 @@ export default function AdminCourseEnrollmentsPage() {
         <div className="flex flex-col gap-3 sm:flex-row">
           <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchEnrollments")} aria-label={t("searchEnrollments")} className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#080d16] px-4 py-3 text-sm text-white outline-none focus:border-cyan-400/50" />
           <select value={filter} onChange={(event) => setFilter(event.target.value)} aria-label={t("filterEnrollmentStatus")} className="rounded-xl border border-white/10 bg-[#080d16] px-4 py-3 text-sm text-white outline-none focus:border-cyan-400/50">
-            <option value="all">{t("allStatuses")}</option><option value="active">{t("active")}</option><option value="completed">{t("completed")}</option><option value="pending">{t("pending")}</option><option value="cancelled">{t("cancelled")}</option>
+            <option value="all">{t("enrollmentAllStatuses")}</option><option value="active">{t("enrollmentActive")}</option><option value="completed">{t("enrollmentCompleted")}</option><option value="pending">{t("enrollmentPending")}</option><option value="cancelled">{t("enrollmentCancelled")}</option>
           </select>
-          <button type="button" onClick={refresh} disabled={loading} className="rounded-xl border border-cyan-400/20 px-5 py-3 text-sm font-semibold text-cyan-100 hover:bg-cyan-400/10 disabled:opacity-50">{loading ? t("refreshing") : t("refresh")}</button>
+          <button type="button" onClick={refresh} disabled={loading} className="rounded-xl border border-cyan-400/20 px-5 py-3 text-sm font-semibold text-cyan-100 hover:bg-cyan-400/10 disabled:opacity-50">{loading ? t("enrollmentRefreshing") : t("enrollmentRefresh")}</button>
         </div>
         {loading ? <p className="py-14 text-center text-sm text-slate-400">{t("loadingEnrollments")}</p> : filtered.length === 0 ? (
           <div className="py-14 text-center"><p className="font-semibold text-white">{t("noEnrollments")}</p><p className="mt-2 text-sm text-slate-400">{t("newFreeEnrollments")}</p></div>
         ) : (
           <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="text-xs uppercase tracking-wider text-slate-500"><tr><th className="px-3 py-3">{t("student")}</th><th className="px-3 py-3">{t("course")}</th><th className="px-3 py-3">{t("status")}</th><th className="px-3 py-3">{t("progress")}</th><th className="px-3 py-3">{t("enrolled")}</th></tr></thead>
+            <thead className="text-xs uppercase tracking-wider text-slate-500"><tr><th className="px-3 py-3">{t("enrollmentStudent")}</th><th className="px-3 py-3">{t("enrollmentCourse")}</th><th className="px-3 py-3">{t("enrollmentStatus")}</th><th className="px-3 py-3">{t("progress")}</th><th className="px-3 py-3">{t("enrolled")}</th></tr></thead>
             <tbody>{filtered.map((item) => <tr key={item.id} className="border-t border-white/[0.07]">
-              <td className="px-3 py-4"><p className="font-semibold text-white">{profiles[item.student_id]?.full_name || t("student")}</p><p className="mt-1 text-[10px] text-slate-500">{item.student_id}</p></td>
-              <td className="px-3 py-4"><p className="font-medium text-slate-200">{courses[item.course_id]?.title || t("course")}</p><p className="mt-1 text-xs text-slate-500">{courses[item.course_id]?.slug || item.course_id}</p></td>
+              <td className="px-3 py-4"><p className="font-semibold text-white">{profiles[item.student_id]?.full_name || t("enrollmentStudent")}</p><p className="mt-1 text-[10px] text-slate-500">{item.student_id}</p></td>
+              <td className="px-3 py-4"><p className="font-medium text-slate-200">{courses[item.course_id]?.title || t("enrollmentCourse")}</p><p className="mt-1 text-xs text-slate-500">{courses[item.course_id]?.slug || item.course_id}</p></td>
               <td className="px-3 py-4"><span className={"rounded-full border px-3 py-1 text-xs font-semibold capitalize " + statusClass[item.status]}>{t(`status_${item.status}`)}</span></td>
               <td className="px-3 py-4"><span className="tabular-nums text-slate-300">{Math.max(0, Math.min(100, Number(item.progress_percent) || 0))}%</span></td>
               <td className="px-3 py-4 text-slate-400">{new Date(item.enrolled_at).toLocaleString("en-GB")}</td>
