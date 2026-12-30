@@ -910,20 +910,3 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 export function useLanguage(){const context=useContext(LanguageContext);if(!context)throw new Error("useLanguage must be used inside LanguageProvider");return context;}
-    "userDirectory": "Directorio de usuarios",
-    "manageUsersDesc": "Administra usuarios, revisa el estado de las cuentas y organiza los roles de acceso.",
-    "totalUsers": "Usuarios totales",
-    "activeAccounts": "Cuentas activas",
-    "pendingReview": "Pendientes de revisión",
-    "internalTeam": "Equipo interno",
-    "liveAuth": "Directorio de Supabase Auth",
-    "confirmedActive": "Confirmadas y no suspendidas",
-    "awaitingReview": "En espera de revisión",
-    "adminsManagersStaff": "Administradores, responsables y personal",
-    "usersDisplayed": "usuarios mostrados",
-    "searchUsers": "Buscar nombre, correo o empresa...",
-    "allRoles": "Todos los roles",
-    "allStatuses": "Todos los estados",
-    "active": "Activo",
-    "pending": "Pendiente",
-    "suspended": "Suspendido",
