@@ -851,6 +851,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "teamDeleting": "جارٍ الحذف...",
     "teamDelete": "حذف",
     "teamFooter": "مسؤول VEXORA · إدارة الفريق",
+    "teamEmailHeading": "البريد الإلكتروني",
+    "teamAdministratorSince": "تاريخ منح صلاحية المسؤول",
+    "teamAccess": "الصلاحية",
   },
   "en": {
     "language": "Language",
@@ -1699,6 +1702,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "teamDeleting": "Deleting...",
     "teamDelete": "Delete",
     "teamFooter": "VEXORA Admin · Team Management",
+    "teamEmailHeading": "Email",
+    "teamAdministratorSince": "Administrator Since",
+    "teamAccess": "Access",
   },
   "fr": {
     "language": "Langue",
@@ -2547,6 +2553,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "teamDeleting": "Suppression...",
     "teamDelete": "Supprimer",
     "teamFooter": "Administration VEXORA · Gestion de l’équipe",
+    "teamEmailHeading": "E-mail",
+    "teamAdministratorSince": "Administrateur depuis",
+    "teamAccess": "Accès",
   },
   "de": {
     "language": "Sprache",
@@ -3395,6 +3404,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "teamDeleting": "Wird gelöscht...",
     "teamDelete": "Löschen",
     "teamFooter": "VEXORA-Administration · Teamverwaltung",
+    "teamEmailHeading": "E-Mail",
+    "teamAdministratorSince": "Administrator seit",
+    "teamAccess": "Zugriff",
   },
   "es": {
     "language": "Idioma",
@@ -4228,6 +4240,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "teamDeleting": "Eliminando...",
     "teamDelete": "Eliminar",
     "teamFooter": "Administración VEXORA · Gestión del equipo",
+    "teamEmailHeading": "Correo electrónico",
+    "teamAdministratorSince": "Administrador desde",
+    "teamAccess": "Acceso",
   }
 };
 type LanguageContextValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: string) => string };
