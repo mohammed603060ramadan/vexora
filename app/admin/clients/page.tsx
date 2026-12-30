@@ -165,7 +165,7 @@ export default function ClientsPage() {
 
     if (queryError) {
       setCourseRegistrationsError(
-        "{t("courseRegistrations")} could not be loaded. Check the Academy registration table and admin permissions."
+        `${t("courseRegistrations")} could not be loaded. Check the Academy registration table and admin permissions.`
       );
       setCourseRegistrations([]);
       return;
