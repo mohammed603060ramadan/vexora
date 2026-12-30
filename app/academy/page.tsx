@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
 import type { FormEvent } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type TrainingMode = "online" | "inperson" | "hybrid";
 type FilterMode = "all" | TrainingMode;
@@ -334,6 +335,7 @@ function Icon({
 }
 
 export default function AcademyPage() {
+  const { t } = useLanguage();
   const router = useRouter();
   const [userReady, setUserReady] = useState(false);
   const [usingSampleCourses, setUsingSampleCourses] = useState(false);
@@ -1101,7 +1103,7 @@ export default function AcademyPage() {
                 Filter the catalog to find a subject and format that fit you.
               </p>
               {usingSampleCourses && <p className="mt-4 max-w-xl rounded-lg border border-amber-300/20 bg-amber-300/[0.05] px-4 py-3 text-xs leading-6 text-amber-100/80">Offline classroom programs are always available here. Courses published by the VEXORA team appear alongside them; administrator-managed course uploads remain unchanged.</p>}
-              <div className="mt-5 flex flex-wrap gap-3"><Link href="/academy/categories" className="inline-flex items-center gap-2 rounded-xl border border-blue-300/25 bg-blue-400/[0.06] px-4 py-3 text-sm font-semibold text-blue-100 transition hover:border-blue-300/50 hover:bg-blue-400/10">Explore 5 learning tracks <span aria-hidden="true">↗</span></Link><Link href="/academy/courses" className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-white/25 hover:text-white">Open full course directory <span aria-hidden="true">↗</span></Link></div>
+              <div className="mt-5 flex flex-wrap gap-3"><Link href="/academy/categories" className="inline-flex items-center gap-2 rounded-xl border border-blue-300/25 bg-blue-400/[0.06] px-4 py-3 text-sm font-semibold text-blue-100 transition hover:border-blue-300/50 hover:bg-blue-400/10">{t("exploreTracks")} <span aria-hidden="true">↗</span></Link><Link href="/academy/courses" className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-white/25 hover:text-white">{t("courseDirectory")} <span aria-hidden="true">↗</span></Link></div>
             </div>
 
             <div className="w-full lg:max-w-sm">
@@ -1109,7 +1111,7 @@ export default function AcademyPage() {
                 htmlFor="academy-course-search"
                 className="mb-2 block text-xs font-medium text-gray-400"
               >
-                Search courses, skills and topics
+                {t("searchCourses")}
               </label>
               <div className="relative">
                 <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
@@ -1200,7 +1202,7 @@ export default function AcademyPage() {
               <span className="font-semibold text-white">
                 {filteredCourses.length}
               </span>{" "}
-              {filteredCourses.length === 1 ? "program" : "programs"}
+              {filteredCourses.length === 1 ? t("program") : t("programs")}
             </p>
 
             {hasActiveFilters && (
@@ -1242,7 +1244,7 @@ export default function AcademyPage() {
 
                     {course.isOffline && (
                       <span className="absolute right-4 top-14 rounded-md border border-cyan-300/35 bg-cyan-300/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-100 backdrop-blur-sm">
-                        Offline course
+                        {t("offlineCourse")}
                       </span>
                     )}
                     {!course.isOffline && (
@@ -1292,7 +1294,7 @@ export default function AcademyPage() {
                       onClick={() => openCourse(course)}
                       className="academy-button academy-focus mt-6 flex w-full items-center justify-between border-t border-white/[0.08] pt-4 text-sm font-semibold hover:text-blue-200"
                     >
-                      Explore program
+                      {t("exploreProgram")}
                       <Icon
                         name="arrow"
                         size={18}
@@ -1325,7 +1327,7 @@ export default function AcademyPage() {
           )}
 
           <p className="mt-6 text-xs leading-5 text-gray-600">
-            Every VEXORA Academy course is free. Sign in, enroll directly, and start learning without purchase codes or payment steps.
+            {t("freeAcademy")}
           </p>
         </section>
 
@@ -1667,7 +1669,7 @@ export default function AcademyPage() {
                   ) : (
                     <>
                       <button type="button" onClick={() => void enrollFreeCourse()} disabled={freeEnrollmentLoading} className="academy-button academy-focus mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-600 px-5 py-3.5 font-semibold text-white transition hover:brightness-110 disabled:opacity-50">
-                        {freeEnrollmentLoading ? "Enrolling..." : "Enroll for free"} <Icon name="arrow" size={18} />
+                        {freeEnrollmentLoading ? t("enrolling") : t("enrollFree")} <Icon name="arrow" size={18} />
                       </button>
                       {freeEnrollmentError && <p role="alert" className="mt-3 rounded-lg border border-rose-300/20 bg-rose-300/[0.06] p-3 text-sm text-rose-200">{freeEnrollmentError}</p>}
                       {freeEnrollmentSuccess && <div role="status" className="mt-4 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.06] p-4"><p className="text-sm leading-6 text-emerald-100">{freeEnrollmentSuccess}</p><Link href="/student" className="mt-3 inline-flex rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white">Open student area ↗</Link></div>}
@@ -1783,7 +1785,7 @@ export default function AcademyPage() {
                       disabled={registrationLoading}
                       className="academy-button academy-focus w-full rounded-lg bg-[#176fbd] px-5 py-3.5 font-semibold hover:bg-[#2084dc] disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      {registrationLoading ? "Submitting..." : "Submit registration"}
+                      {registrationLoading ? t("submitting") : t("submitRegistration")}
                     </button>
 
                     <button
@@ -1791,7 +1793,7 @@ export default function AcademyPage() {
                       onClick={() => setRegistrationOpen(false)}
                       className="academy-button academy-focus w-full rounded-lg border border-white/10 px-5 py-3 text-sm text-gray-400 hover:bg-white/[0.04] hover:text-white"
                     >
-                      Back to course details
+                      {t("backCourse")}
                     </button>
 
                     {registrationError && (
