@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Inquiry = {
   id: string;
@@ -17,14 +18,6 @@ type Inquiry = {
   notes: string | null;
   created_at: string;
 };
-
-const statuses = [
-  { value: "new", label: "New" },
-  { value: "contacted", label: "Contacted" },
-  { value: "qualified", label: "Qualified" },
-  { value: "converted", label: "Converted" },
-  { value: "closed", label: "Closed" },
-];
 
 const priorities = ["low", "medium", "high", "urgent"] as const;
 
@@ -47,6 +40,12 @@ const emptyForm = {
 };
 
 export default function InquiriesPage() {
+  const { t } = useLanguage();
+  const statuses = [
+    { value: "new", label: t("new") }, { value: "contacted", label: t("contacted") },
+    { value: "qualified", label: t("qualified") }, { value: "converted", label: t("converted") },
+    { value: "closed", label: t("closed") },
+  ];
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -200,7 +199,7 @@ export default function InquiriesPage() {
       return;
     }
 
-    setNotice(editing ? "Inquiry updated successfully." : "Inquiry added successfully.");
+    setNotice(editing ? t("inquiryUpdated") : t("inquiryAdded"));
     setShowForm(false);
     setEditing(null);
     setForm(emptyForm);
@@ -227,14 +226,14 @@ export default function InquiriesPage() {
         entry.id === item.id ? { ...entry, status } : entry
       )
     );
-    setNotice("Inquiry status updated.");
+    setNotice(t("inquiryStatusUpdated"));
   }
 
   async function convertInquiry(item: Inquiry) {
     if (item.status === "converted") return;
 
     const confirmed = window.confirm(
-      `Convert "${item.full_name}" into a client? This will create a client record and mark the inquiry as converted.`,
+      `${t("convertInquiryConfirm")} "${item.full_name}"?`,
     );
 
     if (!confirmed) return;
@@ -255,7 +254,7 @@ export default function InquiriesPage() {
       };
 
       if (!response.ok) {
-        setError(result.error || "Could not convert this inquiry.");
+        setError(result.error || t("convertInquiryError"));
         return;
       }
 
@@ -268,18 +267,18 @@ export default function InquiriesPage() {
       );
       setNotice(
         result.message ||
-          `"${item.full_name}" was converted to a client successfully.`,
+          `${item.full_name}: ${t("converted")}`,
       );
       await loadInquiries();
     } catch {
-      setError("A network error occurred while converting the inquiry.");
+      setError(t("networkConvertError"));
     } finally {
       setConvertingId(null);
     }
   }
 
   async function deleteInquiry(item: Inquiry) {
-    if (!window.confirm(`Delete the inquiry from ${item.full_name}?`)) return;
+    if (!window.confirm(`${t("deleteInquiryConfirm")} ${item.full_name}?`)) return;
 
     setError("");
     setNotice("");
@@ -295,7 +294,7 @@ export default function InquiriesPage() {
     }
 
     setInquiries((current) => current.filter((entry) => entry.id !== item.id));
-    setNotice("Inquiry deleted successfully.");
+    setNotice(t("inquiryDeleted"));
   }
 
   return (
@@ -307,10 +306,10 @@ export default function InquiriesPage() {
               VEXORA / CRM
             </p>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Client Inquiries
+              {t("inquiriesTitle")}
             </h1>
             <p className="mt-2 text-sm text-slate-400">
-              Track leads, manage follow-ups, and turn opportunities into projects.
+              {t("inquiriesDesc")}
             </p>
           </div>
 
@@ -319,7 +318,7 @@ export default function InquiriesPage() {
             onClick={startNew}
             className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-400"
           >
-            + Add Inquiry
+            + {t("addInquiry")}
           </button>
         </header>
 
@@ -337,10 +336,10 @@ export default function InquiriesPage() {
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
-            { label: "Total Inquiries", value: stats.total },
-            { label: "New Inquiries", value: stats.new },
-            { label: "In Progress", value: stats.active },
-            { label: "Converted", value: stats.converted },
+            { label: t("totalInquiries"), value: stats.total },
+            { label: t("newInquiries"), value: stats.new },
+            { label: t("inProgress"), value: stats.active },
+            { label: t("converted"), value: stats.converted },
           ].map((stat) => (
             <div key={stat.label} className="rounded-2xl border border-white/10 bg-[#0d121b] p-5">
               <p className="text-sm text-slate-400">{stat.label}</p>
@@ -354,10 +353,10 @@ export default function InquiriesPage() {
             <div className="mb-6 flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-xl font-semibold">
-                  {editing ? "Edit Inquiry" : "Add New Inquiry"}
+                  {editing ? t("editInquiry") : t("addNewInquiry")}
                 </h2>
                 <p className="mt-1 text-sm text-slate-400">
-                  Enter the lead details and follow-up status.
+                  {t("leadDetailsHint")}
                 </p>
               </div>
               <button type="button" className={buttonClass} onClick={() => setShowForm(false)}>
@@ -367,7 +366,7 @@ export default function InquiriesPage() {
 
             <form onSubmit={saveInquiry} className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-2 text-sm text-slate-300">
-                <span>Full Name *</span>
+                <span>{t("fullName")} *</span>
                 <input
                   className={inputClass}
                   required
@@ -378,7 +377,7 @@ export default function InquiriesPage() {
               </label>
 
               <label className="space-y-2 text-sm text-slate-300">
-                <span>Email</span>
+                <span>{t("email")}</span>
                 <input
                   className={inputClass}
                   type="email"
@@ -389,7 +388,7 @@ export default function InquiriesPage() {
               </label>
 
               <label className="space-y-2 text-sm text-slate-300">
-                <span>Phone</span>
+                <span>{t("phone")}</span>
                 <input
                   className={inputClass}
                   value={form.phone}
@@ -399,7 +398,7 @@ export default function InquiriesPage() {
               </label>
 
               <label className="space-y-2 text-sm text-slate-300">
-                <span>Company</span>
+                <span>{t("company")}</span>
                 <input
                   className={inputClass}
                   value={form.company}
@@ -409,7 +408,7 @@ export default function InquiriesPage() {
               </label>
 
               <label className="space-y-2 text-sm text-slate-300">
-                <span>Service</span>
+                <span>{t("service")}</span>
                 <select
                   className={inputClass}
                   value={form.service}
@@ -442,7 +441,7 @@ export default function InquiriesPage() {
               </label>
 
               <label className="space-y-2 text-sm text-slate-300">
-                <span>Status</span>
+                <span>{t("status")}</span>
                 <select
                   className={inputClass}
                   value={form.status}
@@ -455,7 +454,7 @@ export default function InquiriesPage() {
               </label>
 
               <label className="space-y-2 text-sm text-slate-300">
-                <span>Priority</span>
+                <span>{t("priority")}</span>
                 <select
                   className={inputClass}
                   value={form.priority}
