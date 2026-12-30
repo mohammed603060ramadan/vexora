@@ -1343,6 +1343,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "adminCourseSaveFailed": "تعذر حفظ الدورة",
     "adminCourseCreated": "تم إنشاء الدورة وحفظها بنجاح.",
     "adminCourseSaveUnexpected": "حدث خطأ غير متوقع أثناء حفظ الدورة. حاول مرة أخرى.",
+    "adminCourseHoursPlaceholder": "مثال: 20",
   },
   "en": {
     "language": "Language",
@@ -2683,6 +2684,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "adminCourseSaveFailed": "Could not save course",
     "adminCourseCreated": "Course created and saved successfully.",
     "adminCourseSaveUnexpected": "An unexpected error occurred while saving the course. Please try again.",
+    "adminCourseHoursPlaceholder": "e.g. 20",
   },
   "fr": {
     "language": "Langue",
@@ -4023,6 +4025,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "adminCourseSaveFailed": "Impossible d’enregistrer le cours",
     "adminCourseCreated": "Le cours a été créé et enregistré.",
     "adminCourseSaveUnexpected": "Une erreur inattendue est survenue lors de l’enregistrement. Veuillez réessayer.",
+    "adminCourseHoursPlaceholder": "Ex. : 20",
   },
   "de": {
     "language": "Sprache",
@@ -5363,6 +5366,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "adminCourseSaveFailed": "Kurs konnte nicht gespeichert werden",
     "adminCourseCreated": "Kurs erfolgreich erstellt und gespeichert.",
     "adminCourseSaveUnexpected": "Beim Speichern des Kurses ist ein unerwarteter Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+    "adminCourseHoursPlaceholder": "z. B. 20",
   },
   "es": {
     "language": "Idioma",
@@ -6688,6 +6692,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "adminCourseSaveFailed": "No se pudo guardar el curso",
     "adminCourseCreated": "El curso se creó y guardó correctamente.",
     "adminCourseSaveUnexpected": "Se produjo un error inesperado al guardar el curso. Inténtalo de nuevo.",
+    "adminCourseHoursPlaceholder": "p. ej., 20",
   }
 };
 type LanguageContextValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: string) => string };
