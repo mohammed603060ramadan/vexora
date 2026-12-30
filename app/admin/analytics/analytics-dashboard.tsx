@@ -310,7 +310,7 @@ export default function AnalyticsDashboard({
           <MetricCard label={t("totalClients")} number={clients.length} detail={`${filtered.clients.length} ${t("createdSelected")}`} icon="◉" accent="bg-blue-500/20" />
           <MetricCard label={t("totalProjects")} number={projects.length} detail={`${activeProjects} ${t("currentlyActive")}`} icon="▦" accent="bg-violet-500/20" />
           <MetricCard label={t("openServiceRequests")} number={openRequests} detail={`${filtered.requests.length} ${t("requestsSelected")}`} icon="↗" accent="bg-cyan-500/20" />
-          <MetricCard label={t("overdueTasks")} number={overdueTasks} detail={`${completedTasks} ${t("tasksCompletedOverall")}` icon="◷" accent="bg-rose-500/20" />
+          <MetricCard label={t("overdueTasks")} number={overdueTasks} detail={`${completedTasks} ${t("tasksCompletedOverall")}`} icon="◷" accent="bg-rose-500/20" />
         </section>
 
         <section className="mt-5 grid gap-5 xl:grid-cols-[1.65fr_1fr]">
