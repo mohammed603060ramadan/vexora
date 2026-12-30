@@ -736,23 +736,23 @@ export default function AdminSettingsPage() {
                 <Panel title={t("settingsAuthenticationPreferences")} description={t("settingsAuthenticationPreferencesDesc")}>
                   <PreferenceRow title={t("settingsMfa")} description={t("settingsMfaDesc")} checked={security.mfa} onChange={(v) => updateSecurity("mfa", v)} />
                   <PreferenceRow title={t("settingsLoginNotifications")} description={t("settingsLoginNotificationsDesc")} checked={security.loginAlerts} onChange={(v) => updateSecurity("loginAlerts", v)} />
-                  <PreferenceRow title="Allow public registration" description="Desired registration policy; this switch does not change the authentication provider." checked={security.allowRegistration} onChange={(v) => updateSecurity("allowRegistration", v)} />
+                  <PreferenceRow title={t("settingsAllowPublicRegistration")} description={t("settingsAllowPublicRegistrationDesc")} checked={security.allowRegistration} onChange={(v) => updateSecurity("allowRegistration", v)} />
                   <PreferenceRow title={t("settingsRequireHttps")} description={t("settingsRequireHttpsDesc")} checked={security.enforceHttps} onChange={(v) => updateSecurity("enforceHttps", v)} />
                   <PreferenceRow title={t("settingsAuditLog")} description={t("settingsAuditLogDesc")} checked={security.auditLog} onChange={(v) => updateSecurity("auditLog", v)} />
                 </Panel>
-                <Panel title="Session and password policy" description="Proposed policy values; not enforced by these form fields.">
+                <Panel title={t("settingsSessionPasswordPolicy")} description={t("settingsSessionPasswordPolicyDesc")}>
                   <div className="grid gap-5 sm:grid-cols-3">
-                    <label className="block text-sm text-slate-300">Session timeout (minutes)
-                      <select value={security.sessionTimeout} onChange={(event) => updateSecurity("sessionTimeout", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["15", "30", "60", "120", "240"].map((v) => <option key={v} value={v}>{v} minutes</option>)}</select>
+                    <label className="block text-sm text-slate-300">{t("settingsSessionTimeout")}
+                      <select value={security.sessionTimeout} onChange={(event) => updateSecurity("sessionTimeout", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["15", "30", "60", "120", "240"].map((v) => <option key={v} value={v}>{v} {t("settingsMinutes")}</option>)}</select>
                     </label>
-                    <label className="block text-sm text-slate-300">Minimum password length
-                      <select value={security.passwordLength} onChange={(event) => updateSecurity("passwordLength", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["8", "10", "12", "14", "16"].map((v) => <option key={v} value={v}>{v} characters</option>)}</select>
+                    <label className="block text-sm text-slate-300">{t("settingsMinimumPasswordLength")}
+                      <select value={security.passwordLength} onChange={(event) => updateSecurity("passwordLength", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["8", "10", "12", "14", "16"].map((v) => <option key={v} value={v}>{v} {t("settingsCharacters")}</option>)}</select>
                     </label>
-                    <label className="block text-sm text-slate-300">Failed login attempts
-                      <select value={security.maxAttempts} onChange={(event) => updateSecurity("maxAttempts", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["3", "5", "10"].map((v) => <option key={v} value={v}>{v} attempts</option>)}</select>
+                    <label className="block text-sm text-slate-300">{t("settingsFailedLoginAttempts")}
+                      <select value={security.maxAttempts} onChange={(event) => updateSecurity("maxAttempts", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["3", "5", "10"].map((v) => <option key={v} value={v}>{v} {t("settingsAttempts")}</option>)}</select>
                     </label>
                   </div>
-                  <p className="rounded-xl border border-rose-400/15 bg-rose-400/[0.04] p-3 text-xs leading-5 text-rose-200/80">Changing these preferences here does not change Supabase Auth policies, server-side authorization, or active sessions. Do not use this page as a security boundary.</p>
+                  <p className="rounded-xl border border-rose-400/15 bg-rose-400/[0.04] p-3 text-xs leading-5 text-rose-200/80">{t("settingsSecurityWarning")}</p>
                 </Panel>
               </>
             )}
@@ -762,43 +762,43 @@ export default function AdminSettingsPage() {
                 {preferences.map((item) => <PreferenceRow key={item.id} title={item.title} description={item.description} checked={item.enabled} onChange={(value) => togglePreference(item.id, value)} />)}
                 <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4">
                   <p className="text-sm font-medium text-slate-200">{t("settingsDeliveryConfiguration")}</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">Email provider, sender verification, notification templates and delivery logs must be configured separately before messages can be sent.</p>
-                  <button type="button" onClick={() => setActiveTab("integrations")} className="mt-3 text-xs font-medium text-blue-300 hover:text-blue-200">Review integrations →</button>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">{t("settingsDeliveryNotice")}</p>
+                  <button type="button" onClick={() => setActiveTab("integrations")} className="mt-3 text-xs font-medium text-blue-300 hover:text-blue-200">{t("settingsReviewIntegrations")} →</button>
                 </div>
               </Panel>
             )}
 
             {activeTab === "integrations" && (
-              <Panel title="Integrations & services" description="Select which integrations are intended for the platform. These switches do not test or create live connections.">
+              <Panel title={t("settingsIntegrationsServices")} description={t("settingsIntegrationsServicesDesc")}>
                 {[
                   { id: "supabase" as const, title: "Supabase", description: "Authentication, database and storage services.", icon: "S", color: "text-emerald-300" },
-                  { id: "emailProvider" as const, title: "Email provider", description: "Transactional email delivery and notifications.", icon: "✉", color: "text-blue-300" },
-                  { id: "analytics" as const, title: "Web analytics", description: "Traffic measurement and website performance insights.", icon: "↗", color: "text-violet-300" },
-                  { id: "storage" as const, title: "File storage", description: "Documents, user uploads and company assets.", icon: "▤", color: "text-cyan-300" },
-                  { id: "webhook" as const, title: "Webhooks / API", description: "Connect external services to authorized event endpoints.", icon: "⛓", color: "text-rose-300" },
+                  { id: "emailProvider" as const, title: t("settingsEmailProvider"), description: t("settingsEmailProviderDesc"), icon: "✉", color: "text-blue-300" },
+                  { id: "analytics" as const, title: t("settingsWebAnalytics"), description: t("settingsWebAnalyticsDesc"), icon: "↗", color: "text-violet-300" },
+                  { id: "storage" as const, title: t("settingsFileStorage"), description: t("settingsFileStorageDesc"), icon: "▤", color: "text-cyan-300" },
+                  { id: "webhook" as const, title: t("settingsWebhooksApi"), description: t("settingsWebhooksApiDesc"), icon: "⛓", color: "text-rose-300" },
                 ].map((item) => (
                   <div key={item.id} className="flex flex-col gap-3 rounded-xl border border-white/[0.07] bg-[#080c14] p-4 sm:flex-row sm:items-center">
                     <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.025] text-lg font-semibold ${item.color}`}>{item.icon}</div>
                     <div className="flex-1"><p className="text-sm font-medium text-slate-200">{item.title}</p><p className="mt-1 text-xs leading-5 text-slate-500">{item.description}</p></div>
-                    <div className="flex items-center gap-3"><span className={`text-[10px] ${integrations[item.id] ? "text-emerald-300" : "text-slate-500"}`}>{integrations[item.id] ? "Selected" : "Not selected"}</span><Toggle checked={integrations[item.id]} onChange={(value) => setIntegrations((current) => ({ ...current, [item.id]: value }))} label={`Select ${item.title}`} /></div>
+                    <div className="flex items-center gap-3"><span className={`text-[10px] ${integrations[item.id] ? "text-emerald-300" : "text-slate-500"}`}>{integrations[item.id] ? t("settingsSelected") : t("settingsNotSelected")}</span><Toggle checked={integrations[item.id]} onChange={(value) => setIntegrations((current) => ({ ...current, [item.id]: value }))} label={`${t("settingsSelect")} ${item.title}`} /></div>
                   </div>
                 ))}
-                <p className="rounded-xl border border-amber-300/10 bg-amber-300/[0.035] p-3 text-xs leading-5 text-amber-100/70">Never put service-role keys or private API secrets in this client-side page. Configure secrets on the server or in your hosting environment.</p>
+                <p className="rounded-xl border border-amber-300/10 bg-amber-300/[0.035] p-3 text-xs leading-5 text-amber-100/70">{t("settingsSecretsWarning")}</p>
               </Panel>
             )}
 
             {activeTab === "maintenance" && (
               <>
-                <Panel title="Website availability" description="Operational preferences and planned maintenance controls.">
-                  <PreferenceRow title="Maintenance mode preference" description="Preview only. Activating this does not block public traffic or deploy a maintenance page." checked={website.maintenance} onChange={(v) => updateWebsite("maintenance", v)} />
+                <Panel title={t("settingsWebsiteAvailability")} description={t("settingsWebsiteAvailabilityDesc")}>
+                  <PreferenceRow title={t("settingsMaintenancePreference")} description={t("settingsMaintenancePreviewDesc")} checked={website.maintenance} onChange={(v) => updateWebsite("maintenance", v)} />
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">{t("settingsApplicationStatus")}</p><p className="mt-2 font-medium text-emerald-300">{t("settingsNoLiveHealthCheck")}</p><p className="mt-2 text-xs leading-5 text-slate-600">{t("settingsHealthEndpointRequired")}</p></div>
                     <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">{t("settingsDeploymentStatus")}</p><p className="mt-2 font-medium text-slate-200">{t("settingsNotConnected")}</p><p className="mt-2 text-xs leading-5 text-slate-600">{t("settingsNoDeploymentControl")}</p></div>
                   </div>
                 </Panel>
-                <Panel title="Operational safeguards" description="Preferences for operational practices.">
-                  <PreferenceRow title="Enable cache preference" description="Proposed caching preference. Actual cache behavior is controlled by the application and deployment." checked={advanced.cacheEnabled} onChange={(v) => updateAdvanced("cacheEnabled", v)} />
-                  <PreferenceRow title="Backup reminders" description="Reminder preference only; it does not create database backups." checked={advanced.backupReminder} onChange={(v) => updateAdvanced("backupReminder", v)} />
+                <Panel title={t("settingsOperationalSafeguards")} description={t("settingsOperationalSafeguardsDesc")}>
+                  <PreferenceRow title={t("settingsCachePreference")} description={t("settingsCachePreferenceDesc")} checked={advanced.cacheEnabled} onChange={(v) => updateAdvanced("cacheEnabled", v)} />
+                  <PreferenceRow title={t("settingsBackupReminders")} description={t("settingsBackupRemindersDesc")} checked={advanced.backupReminder} onChange={(v) => updateAdvanced("backupReminder", v)} />
                   <button type="button" onClick={exportSettings} className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.04]">{t("exportCurrentConfiguration")}</button>
                 </Panel>
               </>
@@ -806,19 +806,19 @@ export default function AdminSettingsPage() {
 
             {activeTab === "advanced" && (
               <>
-                <Panel title="Advanced platform preferences" description="These are UI-level configuration choices, not runtime environment changes.">
-                  <label className="block text-sm text-slate-300">Environment label
+                <Panel title={t("settingsAdvancedPreferences")} description={t("settingsAdvancedPreferencesDesc")}>
+                  <label className="block text-sm text-slate-300">{t("settingsEnvironmentLabel")}
                     <select value={advanced.environment} onChange={(event) => updateAdvanced("environment", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60 sm:max-w-sm">
                       <option value="Development">Development</option><option value="Staging">Staging</option><option value="Production">Production</option>
                     </select>
                   </label>
-                  <PreferenceRow title="Debug mode preference" description="Intended development preference. Does not change Next.js build settings." checked={advanced.debugMode} onChange={(v) => updateAdvanced("debugMode", v)} />
-                  <PreferenceRow title="Caching preference" description="Intended application preference; implementation is managed in code and deployment configuration." checked={advanced.cacheEnabled} onChange={(v) => updateAdvanced("cacheEnabled", v)} />
-                  <PreferenceRow title="Public API preference" description="A UI preference only. It does not create or expose API endpoints." checked={advanced.publicApi} onChange={(v) => updateAdvanced("publicApi", v)} />
-                  <PreferenceRow title="Telemetry preference" description="Preference only; no telemetry provider is configured by this control." checked={advanced.telemetry} onChange={(v) => updateAdvanced("telemetry", v)} />
-                  <PreferenceRow title="Backup reminders" description="Preference only; configure an actual backup and recovery process separately." checked={advanced.backupReminder} onChange={(v) => updateAdvanced("backupReminder", v)} />
+                  <PreferenceRow title={t("settingsDebugMode")} description={t("settingsDebugModeDesc")} checked={advanced.debugMode} onChange={(v) => updateAdvanced("debugMode", v)} />
+                  <PreferenceRow title={t("settingsCaching")} description={t("settingsCachingDesc")} checked={advanced.cacheEnabled} onChange={(v) => updateAdvanced("cacheEnabled", v)} />
+                  <PreferenceRow title={t("settingsPublicApi")} description={t("settingsPublicApiDesc")} checked={advanced.publicApi} onChange={(v) => updateAdvanced("publicApi", v)} />
+                  <PreferenceRow title={t("settingsTelemetry")} description={t("settingsTelemetryDesc")} checked={advanced.telemetry} onChange={(v) => updateAdvanced("telemetry", v)} />
+                  <PreferenceRow title={t("settingsBackupReminders")} description={t("settingsBackupRemindersDesc")} checked={advanced.backupReminder} onChange={(v) => updateAdvanced("backupReminder", v)} />
                 </Panel>
-                <Panel title="Configuration management" description="Export your current preview or restore the initial values.">
+                <Panel title={t("settingsConfigurationManagement")} description={t("settingsConfigurationManagementDesc")}>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <button type="button" onClick={exportSettings} className="rounded-xl border border-blue-400/20 bg-blue-400/[0.06] px-4 py-3 text-sm font-medium text-blue-200 hover:bg-blue-400/[0.12]">{t("settingsExportJson")} ↓</button>
                     <button type="button" onClick={resetPreview} className="rounded-xl border border-rose-400/20 px-4 py-3 text-sm text-rose-300 transition hover:bg-rose-400/[0.06]">{t("resetPreviewDefaults")}</button>
