@@ -835,7 +835,7 @@ export default function AdminMessagesPage() {
                   disabled={saving}
                   className="flex-1 rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-400 disabled:opacity-60"
                 >
-                  {saving ? "Saving..." : "{t("inboxAddInquiry")}"}
+                  {saving ? t("inboxSaving") : t("inboxAddInquiry")}
                 </button>
               </div>
             </form>
