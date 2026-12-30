@@ -635,7 +635,7 @@ export default function AdminServicesPage() {
                                 ? t("processing")
                                 : service.status === "active"
                                   ? t("deactivate")
-                                   : t("activate")}}
+                                   : t("activate")}
                             </button>
                             <button
                               type="button"
@@ -715,7 +715,7 @@ export default function AdminServicesPage() {
                           ? t("processing")
                           : service.status === "active"
                             ? t("deactivate")
-                             : t("activate")}}
+                             : t("activate")}
                       </button>
                       <button
                         type="button"
@@ -943,7 +943,7 @@ export default function AdminServicesPage() {
                       ? t("saving")
                       : editingId
                         ? t("saveChanges")
-                         : t("createService")}}
+                         : t("createService")}
                   </button>
                 </div>
               </form>
