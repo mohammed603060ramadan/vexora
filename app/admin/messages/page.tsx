@@ -763,7 +763,7 @@ export default function AdminMessagesPage() {
               </div>
 
               <label className="block text-xs text-slate-400">
-                Company
+                {t("inboxCompany")}
                 <input
                   maxLength={150}
                   value={compose.company}
