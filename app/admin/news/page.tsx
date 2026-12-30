@@ -119,7 +119,7 @@ export default function AdminNewsPage() {
     } finally { setSaving(false); }
   }
   async function deleteNews(item: NewsItem) {
-    if (!window.confirm(`Permanently delete "${item.title}"? This cannot be undone.`)) return;
+    if (!window.confirm(`${t("newsDeleteConfirm")} "${item.title}"? ${t("newsCannotUndo")}`)) return;
     setDeletingId(item.id); setError(""); setNotice("");
     try {
       const response = await fetch(`/api/admin/news/${item.id}`, { method: "DELETE" });
