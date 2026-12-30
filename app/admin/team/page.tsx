@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type TeamStatus = "active" | "on_leave" | "inactive";
 
@@ -75,9 +76,9 @@ const buttonStyle = {
 };
 
 const statusLabels: Record<TeamStatus, string> = {
-  active: "Active",
-  on_leave: "On Leave",
-  inactive: "Inactive",
+  active: "teamStatusActive",
+  on_leave: "teamStatusOnLeave",
+  inactive: "teamStatusInactive",
 };
 
 const departments = [
@@ -135,6 +136,7 @@ function normalizeAdminManagers(value: unknown): AdminManager[] {
 }
 
 export default function TeamPage() {
+  const { t, locale } = useLanguage();
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [form, setForm] = useState<MemberForm>(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -254,7 +256,7 @@ export default function TeamPage() {
     const fullName = form.full_name.trim();
 
     if (!fullName) {
-      setError("Full name is required.");
+      setError(t("teamFullNameRequired"));
       return;
     }
 
@@ -262,13 +264,13 @@ export default function TeamPage() {
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailPattern.test(form.email.trim())) {
-        setError("Please enter a valid email address.");
+        setError(t("teamEmailInvalid"));
         return;
       }
     }
 
     if (!Object.hasOwn(statusLabels, form.status)) {
-      setError("Please select a valid member status.");
+      setError(t("teamStatusInvalid"));
       return;
     }
 
@@ -301,8 +303,8 @@ export default function TeamPage() {
 
       setMessage(
         editingId
-          ? "Team member updated successfully."
-          : "Team member added successfully."
+          ? t("teamMemberUpdated")
+          : t("teamMemberAdded")
       );
 
       setShowForm(false);
@@ -321,7 +323,7 @@ export default function TeamPage() {
     if (deletingId || saving) return;
 
     const confirmed = window.confirm(
-      `Delete ${member.full_name} from the team?`
+      `${t("teamDeleteConfirm")} ${member.full_name}?`
     );
 
     if (!confirmed) return;
@@ -344,7 +346,7 @@ export default function TeamPage() {
         current.filter((item) => item.id !== member.id)
       );
 
-      setMessage("Team member deleted successfully.");
+      setMessage(t("teamMemberDeleted"));
     } catch (deleteError) {
       setError(getErrorMessage(deleteError));
     } finally {
@@ -366,7 +368,7 @@ export default function TeamPage() {
 
       if (!response.ok) {
         throw new Error(
-          payload.error || "Could not load administrator accounts."
+          payload.error || t("teamAdminsLoadError")
         );
       }
 
@@ -395,7 +397,7 @@ export default function TeamPage() {
 
         if (!response.ok) {
           throw new Error(
-            payload.error || "Could not load administrator accounts."
+            payload.error || t("teamAdminsLoadError")
           );
         }
 
@@ -433,7 +435,7 @@ export default function TeamPage() {
     const email = managerEmail.trim().toLowerCase();
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setManagerError("Please enter a valid email address.");
+      setManagerError(t("teamEmailInvalid"));
       return;
     }
 
@@ -452,12 +454,12 @@ export default function TeamPage() {
 
       if (!response.ok) {
         throw new Error(
-          payload.error || "Could not invite this administrator."
+          payload.error || t("teamInviteError")
         );
       }
 
       setManagerMessage(
-        payload.message || `Invitation request processed for ${email}.`
+        payload.message || `${t("teamInviteProcessed")} ${email}.`
       );
       setManagerEmail("");
       await loadManagers();
@@ -476,13 +478,13 @@ export default function TeamPage() {
 
     if (!targetId || !UUID_PATTERN.test(targetId)) {
       setManagerError(
-        "A valid administrator ID is required. Refresh the administrator list and try again."
+        t("teamAdminIdInvalid")
       );
       return;
     }
 
     const confirmed = window.confirm(
-      `Remove administrator privileges from ${manager.email || targetId}? The user account will not be deleted.`
+      `${t("teamRemoveAdminConfirm")} ${manager.email || targetId}? ${t("teamAccountNotDeleted")}`
     );
 
     if (!confirmed) return;
@@ -502,13 +504,13 @@ export default function TeamPage() {
 
       if (!response.ok) {
         throw new Error(
-          payload.error || "Could not remove administrator privileges."
+          payload.error || t("teamRemoveAdminError")
         );
       }
 
       setManagerMessage(
         payload.message ||
-          "Administrator privileges were removed. The account was not deleted."
+          t("teamAdminRemoved")
       );
 
       await loadManagers();
@@ -593,15 +595,15 @@ export default function TeamPage() {
                 marginBottom: "10px",
               }}
             >
-              VEXORA MANAGEMENT
+              {t("teamBrandLabel")}
             </p>
 
             <h1 style={{ fontSize: "32px", fontWeight: 750, margin: 0 }}>
-              Team Management
+              {t("teamTitle")}
             </h1>
 
             <p style={{ color: "#94a3b8", marginTop: "10px" }}>
-              Manage team members, departments, and employment status.
+              {t("teamDescription")}
             </p>
           </div>
 
@@ -618,7 +620,7 @@ export default function TeamPage() {
               opacity: saving || deletingId ? 0.6 : 1,
             }}
           >
-            + Add Member
+            + {t("teamAddMember")}
           </button>
         </header>
 
@@ -635,11 +637,10 @@ export default function TeamPage() {
           >
             <div>
               <h2 style={{ fontSize: "21px", margin: "0 0 8px" }}>
-                Admin Accounts
+                {t("teamAdminAccounts")}
               </h2>
               <p style={{ color: "#94a3b8", margin: 0, fontSize: "14px" }}>
-                Invite administrators and manage their access separately from
-                team members.
+                {t("teamAdminDescription")}
               </p>
             </div>
 
@@ -653,7 +654,7 @@ export default function TeamPage() {
               }
               style={buttonStyle}
             >
-              {managersLoading ? "Loading..." : "Refresh Admins"}
+              {managersLoading ? t("teamLoading") : t("teamRefreshAdmins")}
             </button>
           </div>
 
@@ -671,8 +672,8 @@ export default function TeamPage() {
               required
               maxLength={254}
               autoComplete="email"
-              aria-label="Email address for new administrator"
-              placeholder="manager@example.com"
+              aria-label={t("teamNewAdminEmail")}
+              placeholder={t("teamAdminEmailPlaceholder")}
               value={managerEmail}
               onChange={(event) => setManagerEmail(event.target.value)}
               style={{ ...inputStyle, flex: "1 1 260px" }}
@@ -688,7 +689,7 @@ export default function TeamPage() {
                 opacity: managerSaving || removingManagerId ? 0.6 : 1,
               }}
             >
-              {managerSaving ? "Sending..." : "Invite Administrator"}
+              {managerSaving ? t("teamSending") : t("teamInviteAdmin")}
             </button>
           </form>
 
@@ -724,11 +725,11 @@ export default function TeamPage() {
 
           {managersLoading ? (
             <p style={{ color: "#94a3b8" }}>
-              Loading administrator accounts...
+              {t("teamLoadingAdmins")}
             </p>
           ) : managers.length === 0 ? (
             <p style={{ color: "#94a3b8" }}>
-              No administrator records were returned.
+              {t("teamNoAdmins")}
             </p>
           ) : (
             <div style={{ overflowX: "auto" }}>
@@ -768,7 +769,7 @@ export default function TeamPage() {
                         }}
                       >
                         <strong>
-                          {manager.email || "Email unavailable"}
+                          {manager.email || t("teamEmailUnavailable")}
                         </strong>
                       </td>
                       <td
@@ -781,7 +782,7 @@ export default function TeamPage() {
                         {manager.created_at
                           ? new Date(
                               manager.created_at
-                            ).toLocaleDateString("en-GB")
+                            ).toLocaleDateString(locale === "ar" ? "ar-EG" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : locale === "es" ? "es-ES" : "en-GB")
                           : "—"}
                       </td>
                       <td
@@ -800,8 +801,8 @@ export default function TeamPage() {
                           }
                           title={
                             managers.length <= 1
-                              ? "The last administrator cannot be removed."
-                              : "Remove administrator privileges without deleting the account."
+                              ? t("teamLastAdminProtected")
+                              : t("teamRemoveAdminHint")
                           }
                           onClick={() => void removeManager(manager)}
                           style={{
@@ -817,8 +818,8 @@ export default function TeamPage() {
                           }}
                         >
                           {removingManagerId === manager.user_id
-                            ? "Removing..."
-                            : "Remove Admin Access"}
+                            ? t("teamRemoving")
+                            : t("teamRemoveAdminAccess")}
                         </button>
                       </td>
                     </tr>
@@ -829,8 +830,7 @@ export default function TeamPage() {
           )}
 
           <p style={{ color: "#94a3b8", fontSize: "12px", marginBottom: 0 }}>
-            Removing access must not delete the user account. Never share the
-            service-role key with the browser.
+            {t("teamSecurityNote")}
           </p>
         </section>
 
@@ -844,14 +844,14 @@ export default function TeamPage() {
         >
           {(
             [
-              ["Total Members", members.length],
-              ["Active", members.filter((m) => m.status === "active").length],
+              [t("teamTotalMembers"), members.length],
+              [t("teamStatusActive"), members.filter((m) => m.status === "active").length],
               [
-                "On Leave",
+                t("teamStatusOnLeave"),
                 members.filter((m) => m.status === "on_leave").length,
               ],
               [
-                "Inactive",
+                t("teamStatusInactive"),
                 members.filter((m) => m.status === "inactive").length,
               ],
             ] as [string, number][]
@@ -905,7 +905,7 @@ export default function TeamPage() {
                 marginBottom: "22px",
               }}
             >
-              {editingId ? "Edit Team Member" : "Add Team Member"}
+              {editingId ? t("teamEditMember") : t("teamAddMember")}
             </h2>
 
             <form onSubmit={handleSubmit}>
@@ -918,7 +918,7 @@ export default function TeamPage() {
                 }}
               >
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Full Name *
+                  {t("teamFullName")} *
                   <input
                     required
                     maxLength={150}
@@ -926,13 +926,13 @@ export default function TeamPage() {
                     onChange={(event) =>
                       updateField("full_name", event.target.value)
                     }
-                    placeholder="Full name"
+                    placeholder={t("teamFullNamePlaceholder")}
                     style={inputStyle}
                   />
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Email Address
+                  {t("teamEmail")}
                   <input
                     type="email"
                     maxLength={254}
@@ -940,13 +940,13 @@ export default function TeamPage() {
                     onChange={(event) =>
                       updateField("email", event.target.value)
                     }
-                    placeholder="member@example.com"
+                    placeholder={t("teamMemberEmailPlaceholder")}
                     style={inputStyle}
                   />
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Phone Number
+                  {t("teamPhone")}
                   <input
                     type="tel"
                     maxLength={40}
@@ -960,20 +960,20 @@ export default function TeamPage() {
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Job Title
+                  {t("teamJobTitle")}
                   <input
                     maxLength={150}
                     value={form.job_title}
                     onChange={(event) =>
                       updateField("job_title", event.target.value)
                     }
-                    placeholder="e.g. Software Engineer"
+                    placeholder={t("teamJobTitlePlaceholder")}
                     style={inputStyle}
                   />
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Department
+                  {t("teamDepartment")}
                   <select
                     value={form.department}
                     onChange={(event) =>
@@ -981,17 +981,17 @@ export default function TeamPage() {
                     }
                     style={inputStyle}
                   >
-                    <option value="">Select department</option>
+                    <option value="">{t("teamSelectDepartment")}</option>
                     {departments.map((department) => (
                       <option key={department} value={department}>
-                        {department}
+                        {t(`teamDepartment_${departments.indexOf(department)}`)}
                       </option>
                     ))}
                   </select>
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Status
+                  {t("teamStatus")}
                   <select
                     value={form.status}
                     onChange={(event) =>
@@ -1004,7 +1004,7 @@ export default function TeamPage() {
                   >
                     {Object.entries(statusLabels).map(([value, label]) => (
                       <option key={value} value={value}>
-                        {label}
+                        {t(label)}
                       </option>
                     ))}
                   </select>
@@ -1017,7 +1017,7 @@ export default function TeamPage() {
                     gridColumn: "1 / -1",
                   }}
                 >
-                  Notes
+                  {t("teamNotes")}
                   <textarea
                     rows={4}
                     maxLength={5000}
@@ -1025,7 +1025,7 @@ export default function TeamPage() {
                     onChange={(event) =>
                       updateField("notes", event.target.value)
                     }
-                    placeholder="Additional information..."
+                    placeholder={t("teamNotesPlaceholder")}
                     style={{ ...inputStyle, resize: "vertical" }}
                   />
                 </label>
@@ -1050,10 +1050,10 @@ export default function TeamPage() {
                   }}
                 >
                   {saving
-                    ? "Saving..."
+                    ? t("teamSaving")
                     : editingId
-                      ? "Save Changes"
-                      : "Create Member"}
+                      ? t("teamSaveChanges")
+                      : t("teamCreateMember")}
                 </button>
 
                 <button
@@ -1089,7 +1089,7 @@ export default function TeamPage() {
             }}
           >
             <h2 style={{ fontSize: "20px", margin: 0 }}>
-              All Team Members
+              {t("teamAllMembers")}
             </h2>
 
             <div
@@ -1102,20 +1102,20 @@ export default function TeamPage() {
               }}
             >
               <input
-                aria-label="Search team members"
+                aria-label={t("teamSearch")}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search members..."
+                placeholder={t("teamSearchPlaceholder")}
                 style={{ ...inputStyle, maxWidth: "260px" }}
               />
 
               <select
-                aria-label="Filter team members by status"
+                aria-label={t("teamFilterStatus")}
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
                 style={{ ...inputStyle, maxWidth: "180px" }}
               >
-                <option value="all">All Statuses</option>
+                <option value="all">{t("teamAllStatuses")}</option>
                 {Object.entries(statusLabels).map(([value, label]) => (
                   <option key={value} value={value}>
                     {label}
@@ -1132,14 +1132,14 @@ export default function TeamPage() {
                   opacity: loading || deletingId || saving ? 0.6 : 1,
                 }}
               >
-                {loading ? "Loading..." : "Refresh"}
+                {loading ? t("teamLoading") : t("teamRefresh")}
               </button>
             </div>
           </div>
 
           {loading ? (
             <p style={{ color: "#94a3b8", padding: "25px 0" }}>
-              Loading team members...
+              {t("teamLoadingMembers")}
             </p>
           ) : filteredMembers.length === 0 ? (
             <div style={{ padding: "35px 10px", textAlign: "center" }}>
@@ -1170,10 +1170,10 @@ export default function TeamPage() {
                     {[
                       "Member",
                       "Contact",
-                      "Department",
+                      "{t("teamDepartment")}",
                       "Status",
                       "Added",
-                      "Actions",
+                      t("teamActions"),
                     ].map((heading) => (
                       <th
                         key={heading}
@@ -1183,7 +1183,7 @@ export default function TeamPage() {
                           fontWeight: 600,
                         }}
                       >
-                        {heading}
+                        {t(heading)}
                       </th>
                     ))}
                   </tr>
@@ -1206,7 +1206,7 @@ export default function TeamPage() {
                             margin: "5px 0 0",
                           }}
                         >
-                          {member.job_title || "No job title"}
+                          {member.job_title || t("teamNoJobTitle")}
                         </p>
                       </td>
 
@@ -1244,7 +1244,7 @@ export default function TeamPage() {
                         }}
                       >
                         <span style={badgeStyle(member.status)}>
-                          {statusLabels[member.status] ?? "Unknown"}
+                          {t(statusLabels[member.status] ?? "teamUnknown")}
                         </span>
                       </td>
 
@@ -1258,7 +1258,7 @@ export default function TeamPage() {
                         {member.created_at
                           ? new Date(
                               member.created_at
-                            ).toLocaleDateString("en-GB")
+                            ).toLocaleDateString(locale === "ar" ? "ar-EG" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : locale === "es" ? "es-ES" : "en-GB")
                           : "—"}
                       </td>
 
@@ -1293,7 +1293,7 @@ export default function TeamPage() {
                             opacity: deletingId || saving ? 0.6 : 1,
                           }}
                         >
-                          {deletingId === member.id ? "Deleting..." : "Delete"}
+                          {deletingId === member.id ? t("teamDeleting") : t("teamDelete")}
                         </button>
                       </td>
                     </tr>
@@ -1312,7 +1312,7 @@ export default function TeamPage() {
             marginTop: "24px",
           }}
         >
-          VEXORA Admin · Team Management
+          VEXORA Admin · {t("teamTitle")}
         </p>
       </div>
     </main>
