@@ -58,16 +58,16 @@ const initialToggles: ToggleItem[] = [
 ];
 
 const tabs: { id: TabId; label: string; icon: string; group: string }[] = [
-  { id: "overview", label: t("controlOverview"), icon: "◈", group: "workspace" },
-  { id: "company", label: t("companyProfile"), icon: "▤", group: "workspace" },
-  { id: "website", label: t("websiteSettings"), icon: "⌘", group: "workspace" },
-  { id: "branding", label: t("brandIdentity"), icon: "✳", group: "workspace" },
-  { id: "departments", label: t("departmentsModules"), icon: "▦", group: "management" },
-  { id: "security", label: t("securityAccess"), icon: "◇", group: "management" },
-  { id: "notifications", label: t("notifications"), icon: "♧", group: "management" },
-  { id: "integrations", label: t("integrations"), icon: "⛓", group: "platform" },
-  { id: "maintenance", label: t("maintenance"), icon: "⚙", group: "platform" },
-  { id: "advanced", label: t("advancedSettings"), icon: "⋯", group: "platform" },
+  { id: "overview", label: "controlOverview", icon: "◈", group: "workspace" },
+  { id: "company", label: "companyProfile", icon: "▤", group: "workspace" },
+  { id: "website", label: "websiteSettings", icon: "⌘", group: "workspace" },
+  { id: "branding", label: "brandIdentity", icon: "✳", group: "workspace" },
+  { id: "departments", label: "departmentsModules", icon: "▦", group: "management" },
+  { id: "security", label: "securityAccess", icon: "◇", group: "management" },
+  { id: "notifications", label: "notifications", icon: "♧", group: "management" },
+  { id: "integrations", label: "integrations", icon: "⛓", group: "platform" },
+  { id: "maintenance", label: "maintenance", icon: "⚙", group: "platform" },
+  { id: "advanced", label: "advancedSettings", icon: "⋯", group: "platform" },
 ];
 
 function Toggle({
@@ -518,9 +518,9 @@ export default function AdminSettingsPage() {
         <div className="grid items-start gap-6 xl:grid-cols-[270px_minmax(0,1fr)]">
           <aside className="rounded-2xl border border-white/[0.08] bg-[#0c111b] p-3 xl:sticky xl:top-5">
             <p className="px-3 pb-3 pt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600">{t("controlNavigation")}</p>
-            {["Workspace", "Management", "Platform"].map((group) => (
+            {["workspace", "management", "platform"].map((group) => (
               <div key={group} className="mb-4">
-                <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-600">{group}</p>
+                <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-600">{t(group)}</p>
                 <nav className="space-y-1" aria-label={`${group} settings`}>
                   {tabs.filter((tab) => tab.group === group).map((tab) => (
                     <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${activeTab === tab.id ? "border border-blue-400/15 bg-blue-500/10 font-medium text-blue-200" : "border border-transparent text-slate-400 hover:bg-white/[0.035] hover:text-slate-200"}`}>
@@ -542,7 +542,7 @@ export default function AdminSettingsPage() {
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-blue-300">{t("configurationWorkspace")}</p>
-                <h2 className="mt-2 text-2xl font-semibold">{currentTab?.label}</h2>
+                <h2 className="mt-2 text-2xl font-semibold">{currentTab ? t(currentTab.label) : ""}</h2>
                 <p className="mt-1 text-sm text-slate-500">{t("configureSelectedArea")}</p>
               </div>
               <span className="w-fit rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-500">{t("settingsSaveHint")}</span>
@@ -574,7 +574,7 @@ export default function AdminSettingsPage() {
                 <Panel title="Platform overview" description="A snapshot of the current editable preview.">
                   <div className="space-y-4">
                     {[
-                      { label: t("companyProfile"), value: company.name, color: "bg-blue-400" },
+                      { label: "companyProfile", value: company.name, color: "bg-blue-400" },
                       { label: "Website domain", value: website.domain || "Not configured", color: "bg-cyan-400" },
                       { label: "Primary locale", value: `${company.language.toUpperCase()} · ${company.timezone}`, color: "bg-violet-400" },
                       { label: "Maintenance preference", value: website.maintenance ? "Enabled" : "Disabled", color: website.maintenance ? "bg-amber-400" : "bg-emerald-400" },
