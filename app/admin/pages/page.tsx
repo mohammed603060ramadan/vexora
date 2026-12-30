@@ -153,7 +153,7 @@ export default function PagesManagementPage() {
   }
 
   async function deletePage(page: SitePage) {
-    if (!window.confirm(`Permanently delete "${page.title}"? This cannot be undone.`)) return;
+    if (!window.confirm(`${t("cmsPageDeleteConfirm")} "${page.title}"? ${t("cmsPageCannotUndo")}`)) return;
     setError("");
     try {
       const response = await fetch(`/api/admin/pages/${page.id}`, { method: "DELETE" });
