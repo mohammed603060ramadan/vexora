@@ -97,7 +97,7 @@ export default function AcademyCoursesPage() {
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">{t("browseFreeCourses")}</p>
           <div className="mt-7 grid gap-3 sm:grid-cols-[1fr_auto]">
             <input value={search} onChange={(event) => setSearch(event.target.value)} type="search" placeholder={t("searchCourses")} aria-label={t("searchCourses")} className="w-full rounded-xl border border-white/10 bg-[#080d16] px-4 py-3 text-sm outline-none transition focus:border-blue-400/50" />
-            <span className="flex items-center justify-center rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-400">{filtered.length} courses</span>
+            <span className="flex items-center justify-center rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-400">{filtered.length} {t("courseCount")}</span>
           </div>
         </header>
 
@@ -112,7 +112,7 @@ export default function AcademyCoursesPage() {
         {loading ? (
           <div className="py-20 text-center text-sm text-slate-400">{t("loadingCourses")}</div>
         ) : error ? (
-          <div role="alert" className="mt-8 rounded-2xl border border-rose-400/20 bg-rose-400/5 p-6 text-sm text-rose-200">Unable to load courses: {error}</div>
+          <div role="alert" className="mt-8 rounded-2xl border border-rose-400/20 bg-rose-400/5 p-6 text-sm text-rose-200">{t("courseLoadError")}: {error}</div>
         ) : filtered.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-dashed border-white/15 p-12 text-center">
             <h2 className="text-xl font-semibold">{t("noCourses")}</h2>
@@ -134,11 +134,11 @@ export default function AcademyCoursesPage() {
                   <div className="flex flex-wrap gap-2 text-xs text-slate-400">
                     {course.difficulty && <span className="rounded-full border border-white/10 px-2.5 py-1">{course.difficulty}</span>}
                     {course.course_type && <span className="rounded-full border border-white/10 px-2.5 py-1">{course.course_type.replace("_", " ")}</span>}
-                    {course.estimated_hours !== null && <span className="rounded-full border border-white/10 px-2.5 py-1">{course.estimated_hours} hours</span>}
+                    {course.estimated_hours !== null && <span className="rounded-full border border-white/10 px-2.5 py-1">{course.estimated_hours} {t("hours")}</span>}
                     <span className="rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-2.5 py-1 font-semibold text-cyan-100">{t("free")}</span>
                   </div>
                   <h2 className="mt-4 text-xl font-semibold leading-snug">{course.title}</h2>
-                  <p className="mt-3 min-h-16 text-sm leading-6 text-slate-400">{course.description || "{t("courseDetailsSoon")}"}</p>
+                  <p className="mt-3 min-h-16 text-sm leading-6 text-slate-400">{course.description || t("courseDetailsSoon")}</p>
                   <Link href={`/academy/${course.slug}`} className="mt-5 flex items-center justify-between rounded-xl border border-cyan-300/20 bg-cyan-300/[0.05] px-4 py-3 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200/45 hover:bg-cyan-300/10">{t("viewEnroll")} <span aria-hidden="true">↗</span></Link>
                   <p className="mt-3 text-xs leading-5 text-slate-500">{t("freeLessons")}</p>
                 </div>
