@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Course = {
   id: string;
@@ -35,6 +36,7 @@ const categoryImages: Record<string, string> = {
 };
 
 export default function AcademyCoursesPage() {
+  const { t } = useLanguage();
   const [courses, setCourses] = useState<Course[]>([]);
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
@@ -88,18 +90,18 @@ export default function AcademyCoursesPage() {
   return (
     <main className="min-h-screen bg-[#070b12] px-5 py-12 text-white sm:px-8 lg:py-16">
       <div className="mx-auto max-w-7xl">
-        <Link href="/academy" className="inline-flex items-center gap-2 text-sm text-blue-300 transition hover:text-white">← Back to VEXORA Academy</Link>
+        <Link href="/academy" className="inline-flex items-center gap-2 text-sm text-blue-300 transition hover:text-white">← {t("exploreAcademy")}</Link>
         <header className="mt-8 rounded-3xl border border-blue-400/15 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,.16),transparent_55%),#0b111b] p-7 sm:p-10">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-300">VEXORA / Learning</p>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">Course Directory</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">Browse all free published courses, preview the course media, and start learning directly.</p>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">{t("courseDirectory")}</h1>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">{t("browseFreeCourses")}</p>
           <div className="mt-7 grid gap-3 sm:grid-cols-[1fr_auto]">
-            <input value={search} onChange={(event) => setSearch(event.target.value)} type="search" placeholder="Search courses, skills or categories..." aria-label="Search courses" className="w-full rounded-xl border border-white/10 bg-[#080d16] px-4 py-3 text-sm outline-none transition focus:border-blue-400/50" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} type="search" placeholder={t("searchCourses")} aria-label={t("searchCourses")} className="w-full rounded-xl border border-white/10 bg-[#080d16] px-4 py-3 text-sm outline-none transition focus:border-blue-400/50" />
             <span className="flex items-center justify-center rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-400">{filtered.length} courses</span>
           </div>
         </header>
 
-        <div className="mt-7 flex gap-2 overflow-x-auto pb-2" aria-label="Course categories">
+        <div className="mt-7 flex gap-2 overflow-x-auto pb-2" aria-label={t("courseCategories")}>
           {categories.map((item) => (
             <button key={item} type="button" onClick={() => setCategory(item)} aria-pressed={category === item} className={`shrink-0 rounded-full border px-4 py-2.5 text-sm transition ${category === item ? "border-blue-300/40 bg-blue-400/10 text-blue-100" : "border-white/10 text-slate-400 hover:text-white"}`}>
               {item}
@@ -108,14 +110,14 @@ export default function AcademyCoursesPage() {
         </div>
 
         {loading ? (
-          <div className="py-20 text-center text-sm text-slate-400">Loading published courses...</div>
+          <div className="py-20 text-center text-sm text-slate-400">{t("loadingCourses")}</div>
         ) : error ? (
           <div role="alert" className="mt-8 rounded-2xl border border-rose-400/20 bg-rose-400/5 p-6 text-sm text-rose-200">Unable to load courses: {error}</div>
         ) : filtered.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-dashed border-white/15 p-12 text-center">
-            <h2 className="text-xl font-semibold">No published courses found</h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-400">Try another category or search term. Administrators can add courses and publish them from the Academy Management page.</p>
-            <button type="button" onClick={() => { setCategory("All"); setSearch(""); }} className="mt-5 rounded-xl border border-white/10 px-4 py-2.5 text-sm hover:bg-white/5">Clear filters</button>
+            <h2 className="text-xl font-semibold">{t("noCourses")}</h2>
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-400">{t("tryFilters")}</p>
+            <button type="button" onClick={() => { setCategory("All"); setSearch(""); }} className="mt-5 rounded-xl border border-white/10 px-4 py-2.5 text-sm hover:bg-white/5">{t("clearFilters")}</button>
           </div>
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -133,12 +135,12 @@ export default function AcademyCoursesPage() {
                     {course.difficulty && <span className="rounded-full border border-white/10 px-2.5 py-1">{course.difficulty}</span>}
                     {course.course_type && <span className="rounded-full border border-white/10 px-2.5 py-1">{course.course_type.replace("_", " ")}</span>}
                     {course.estimated_hours !== null && <span className="rounded-full border border-white/10 px-2.5 py-1">{course.estimated_hours} hours</span>}
-                    <span className="rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-2.5 py-1 font-semibold text-cyan-100">Free</span>
+                    <span className="rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-2.5 py-1 font-semibold text-cyan-100">{t("free")}</span>
                   </div>
                   <h2 className="mt-4 text-xl font-semibold leading-snug">{course.title}</h2>
-                  <p className="mt-3 min-h-16 text-sm leading-6 text-slate-400">{course.description || "Course details will be announced soon."}</p>
-                  <Link href={`/academy/${course.slug}`} className="mt-5 flex items-center justify-between rounded-xl border border-cyan-300/20 bg-cyan-300/[0.05] px-4 py-3 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200/45 hover:bg-cyan-300/10">View course & enroll free <span aria-hidden="true">↗</span></Link>
-                  <p className="mt-3 text-xs leading-5 text-slate-500">Published course lessons are free to explore. Sign in to save your enrollment and progress.</p>
+                  <p className="mt-3 min-h-16 text-sm leading-6 text-slate-400">{course.description || "{t("courseDetailsSoon")}"}</p>
+                  <Link href={`/academy/${course.slug}`} className="mt-5 flex items-center justify-between rounded-xl border border-cyan-300/20 bg-cyan-300/[0.05] px-4 py-3 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200/45 hover:bg-cyan-300/10">{t("viewEnroll")} <span aria-hidden="true">↗</span></Link>
+                  <p className="mt-3 text-xs leading-5 text-slate-500">{t("freeLessons")}</p>
                 </div>
               </article>
             ))}
@@ -146,8 +148,8 @@ export default function AcademyCoursesPage() {
         )}
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-          <div><h2 className="font-semibold">Looking for a guided learning path?</h2><p className="mt-2 text-sm text-slate-400">Return to the Academy to explore learning formats and registration information.</p></div>
-          <Link href="/academy" className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold transition hover:bg-blue-400">Explore Academy</Link>
+          <div><h2 className="font-semibold">{t("guidedPath")}</h2><p className="mt-2 text-sm text-slate-400">{t("returnAcademy")}</p></div>
+          <Link href="/academy" className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold transition hover:bg-blue-400">{t("exploreAcademy")}</Link>
         </div>
       </div>
     </main>
