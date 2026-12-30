@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Project = {
   id: string;
@@ -63,10 +64,10 @@ const buttonStyle = {
 } as const;
 
 const statusLabels: Record<Task["status"], string> = {
-  todo: "To Do",
-  in_progress: "In Progress",
+  todo: t("toDo"),
+  in_progress: t("inProgress"),
   review: "Ready for review",
-  completed: "Completed",
+  completed: t("completed"),
   blocked: "Blocked",
 };
 
@@ -90,12 +91,13 @@ function getErrorMessage(error: unknown): string {
 }
 
 export default function TasksPage() {
+  const { t } = useLanguage();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [form, setForm] = useState<TaskForm>(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, set{t("status")}Filter] = useState("all");
   const [showForm, setShowForm] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -254,12 +256,12 @@ export default function TasksPage() {
     }
 
     if (form.description.length > 5000) {
-      setError("Description cannot exceed 5000 characters.");
+      setError("{t("description")} cannot exceed 5000 characters.");
       return;
     }
 
     if (form.assigned_to.trim().length > 150) {
-      setError("Assigned To cannot exceed 150 characters.");
+      setError("{t("assignedTo")} cannot exceed 150 characters.");
       return;
     }
 
@@ -353,10 +355,10 @@ export default function TasksPage() {
         task.projects?.title,
       ].some((value) => value?.toLowerCase().includes(query));
 
-    const matchesStatus =
+    const matches{t("status")} =
       statusFilter === "all" || task.status === statusFilter;
 
-    return matchesSearch && matchesStatus;
+    return matchesSearch && matches{t("status")};
   });
 
   const cardStyle = {
@@ -417,7 +419,7 @@ export default function TasksPage() {
             </h1>
 
             <p style={{ color: "#94a3b8", marginTop: "10px" }}>
-              Organize work, priorities, deadlines, and project assignments.
+              {t("tasks{t("description")}")}
             </p>
           </div>
 
@@ -448,14 +450,14 @@ export default function TasksPage() {
         >
           {(
             [
-              ["Total Tasks", tasks.length],
-              ["To Do", tasks.filter((task) => task.status === "todo").length],
+              [t("totalTasks"), tasks.length],
+              [t("toDo"), tasks.filter((task) => task.status === "todo").length],
               [
-                "In Progress",
+                t("inProgress"),
                 tasks.filter((task) => task.status === "in_progress").length,
               ],
               [
-                "Completed",
+                t("completed"),
                 tasks.filter((task) => task.status === "completed").length,
               ],
             ] as [string, number][]
@@ -520,7 +522,7 @@ export default function TasksPage() {
                 marginBottom: "22px",
               }}
             >
-              {editingId ? "Edit Task" : "Create New Task"}
+              {editingId ? t("editTask") : t("createNewTask")}
             </h2>
 
             <form onSubmit={handleSubmit}>
@@ -532,7 +534,7 @@ export default function TasksPage() {
                 }}
               >
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Task Title *
+                  {t("taskTitle")} *
                   <input
                     required
                     maxLength={200}
@@ -540,7 +542,7 @@ export default function TasksPage() {
                     onChange={(event) =>
                       updateField("title", event.target.value)
                     }
-                    placeholder="Enter task title"
+                    placeholder={t("enterTaskTitle")}
                     style={inputStyle}
                   />
                 </label>
@@ -554,7 +556,7 @@ export default function TasksPage() {
                     }
                     style={inputStyle}
                   >
-                    <option value="">No project assigned</option>
+                    <option value="">{t("noProjectAssigned")}</option>
                     {projects.map((project) => (
                       <option key={project.id} value={project.id}>
                         {project.title}
@@ -564,20 +566,20 @@ export default function TasksPage() {
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Assigned To
+                  {t("assignedTo")}
                   <input
                     maxLength={150}
                     value={form.assigned_to}
                     onChange={(event) =>
                       updateField("assigned_to", event.target.value)
                     }
-                    placeholder="Team member name"
+                    placeholder={t("teamMemberName")}
                     style={inputStyle}
                   />
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Due Date
+                  {t("dueDate")}
                   <input
                     type="date"
                     value={form.due_date}
@@ -589,7 +591,7 @@ export default function TasksPage() {
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Priority
+                  {t("priority")}
                   <select
                     value={form.priority}
                     onChange={(event) =>
@@ -609,7 +611,7 @@ export default function TasksPage() {
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Status
+                  {t("status")}
                   <select
                     value={form.status}
                     onChange={(event) =>
@@ -635,7 +637,7 @@ export default function TasksPage() {
                     gridColumn: "1 / -1",
                   }}
                 >
-                  Description
+                  {t("description")}
                   <textarea
                     rows={4}
                     maxLength={5000}
@@ -643,7 +645,7 @@ export default function TasksPage() {
                     onChange={(event) =>
                       updateField("description", event.target.value)
                     }
-                    placeholder="Describe the task..."
+                    placeholder={t("describeTask")}
                     style={{ ...inputStyle, resize: "vertical" }}
                   />
                 </label>
@@ -668,10 +670,10 @@ export default function TasksPage() {
                   }}
                 >
                   {saving
-                    ? "Saving..."
+                    ? t("saving")
                     : editingId
-                      ? "Save Changes"
-                      : "Create Task"}
+                      ? t("saveChanges")
+                       : t("createTask")}
                 </button>
 
                 <button
@@ -701,7 +703,7 @@ export default function TasksPage() {
               marginBottom: "20px",
             }}
           >
-            <h2 style={{ fontSize: "20px", margin: 0 }}>All Tasks</h2>
+            <h2 style={{ fontSize: "20px", margin: 0 }}>{t("allTasks")}</h2>
 
             <div
               style={{
@@ -713,20 +715,20 @@ export default function TasksPage() {
               }}
             >
               <input
-                aria-label="Search tasks"
+                aria-label={t("searchTasks")}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search tasks..."
+                placeholder={t("searchTasks")}
                 style={{ ...inputStyle, maxWidth: "260px" }}
               />
 
               <select
-                aria-label="Filter tasks by status"
+                aria-label={t("filterTasksByStatus")}
                 value={statusFilter}
-                onChange={(event) => setStatusFilter(event.target.value)}
+                onChange={(event) => set{t("status")}Filter(event.target.value)}
                 style={{ ...inputStyle, maxWidth: "180px" }}
               >
-                <option value="all">All Statuses</option>
+                <option value="all">All {t("status")}es</option>
                 {Object.entries(statusLabels).map(([value, label]) => (
                   <option key={value} value={value}>
                     {label}
@@ -743,7 +745,7 @@ export default function TasksPage() {
                   opacity: loading ? 0.6 : 1,
                 }}
               >
-                {loading ? "Loading..." : "Refresh"}
+                {loading ? t("loading") : t("refresh")}}
               </button>
             </div>
           </div>
@@ -778,10 +780,10 @@ export default function TasksPage() {
                     {[
                       "Task",
                       "Project",
-                      "Assigned To",
-                      "Priority",
-                      "Status",
-                      "Due Date",
+                      "{t("assignedTo")}",
+                      "{t("priority")}",
+                      "{t("status")}",
+                      "{t("dueDate")}",
                       "Actions",
                     ].map((heading) => (
                       <th
