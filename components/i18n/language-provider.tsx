@@ -1087,6 +1087,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsTelemetryDesc": "تفضيل فقط؛ لا يوجد مزود قياس عن بُعد مُهيأ من خلال هذا المفتاح.",
     "settingsConfigurationManagement": "إدارة الإعدادات",
     "settingsConfigurationManagementDesc": "صدّر المعاينة الحالية أو استعد القيم الأولية.",
+    "settingsModuleName": "اسم الوحدة",
+    "settingsSearchModules": "البحث في الوحدات",
+    "settingsDevelopment": "تطوير",
+    "settingsStaging": "اختبار مرحلي",
+    "settingsProduction": "الإنتاج",
   },
   "en": {
     "language": "Language",
@@ -2171,6 +2176,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsTelemetryDesc": "Preference only; no telemetry provider is configured by this control.",
     "settingsConfigurationManagement": "Configuration management",
     "settingsConfigurationManagementDesc": "Export your current preview or restore the initial values.",
+    "settingsModuleName": "Module name",
+    "settingsSearchModules": "Search modules",
+    "settingsDevelopment": "Development",
+    "settingsStaging": "Staging",
+    "settingsProduction": "Production",
   },
   "fr": {
     "language": "Langue",
@@ -3255,6 +3265,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsTelemetryDesc": "Préférence uniquement ; aucun fournisseur de télémétrie n’est configuré ici.",
     "settingsConfigurationManagement": "Gestion de la configuration",
     "settingsConfigurationManagementDesc": "Exportez l’aperçu actuel ou restaurez les valeurs initiales.",
+    "settingsModuleName": "Nom du module",
+    "settingsSearchModules": "Rechercher des modules",
+    "settingsDevelopment": "Développement",
+    "settingsStaging": "Préproduction",
+    "settingsProduction": "Production",
   },
   "de": {
     "language": "Sprache",
@@ -4339,6 +4354,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsTelemetryDesc": "Nur eine Einstellung; hier ist kein Telemetrieanbieter konfiguriert.",
     "settingsConfigurationManagement": "Konfigurationsverwaltung",
     "settingsConfigurationManagementDesc": "Exportieren Sie die aktuelle Vorschau oder stellen Sie die Anfangswerte wieder her.",
+    "settingsModuleName": "Modulname",
+    "settingsSearchModules": "Module suchen",
+    "settingsDevelopment": "Entwicklung",
+    "settingsStaging": "Staging",
+    "settingsProduction": "Produktion",
   },
   "es": {
     "language": "Idioma",
@@ -5408,6 +5428,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsTelemetryDesc": "Solo una preferencia; este control no configura ningún proveedor de telemetría.",
     "settingsConfigurationManagement": "Gestión de configuración",
     "settingsConfigurationManagementDesc": "Exporta la vista previa actual o restaura los valores iniciales.",
+    "settingsModuleName": "Nombre del módulo",
+    "settingsSearchModules": "Buscar módulos",
+    "settingsDevelopment": "Desarrollo",
+    "settingsStaging": "Preproducción",
+    "settingsProduction": "Producción",
   }
 };
 type LanguageContextValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: string) => string };
