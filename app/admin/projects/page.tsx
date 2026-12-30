@@ -374,9 +374,11 @@ async function createMediaView(
 function NoticeBanner({
   notice,
   onClose,
+  closeLabel,
 }: {
   notice: Notice;
   onClose: () => void;
+  closeLabel: string;
 }) {
   const color =
     notice.type === "success"
@@ -405,7 +407,7 @@ function NoticeBanner({
       <button
         type="button"
         onClick={onClose}
-        aria-label={t("closeNotification")}
+        aria-label={closeLabel}
         className="rounded-lg p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
       >
         <Icon name="close" size={17} />
@@ -437,9 +439,11 @@ function StatusBadge({ status }: { status: string }) {
 function MediaPreview({
   media,
   compact = false,
+  noCoverLabel,
 }: {
   media?: MediaView;
   compact?: boolean;
+  noCoverLabel: string;
 }) {
   if (!media) {
     return (
@@ -447,7 +451,7 @@ function MediaPreview({
         <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
           <Icon name="image" size={28} />
         </div>
-        <span className="text-xs">{t("noProjectCover")}</span>
+        <span className="text-xs">{noCoverLabel}</span>
       </div>
     );
   }
@@ -1326,6 +1330,7 @@ export default function AdminProjectsPage() {
         {notice && (
           <NoticeBanner
             notice={notice}
+            closeLabel={t("closeNotification")}
             onClose={() => setNotice(null)}
           />
         )}
@@ -1545,7 +1550,7 @@ export default function AdminProjectsPage() {
                   style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
                 >
                   <div className="relative h-48 overflow-hidden border-b border-white/[0.06] bg-[#080d16]">
-                    <MediaPreview media={cover} compact />
+                    <MediaPreview media={cover} compact noCoverLabel={t("noProjectCover")} />
 
                     <div className="absolute left-4 top-4">
                       <StatusBadge status={project.status} />
@@ -1971,7 +1976,7 @@ export default function AdminProjectsPage() {
                               className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#080d16]"
                             >
                               <div className="h-40 overflow-hidden bg-black">
-                                <MediaPreview media={media} compact />
+                                <MediaPreview media={media} compact noCoverLabel={t("noProjectCover")} />
                               </div>
                               <div className="p-3">
                                 <p className="truncate text-xs font-medium text-slate-200">
