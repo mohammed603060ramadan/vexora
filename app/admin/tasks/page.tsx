@@ -64,10 +64,10 @@ const buttonStyle = {
 } as const;
 
 const statusLabels: Record<Task["status"], string> = {
-  todo: t("toDo"),
-  in_progress: t("inProgress"),
+  todo: "To Do",
+  in_progress: "In Progress",
   review: "Ready for review",
-  completed: t("completed"),
+  completed: "Completed",
   blocked: "Blocked",
 };
 
@@ -97,7 +97,7 @@ export default function TasksPage() {
   const [form, setForm] = useState<TaskForm>(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const [statusFilter, set{t("status")}Filter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [showForm, setShowForm] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -256,12 +256,12 @@ export default function TasksPage() {
     }
 
     if (form.description.length > 5000) {
-      setError("{t("description")} cannot exceed 5000 characters.");
+      setError("Description cannot exceed 5000 characters.");
       return;
     }
 
     if (form.assigned_to.trim().length > 150) {
-      setError("{t("assignedTo")} cannot exceed 150 characters.");
+      setError("Assigned To cannot exceed 150 characters.");
       return;
     }
 
@@ -355,10 +355,10 @@ export default function TasksPage() {
         task.projects?.title,
       ].some((value) => value?.toLowerCase().includes(query));
 
-    const matches{t("status")} =
+    const matchesStatus =
       statusFilter === "all" || task.status === statusFilter;
 
-    return matchesSearch && matches{t("status")};
+    return matchesSearch && matchesStatus;
   });
 
   const cardStyle = {
@@ -415,11 +415,11 @@ export default function TasksPage() {
             </p>
 
             <h1 style={{ fontSize: "32px", fontWeight: 750, margin: 0 }}>
-              Tasks
+              {t("tasks")}
             </h1>
 
             <p style={{ color: "#94a3b8", marginTop: "10px" }}>
-              {t("tasks{t("description")}")}
+              {t("tasksDescription")}
             </p>
           </div>
 
@@ -436,7 +436,7 @@ export default function TasksPage() {
               opacity: saving || busyTaskId ? 0.6 : 1,
             }}
           >
-            + Add Task
+            {t("addTask")}
           </button>
         </header>
 
@@ -548,7 +548,7 @@ export default function TasksPage() {
                 </label>
 
                 <label style={{ display: "grid", gap: "8px" }}>
-                  Project
+                  {t("project")}
                   <select
                     value={form.project_id}
                     onChange={(event) =>
@@ -673,7 +673,7 @@ export default function TasksPage() {
                     ? t("saving")
                     : editingId
                       ? t("saveChanges")
-                       : t("createTask")}
+                      : t("createTask")}
                 </button>
 
                 <button
@@ -685,7 +685,7 @@ export default function TasksPage() {
                     opacity: saving ? 0.6 : 1,
                   }}
                 >
-                  Cancel
+                  {t("cancel")}
                 </button>
               </div>
             </form>
@@ -725,10 +725,10 @@ export default function TasksPage() {
               <select
                 aria-label={t("filterTasksByStatus")}
                 value={statusFilter}
-                onChange={(event) => set{t("status")}Filter(event.target.value)}
+                onChange={(event) => setStatusFilter(event.target.value)}
                 style={{ ...inputStyle, maxWidth: "180px" }}
               >
-                <option value="all">All {t("status")}es</option>
+                <option value="all">{t("allStatuses")}</option>
                 {Object.entries(statusLabels).map(([value, label]) => (
                   <option key={value} value={value}>
                     {label}
@@ -745,7 +745,7 @@ export default function TasksPage() {
                   opacity: loading ? 0.6 : 1,
                 }}
               >
-                {loading ? t("loading") : t("refresh")}}
+                {loading ? t("loading") : t("refresh")}
               </button>
             </div>
           </div>
@@ -780,10 +780,10 @@ export default function TasksPage() {
                     {[
                       "Task",
                       "Project",
-                      "{t("assignedTo")}",
-                      "{t("priority")}",
-                      "{t("status")}",
-                      "{t("dueDate")}",
+                      "Assigned To",
+                      "Priority",
+                      "Status",
+                      "Due Date",
                       "Actions",
                     ].map((heading) => (
                       <th
