@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { useLanguage } from "@/components/i18n/language-provider";
 
