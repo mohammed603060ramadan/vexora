@@ -7098,7 +7098,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
  useEffect(()=>{document.documentElement.lang=locale;document.documentElement.dir=locale==="ar"?"rtl":"ltr";document.documentElement.dataset.locale=locale;window.localStorage.setItem(STORAGE_KEY,locale);},[locale]);
  const setLocale=useCallback((next:Locale)=>setLocaleState(next),[]);
  const t=useCallback((key:string)=>messages[locale][key]??messages.en[key]??key,[locale]);
- const dir=locale==="ar"?"rtl":"ltr";
+ const dir: "rtl" | "ltr" = locale==="ar"?"rtl":"ltr";
  const value=useMemo(()=>({locale,dir,setLocale,t}),[locale,dir,setLocale,t]);
  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
