@@ -89,7 +89,7 @@ export default async function ContractDetailsPage({ params }: PageProps) {
             href="/admin/contracts"
             className="mt-5 inline-flex rounded-xl border border-white/10 px-4 py-2 text-sm hover:bg-white/5"
           >
-            Back to contracts
+            <TranslatedText k="contractBack" />
           </Link>
         </div>
       </main>
@@ -127,7 +127,7 @@ export default async function ContractDetailsPage({ params }: PageProps) {
           </div>
 
           <span className="w-fit rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1.5 text-xs font-medium capitalize text-blue-300">
-            {status}
+            {statusKey[status] ? <TranslatedText k={statusKey[status]} /> : <TranslatedText k="contractStatusUnknown" />}
           </span>
         </header>
 
