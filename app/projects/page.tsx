@@ -2206,7 +2206,7 @@ export default function ProjectsPage() {
                     <div className="mb-3 flex items-center gap-3">
                       <Link
                         href={`#project-${project.number}`}
-                        aria-label={`Open ${project.title} service details`}
+                        aria-label={`Open ${t(`projectTitle${projects.indexOf(project) + 1}`)} service details`}
                         title={`Open ${project.title} service details`}
                         className={`service-icon ${project.accent}`}
                       >
@@ -2229,7 +2229,7 @@ export default function ProjectsPage() {
                 </div>
 
                 <p className="mt-4 text-sm leading-7 text-[#7e8ea1]">
-                  {project.description}
+                  {t(`projectDescription${projects.indexOf(project) + 1}`)}
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-2">
@@ -2260,7 +2260,7 @@ export default function ProjectsPage() {
 
                   <div className="details-panel px-4 py-5">
                     <p className="text-xs leading-6 text-[#8494a7]">
-                      {project.details}
+                      {t(`projectDetails${projects.indexOf(project) + 1}`)}
                     </p>
 
                     <div className="mt-5 grid gap-2 sm:grid-cols-2">
