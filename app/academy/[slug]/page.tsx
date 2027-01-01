@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Course = {
   id: string;
@@ -353,7 +354,7 @@ function CourseDetailsContent() {
   };
 
   return (
-    <main className="min-h-screen bg-[#080b10] text-white">
+    <main dir={dir} className="min-h-screen bg-[#080b10] text-white">
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080b10]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link
@@ -362,7 +363,7 @@ function CourseDetailsContent() {
           >
             VEXORA<span className="text-[#45a5ff]">.</span>
             <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-white/45">
-              TECHNOLOGY ACADEMY
+              {t("academy")}
             </span>
           </Link>
 
@@ -393,7 +394,7 @@ function CourseDetailsContent() {
             href="/academy"
             className="text-sm text-[#79bdff] transition hover:text-white"
           >
-            ← Back to Academy
+            ← {t("exploreAcademy")}
           </Link>
 
           {loading ? (
@@ -412,10 +413,10 @@ function CourseDetailsContent() {
               className="mt-10 max-w-2xl rounded-2xl border border-red-400/20 bg-red-400/5 p-6"
             >
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-red-300">
-                Loading error
+                {t("courseLoadError")}
               </p>
               <h1 className="mt-3 text-2xl font-semibold">
-                Unable to load course
+                {t("courseLoadError")}
               </h1>
               <p className="mt-3 text-sm leading-7 text-white/65">{error}</p>
               <button
@@ -424,19 +425,19 @@ function CourseDetailsContent() {
                 onClick={() => void loadCourse(true)}
                 className="mt-5 rounded-full bg-[#1687ff] px-5 py-2.5 text-sm font-semibold transition hover:bg-[#45a5ff] disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {refreshing ? "Retrying..." : "Try again"}
+                {refreshing ? t("pleaseWait") : t("clearFilters")}
               </button>
             </div>
           ) : !course ? (
             <div className="mt-10 max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#45a5ff]">
-                Course unavailable
+                {t("courseLoadError")}
               </p>
               <h1 className="mt-4 text-3xl font-bold sm:text-5xl">
-                This course could not be found.
+                {t("noCourses")}
               </h1>
               <p className="mt-5 leading-7 text-white/60">
-                It may not be published yet, or the link may be incorrect.
+                {t("courseDetailsSoon")}
               </p>
               <Link
                 href="/academy"
@@ -448,7 +449,7 @@ function CourseDetailsContent() {
           ) : (
             <>
               <p className="mt-9 text-sm font-semibold uppercase tracking-[0.25em] text-[#45a5ff]">
-                VEXORA Academy / Course Details
+                VEXORA / {t("courseDirectory")}
               </p>
 
               <h1 className="mt-5 max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
@@ -470,7 +471,7 @@ function CourseDetailsContent() {
                 </span>
                 {course.estimated_hours != null && (
                   <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-white/70">
-                    {course.estimated_hours} learning hours
+                    {course.estimated_hours} {t("hours")}
                   </span>
                 )}
               </div>
@@ -478,9 +479,9 @@ function CourseDetailsContent() {
               <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-5">
                 <div>
                   <p className="text-xs uppercase tracking-[0.2em] text-emerald-200/70">
-                    Course access
+                    {t("courseDirectory")}
                   </p>
-                  <p className="mt-1 text-2xl font-bold text-emerald-200">Free</p>
+                  <p className="mt-1 text-2xl font-bold text-emerald-200">{t("free")}</p>
                 </div>
 
                 <div>
@@ -498,7 +499,7 @@ function CourseDetailsContent() {
                 {hasCourseAccess && totalMinutes > 0 && (
                   <div>
                     <p className="text-xs uppercase tracking-[0.2em] text-white/40">
-                      Total lesson time
+                      {t("hours")}
                     </p>
                     <p className="mt-1 text-2xl font-bold">
                       {formatDuration(totalMinutes)}
@@ -526,21 +527,21 @@ function CourseDetailsContent() {
           <aside className="min-w-0">
             {hasCourseAccess ? (
               <Link href="/student" className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:brightness-110">
-                ✓ Open my courses
+                ✓ {t("studentPortal")}
               </Link>
             ) : (
               <button type="button" onClick={() => void enrollFreeCourse()} disabled={enrollmentLoading} className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50">
-                {enrollmentLoading ? "Enrolling..." : "Enroll for free"}
+                {enrollmentLoading ? t("enrolling") : t("enrollFree")}
               </button>
             )}
             {enrollmentError && <p role="alert" className="mt-3 rounded-xl border border-rose-300/20 bg-rose-300/[0.06] p-3 text-sm text-rose-200">{enrollmentError}</p>}
             {enrollmentMessage && <p role="status" className="mt-3 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.06] p-3 text-sm text-emerald-100">{enrollmentMessage}</p>}
             <div className="mt-7 space-y-4 border-t border-white/10 pt-5">
-              <div className="flex items-start gap-3"><span className="text-[#79bdff]">✓</span><p className="text-sm leading-6 text-white/55">Free published course curriculum</p></div>
-              <div className="flex items-start gap-3"><span className="text-[#79bdff]">✓</span><p className="text-sm leading-6 text-white/55">Course details and lesson duration</p></div>
-              <div className="flex items-start gap-3"><span className="text-[#79bdff]">✓</span><p className="text-sm leading-6 text-white/55">Direct enrollment with your account</p></div>
+              <div className="flex items-start gap-3"><span className="text-[#79bdff]">✓</span><p className="text-sm leading-6 text-white/55">{t("freeLessons")}</p></div>
+              <div className="flex items-start gap-3"><span className="text-[#79bdff]">✓</span><p className="text-sm leading-6 text-white/55">{t("courseDetailsSoon")}</p></div>
+              <div className="flex items-start gap-3"><span className="text-[#79bdff]">✓</span><p className="text-sm leading-6 text-white/55">{t("regReceived")}</p></div>
             </div>
-            <p className="mt-6 text-xs leading-6 text-white/35">All VEXORA Academy courses are free. Sign in to save your enrollment and track your learning progress.</p>
+            <p className="mt-6 text-xs leading-6 text-white/35">{t("freeAcademy")}</p>
           </aside>
         </section>
       )}
@@ -549,7 +550,7 @@ function CourseDetailsContent() {
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span>© {new Date().getFullYear()} VEXORA Technology</span>
           <Link href="/academy" className="transition hover:text-white/75">
-            Explore Academy
+            {t("exploreAcademy")}
           </Link>
         </div>
       </footer>
@@ -558,6 +559,7 @@ function CourseDetailsContent() {
 }
 
 export default function CourseDetailsPage() {
+  const { t, dir } = useLanguage();
   return (
     <Suspense
       fallback={
