@@ -457,7 +457,7 @@ export default function DataAnalyticsPage() {
                           : "text-gray-500 hover:text-white"
                       }`}
                     >
-                      {tab}
+                      {t(tab === "Overview" ? "dataTabOverview" : tab === "Trends" ? "dataTabTrends" : "dataTabReports")}
                     </button>
                   ))}
                 </div>
@@ -497,10 +497,10 @@ export default function DataAnalyticsPage() {
               </div>
 
               <div className="mt-3 flex justify-between text-[9px] text-gray-600">
-                <span>Period 01</span>
-                <span>Period 04</span>
-                <span>Period 08</span>
-                <span>Period 12</span>
+                <span>{t("dataPeriod1")}</span>
+                <span>{t("dataPeriod4")}</span>
+                <span>{t("dataPeriod8")}</span>
+                <span>{t("dataPeriod12")}</span>
               </div>
             </div>
 
@@ -515,14 +515,14 @@ export default function DataAnalyticsPage() {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">
                   {activeTab === "Overview"
-                    ? "From data to direction"
+                    ? t("dataFromDirection")
                     : activeTab === "Trends"
-                      ? "Discover meaningful patterns"
-                      : "Turn findings into reports"}
+                      ? t("dataDiscoverPatterns")
+                      : t("dataTurnReports")}
                 </p>
 
                 <p className="mt-1 text-xs leading-5 text-gray-500">
-                  Explore the dashboard preview using the tabs above.
+                  {t("dataDashboardPreviewHint")}
                 </p>
               </div>
 
