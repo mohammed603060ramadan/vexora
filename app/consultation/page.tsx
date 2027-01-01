@@ -70,9 +70,9 @@ export default function ConsultationPage() {
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[.82fr_1.18fr] lg:items-start">
           <section className="pt-2">
-            <p className="text-xs font-bold uppercase tracking-[.28em] text-sky-300">VEXORA / ADVISORY</p>
-            <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl">Let&apos;s find the <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-cyan-200 bg-clip-text text-transparent">right next step.</span></h1>
-            <p className="mt-6 max-w-xl text-sm leading-8 text-slate-300 sm:text-base">Tell us what you are working on, what is holding you back, or where you want to grow. Request a complimentary first consultation with the VEXORA team.</p>
+            <p className="text-xs font-bold uppercase tracking-[.28em] text-sky-300">{t("consultEyebrow")}</p>
+            <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl">{t("consultHeroTitle")}</h1>
+            <p className="mt-6 max-w-xl text-sm leading-8 text-slate-300 sm:text-base">{t("consultHeroIntro")}</p>
 
             <div className="mt-9 space-y-5">
               {[
@@ -91,7 +91,7 @@ export default function ConsultationPage() {
 
           <section className="rounded-3xl border border-sky-300/15 bg-[#0b1624]/90 p-5 shadow-[0_28px_100px_rgba(0,0,0,.4)] backdrop-blur-xl sm:p-8">
             <div className="mb-7 flex items-start justify-between gap-4">
-              <div><p className="text-[10px] font-bold uppercase tracking-[.24em] text-sky-300">Start a conversation</p><h2 className="mt-2 text-2xl font-bold sm:text-3xl">{t("consultTitle")}</h2><p className="mt-2 text-sm leading-6 text-slate-400">Complete the form, then choose how you would like to reach us.</p></div>
+              <div><p className="text-[10px] font-bold uppercase tracking-[.24em] text-sky-300">{t("consultStart")}</p><h2 className="mt-2 text-2xl font-bold sm:text-3xl">{t("consultTitle")}</h2><p className="mt-2 text-sm leading-6 text-slate-400">{t("consultFormIntro")}</p></div>
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-sky-300/20 bg-sky-300/[.07] text-xl text-sky-200">✳</span>
             </div>
 
@@ -100,9 +100,9 @@ export default function ConsultationPage() {
                 <label className="text-xs font-semibold text-slate-300">{t("fullName")} *<input required minLength={2} maxLength={100} autoComplete="name" value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} className={fieldClass} placeholder="Your name" /></label>
                 <label className="text-xs font-semibold text-slate-300">{t("emailAddress")} *<input required type="email" maxLength={254} autoComplete="email" value={form.email} onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))} className={fieldClass} placeholder="you@example.com" /></label>
                 <label className="text-xs font-semibold text-slate-300">{t("phone")}<input type="tel" maxLength={40} autoComplete="tel" value={form.phone} onChange={(event) => setForm((current) => ({ ...current, phone: event.target.value }))} className={fieldClass} placeholder="+20..." /></label>
-                <label className="text-xs font-semibold text-slate-300">{t("company")}<input maxLength={150} value={form.company} onChange={(event) => setForm((current) => ({ ...current, company: event.target.value }))} className={fieldClass} placeholder="Optional" /></label>
-                <label className="text-xs font-semibold text-slate-300 sm:col-span-2">{t("consultArea")}<select value={form.service} onChange={(event) => setForm((current) => ({ ...current, service: event.target.value }))} className={fieldClass}><option>Technology strategy</option><option>Software development</option><option>Cybersecurity</option><option>Networks & infrastructure</option><option>Data analytics</option><option>Digital marketing</option><option>Other / not sure yet</option></select></label>
-                <label className="text-xs font-semibold text-slate-300 sm:col-span-2">{t("yourMessage")} *<textarea required minLength={10} maxLength={5000} rows={5} value={form.message} onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))} className={`${fieldClass} resize-y leading-7`} placeholder="Describe what you need help with, your goals, or the challenge you are facing..." /></label>
+                <label className="text-xs font-semibold text-slate-300">{t("company")}<input maxLength={150} value={form.company} onChange={(event) => setForm((current) => ({ ...current, company: event.target.value }))} className={fieldClass} placeholder={t("consultOptional")} /></label>
+                <label className="text-xs font-semibold text-slate-300 sm:col-span-2">{t("consultArea")}<select value={form.service} onChange={(event) => setForm((current) => ({ ...current, service: event.target.value }))} className={fieldClass}><option>{t("consultTechnologyStrategy")}</option><option>{t("consultSoftware")}</option><option>{t("consultCybersecurity")}</option><option>{t("consultNetworks")}</option><option>{t("consultAnalytics")}</option><option>{t("consultMarketing")}</option><option>{t("consultOther")}</option></select></label>
+                <label className="text-xs font-semibold text-slate-300 sm:col-span-2">{t("yourMessage")} *<textarea required minLength={10} maxLength={5000} rows={5} value={form.message} onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))} className={`${fieldClass} resize-y leading-7`} placeholder={t("consultMessagePlaceholder")} /></label>
               </div>
 
               {feedback && <p role={feedback.type === "error" ? "alert" : "status"} className={`mt-5 rounded-xl border p-4 text-sm leading-6 ${feedback.type === "success" ? "border-emerald-300/20 bg-emerald-300/[.06] text-emerald-100" : "border-rose-300/20 bg-rose-300/[.06] text-rose-200"}`}>{feedback.message}</p>}
