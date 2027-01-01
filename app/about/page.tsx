@@ -8,23 +8,20 @@ import { useLanguage } from "@/components/i18n/language-provider";
 const values = [
   {
     number: "01",
-    title: "Innovation",
-    description:
-      "We explore modern technologies and practical ideas to build smarter digital solutions that solve real business problems.",
+    titleKey: "aboutValueTitle1",
+    descriptionKey: "aboutValueDesc1",
     icon: "spark",
   },
   {
     number: "02",
-    title: "Security by Design",
-    description:
-      "We treat security, privacy, and reliability as essential foundations—not optional extras added at the end.",
+    titleKey: "aboutValueTitle2",
+    descriptionKey: "aboutValueDesc2",
     icon: "shield",
   },
   {
     number: "03",
-    title: "Client Partnership",
-    description:
-      "We listen first, understand each challenge, and shape practical solutions around measurable business goals.",
+    titleKey: "aboutValueTitle3",
+    descriptionKey: "aboutValueDesc3",
     icon: "users",
   },
 ];
@@ -32,46 +29,41 @@ const values = [
 const capabilities = [
   {
     number: "01",
-    title: "Software Development",
-    description:
-      "Websites, web applications, and custom software designed around the way your business works.",
-    tags: ["Web platforms", "Custom systems", "Integration"],
+    titleKey: "aboutCapTitle1",
+    descriptionKey: "aboutCapDesc1",
+    tagKeys: ["aboutCapTag1a", "aboutCapTag1b", "aboutCapTag1c"],
     href: "/services/software-development",
     visual: "code",
   },
   {
     number: "02",
-    title: "Cybersecurity",
-    description:
-      "Practical security assessments and protection strategies that help reduce digital risk.",
-    tags: ["Risk assessment", "Security review", "Protection"],
+    titleKey: "aboutCapTitle2",
+    descriptionKey: "aboutCapDesc2",
+    tagKeys: ["aboutCapTag2a", "aboutCapTag2b", "aboutCapTag2c"],
     href: "/services/cybersecurity",
     visual: "security",
   },
   {
     number: "03",
-    title: "Networks & Infrastructure",
-    description:
-      "Reliable network and infrastructure foundations that keep teams and systems connected.",
-    tags: ["Networking", "Infrastructure", "IT solutions"],
+    titleKey: "aboutCapTitle3",
+    descriptionKey: "aboutCapDesc3",
+    tagKeys: ["aboutCapTag3a", "aboutCapTag3b", "aboutCapTag3c"],
     href: "/services/networks-infrastructure",
     visual: "network",
   },
   {
     number: "04",
-    title: "Data Analytics",
-    description:
-      "Clear reporting and useful insights that help turn business data into better decisions.",
-    tags: ["Analysis", "Dashboards", "Reporting"],
+    titleKey: "aboutCapTitle4",
+    descriptionKey: "aboutCapDesc4",
+    tagKeys: ["aboutCapTag4a", "aboutCapTag4b", "aboutCapTag4c"],
     href: "/services/data-analytics",
     visual: "data",
   },
   {
     number: "05",
-    title: "Digital Marketing",
-    description:
-      "Thoughtful digital campaigns focused on reaching the right audience and improving performance.",
-    tags: ["Digital strategy", "Campaigns", "Optimization"],
+    titleKey: "aboutCapTitle5",
+    descriptionKey: "aboutCapDesc5",
+    tagKeys: ["aboutCapTag5a", "aboutCapTag5b", "aboutCapTag5c"],
     href: "/services/digital-marketing",
     visual: "growth",
   },
@@ -1929,7 +1921,7 @@ export default function AboutPage() {
                     </p>
 
                     <h3 className="mt-2 text-lg font-semibold">
-                      {item.title}
+                      {t(item.titleKey)}
                     </h3>
                   </div>
 
@@ -1943,16 +1935,16 @@ export default function AboutPage() {
                 </div>
 
                 <p className="px-1 pt-3 text-sm leading-7 text-gray-400">
-                  {item.description}
+                  {t(item.descriptionKey)}
                 </p>
 
                 <div className="flex flex-wrap gap-2 px-1 pb-1 pt-4">
-                  {item.tags.map((tag) => (
+                  {item.tagKeys.map((tagKey) => (
                     <span
-                      key={tag}
+                      key={tagKey}
                       className="rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-1 font-mono text-[9px] text-gray-400 transition group-hover:border-[#1687ff]/15 group-hover:text-gray-300"
                     >
-                      {tag}
+                      {t(tagKey)}
                     </span>
                   ))}
                 </div>
@@ -2006,10 +1998,10 @@ export default function AboutPage() {
                   </span>
                 </div>
 
-                <h3 className="mt-7 text-lg font-semibold">{value.title}</h3>
+                <h3 className="mt-7 text-lg font-semibold">{t(value.titleKey)}</h3>
 
                 <p className="mt-3 text-sm leading-7 text-gray-400">
-                  {value.description}
+                  {t(value.descriptionKey)}
                 </p>
               </article>
             ))}
