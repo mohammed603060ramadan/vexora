@@ -2233,7 +2233,7 @@ export default function ProjectsPage() {
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
+                  {t(`projectTags${projects.indexOf(project) + 1}`).split("|").map((tag) => (
                     <span
                       key={tag}
                       className="rounded-full border border-white/[0.07] bg-white/[0.018] px-2.5 py-1 font-mono text-[8px] text-[#60758b]"
@@ -2264,7 +2264,7 @@ export default function ProjectsPage() {
                     </p>
 
                     <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                      {project.services.map((service) => (
+                      {t(`projectServices${projects.indexOf(project) + 1}`).split("|").map((service) => (
                         <div
                           key={service}
                           className="flex items-start gap-2 rounded-lg border border-white/[0.05] bg-white/[0.015] px-3 py-2.5 text-[10px] text-[#8294a8]"
