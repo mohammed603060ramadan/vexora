@@ -475,7 +475,7 @@ export default function Home() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <main id="top" className="vexora-site">
+    <main id="top" dir={dir} className="vexora-site">
       {/* =========================================================
           VEXORA ADVANCED TECHNOLOGY BACKGROUND
           ========================================================= */}
@@ -606,8 +606,8 @@ export default function Home() {
           <Link
             href="/admin-login"
             className="brand"
-            aria-label="VEXORA administrator login"
-            title="Administrator login"
+            aria-label={t("homeAdminLogin")}
+            title={t("homeAdminLogin")}
             onClick={closeMenu}
           >
             <Image
@@ -625,7 +625,7 @@ export default function Home() {
             type="button"
             className={`menu-toggle ${menuOpen ? "menu-toggle-open" : ""}`}
             aria-label={
-              menuOpen ? "Close navigation menu" : "Open navigation menu"
+              menuOpen ? t("closeMenu") : t("openMenu")
             }
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
@@ -639,32 +639,32 @@ export default function Home() {
           <nav
             id="primary-navigation"
             className={`main-nav ${menuOpen ? "main-nav-open" : ""}`}
-            aria-label="Main navigation"
+            aria-label={t("mainNavigation")}
           >
             <Link href="/services" onClick={closeMenu}>
-              Services
+              {t("navServices")}
             </Link>
 
             <Link href="/about" onClick={closeMenu}>
-              About
+              {t("navAbout")}
             </Link>
 
             <Link href="/academy" onClick={closeMenu}>{t("navAcademy")}</Link>
 
             <Link href="/projects" onClick={closeMenu}>
-              Projects
+              {t("navProjects")}
             </Link>
 
             <Link href="/events" onClick={closeMenu}>
-              Events
+              {t("navEvents")}
             </Link>
 
             <Link href="/consultation" onClick={closeMenu}>
-              Free consultation
+              {t("navConsultation")}
             </Link>
 
             <Link href="/contact" onClick={closeMenu}>
-              Contact
+              {t("navContact")}
             </Link>
 
             <Link
@@ -672,7 +672,7 @@ export default function Home() {
               className="nav-login"
               onClick={closeMenu}
             >
-              {isAuthenticated ? "My account" : "Client login"}
+              {isAuthenticated ? t("homeMyAccount") : t("homeClientLogin")}
             </Link>
 
             <Link
@@ -680,7 +680,7 @@ export default function Home() {
               className="button button-small"
               onClick={closeMenu}
             >
-              Let&apos;s Talk <span aria-hidden="true">↗</span>
+              {t("homeTalk")} <span aria-hidden="true">↗</span>
             </Link>
           </nav>
         </div>
@@ -693,13 +693,11 @@ export default function Home() {
           <div className="hero-copy">
             <div className="eyebrow reveal">
               <span className="status-dot" />
-              TECHNOLOGY · STRATEGY · GROWTH
+              {t("homeHeroEyebrow")}
             </div>
 
             <h1 className="hero-title reveal">
-              Make your next
-              <br />
-              move <span className="gradient-text">intelligent.</span>
+              {t("homeHeroTitle")}
             </h1>
 
             <p className="hero-description reveal">
@@ -710,18 +708,18 @@ export default function Home() {
 
             <div className="hero-actions reveal">
               <Link href="/services" className="button">
-                Explore our services <span aria-hidden="true">↗</span>
+                {t("homeExploreServices")} <span aria-hidden="true">↗</span>
               </Link>
 
               <Link href="/contact" className="button button-outline">
-                Start a conversation
+                {t("homeStartConversation")}
               </Link>
             </div>
 
             <div className="hero-proof reveal">
               <span className="proof-line" />
               <span>
-                One technology partner. Multiple ways to move forward.
+                {t("homeHeroProof")}
               </span>
             </div>
           </div>
