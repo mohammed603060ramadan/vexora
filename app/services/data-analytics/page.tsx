@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 function AnimatedNumber({
   value,
@@ -133,10 +134,11 @@ const telemetry = [
 ];
 
 export default function DataAnalyticsPage() {
+  const { t, dir } = useLanguage();
   const [activeTab, setActiveTab] = useState("Overview");
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
       {/* =========================================================
           TECHNOLOGY BACKGROUND
       ========================================================= */}
@@ -232,14 +234,14 @@ export default function DataAnalyticsPage() {
               href="/"
               className="relative transition duration-300 hover:text-sky-300"
             >
-              Home
+              {t("dataAnalyticsNavHome")}
             </Link>
 
             <Link
               href="/services"
               className="relative text-sky-300 transition duration-300"
             >
-              Services
+              {t("dataAnalyticsNavServices")}
               <span className="absolute -bottom-5 left-1/2 h-px w-5 -translate-x-1/2 bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]" />
             </Link>
 
@@ -247,14 +249,14 @@ export default function DataAnalyticsPage() {
               href="/projects"
               className="transition duration-300 hover:text-sky-300"
             >
-              Projects
+              {t("dataAnalyticsNavProjects")}
             </Link>
 
             <Link
               href="/about"
               className="transition duration-300 hover:text-sky-300"
             >
-              About
+              {t("dataAnalyticsNavAbout")}
             </Link>
           </nav>
 
@@ -263,7 +265,7 @@ export default function DataAnalyticsPage() {
             className="group relative overflow-hidden rounded-full border border-sky-400/30 bg-sky-400/[0.07] px-4 py-2.5 text-xs font-semibold text-sky-200 transition duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-400/15 hover:shadow-[0_0_25px_rgba(56,189,248,0.12)] sm:px-5 sm:text-sm"
           >
             <span className="relative z-10">
-              Let&apos;s Talk <span aria-hidden="true">↗</span>
+              {t("dataAnalyticsTalk")} <span aria-hidden="true">↗</span>
             </span>
 
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
@@ -281,21 +283,19 @@ export default function DataAnalyticsPage() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-300 shadow-[0_0_10px_rgba(56,189,248,0.9)]" />
             </span>
-            Data Analytics & Intelligence
+            {t("dataAnalyticsEyebrow")}
           </div>
 
           <h1 className="max-w-2xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
-            Make your data
+            {t("dataAnalyticsTitleFirst")}
             <span className="relative mt-3 block bg-gradient-to-r from-sky-300 via-blue-400 to-slate-200 bg-clip-text pb-2 text-transparent">
-              work for you.
+              {t("dataAnalyticsTitleSecond")}
               <span className="absolute -bottom-1 left-0 h-px w-28 bg-gradient-to-r from-sky-400 to-transparent opacity-70" />
             </span>
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-8 text-gray-400 sm:text-lg">
-            Transform complex information into meaningful insights. Discover
-            patterns, understand performance, and make smarter business
-            decisions with data-driven solutions.
+            {t("dataAnalyticsIntro")}
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -304,7 +304,7 @@ export default function DataAnalyticsPage() {
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3.5 text-sm font-semibold shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/30"
             >
               <span className="relative z-10">
-                Discuss Your Project
+                {t("dataAnalyticsDiscuss")}
                 <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
@@ -317,26 +317,26 @@ export default function DataAnalyticsPage() {
               href="#services"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-6 py-3.5 text-sm font-medium text-gray-300 transition duration-300 hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-sky-400/[0.04] hover:text-white"
             >
-              Explore Services <span>↓</span>
+              {t("dataAnalyticsExplore")} <span>↓</span>
             </a>
           </div>
 
           <div className="mt-12 grid max-w-lg grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:gap-5">
             <div className="group">
               <p className="text-lg font-semibold transition-colors group-hover:text-sky-300 sm:text-xl">
-                Insights
+                {t("dataAnalyticsInsightLabel")}
               </p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Understand trends
+                {t("dataAnalyticsInsightDesc")}
               </p>
             </div>
 
             <div className="group">
               <p className="text-lg font-semibold transition-colors group-hover:text-sky-300 sm:text-xl">
-                Clarity
+                {t("dataAnalyticsClarityLabel")}
               </p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Visualize results
+                {t("dataAnalyticsClarityDesc")}
               </p>
             </div>
 
