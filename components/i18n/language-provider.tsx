@@ -2281,6 +2281,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "cyberVisualSecurityProcess": "عملية أمنية",
     "cyberVisualFooter": "البرمجيات · الأمن · البيانات · الشبكات · الرقمي",
     "cyberVisualBackHome": "العودة إلى الرئيسية",
+    "cyberVisualSecurityLabel": "الأمن",
+    "cyberVisualApplication": "التطبيقات",
+    "cyberVisualConsulting": "الاستشارات",
+    "cyberVisualCapabilities": "الإمكانات",
   },
   "en": {
     "language": "Language",
@@ -4559,6 +4563,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "cyberVisualSecurityProcess": "SECURITY PROCESS",
     "cyberVisualFooter": "SOFTWARE · SECURITY · DATA · NETWORKS · DIGITAL",
     "cyberVisualBackHome": "Back to Home",
+    "cyberVisualSecurityLabel": "SECURITY",
+    "cyberVisualApplication": "APPLICATION",
+    "cyberVisualConsulting": "CONSULTING",
+    "cyberVisualCapabilities": "CAPABILITIES",
   },
   "fr": {
     "language": "Langue",
@@ -6837,6 +6845,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "cyberVisualSecurityProcess": "PROCESSUS DE SÉCURITÉ",
     "cyberVisualFooter": "LOGICIEL · SÉCURITÉ · DONNÉES · RÉSEAUX · NUMÉRIQUE",
     "cyberVisualBackHome": "Retour à l’accueil",
+    "cyberVisualSecurityLabel": "SÉCURITÉ",
+    "cyberVisualApplication": "APPLICATION",
+    "cyberVisualConsulting": "CONSEIL",
+    "cyberVisualCapabilities": "CAPACITÉS",
   },
   "de": {
     "language": "Sprache",
@@ -9115,6 +9127,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "cyberVisualSecurityProcess": "SICHERHEITSPROZESS",
     "cyberVisualFooter": "SOFTWARE · SICHERHEIT · DATEN · NETZWERKE · DIGITAL",
     "cyberVisualBackHome": "Zurück zur Startseite",
+    "cyberVisualSecurityLabel": "SICHERHEIT",
+    "cyberVisualApplication": "ANWENDUNG",
+    "cyberVisualConsulting": "BERATUNG",
+    "cyberVisualCapabilities": "KOMPETENZEN",
   },
   "es": {
     "language": "Idioma",
@@ -11392,6 +11408,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "cyberVisualSecurityProcess": "PROCESO DE SEGURIDAD",
     "cyberVisualFooter": "SOFTWARE · SEGURIDAD · DATOS · REDES · DIGITAL",
     "cyberVisualBackHome": "Volver al inicio",
+    "cyberVisualSecurityLabel": "SEGURIDAD",
+    "cyberVisualApplication": "APLICACIÓN",
+    "cyberVisualConsulting": "ASESORÍA",
+    "cyberVisualCapabilities": "CAPACIDADES",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
