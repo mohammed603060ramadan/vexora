@@ -111,7 +111,7 @@ export default function ConsultationPage() {
                 <button type="submit" disabled={loading} className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{loading ? t("sending") : t("sendRequest")} <span aria-hidden="true">↗</span></button>
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-400/[.08] px-5 py-4 text-sm font-bold text-emerald-200 transition hover:-translate-y-0.5 hover:border-emerald-300/60 hover:bg-emerald-400/[.14]"><span aria-hidden="true">◉</span> {t("whatsapp")}</a>
               </div>
-              <p className="mt-4 text-center text-[10px] leading-5 text-slate-500">Send saves your request to VEXORA. WhatsApp opens a prepared message for you to send directly.</p>
+              <p className="mt-4 text-center text-[10px] leading-5 text-slate-500">{t("consultSendNote")}</p>
             </form>
           </section>
         </div>
