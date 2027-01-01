@@ -574,9 +574,9 @@ export default function AcademyPage() {
         body: JSON.stringify({
           full_name: learnerName.trim(),
           email: learnerEmail.trim(),
-          track: `${selectedCourse.category}: ${selectedCourse.title}`.slice(0, 100),
+          track: `${categoryLabel(selectedCourse.category)}: ${sampleCourseCopy[selectedCourse.slug] ? t(sampleCourseCopy[selectedCourse.slug].title) : selectedCourse.title}`.slice(0, 100),
           education_level: selectedCourse.level,
-          experience: `Preferred format: ${modeLabels[preferredFormat as TrainingMode] ?? preferredFormat}`,
+          experience: `{t("academyPreferredFormat")}: ${modeLabels[preferredFormat as TrainingMode] ?? preferredFormat}`,
           motivation: selectedCourse.description,
           website: "",
         }),
@@ -1629,24 +1629,24 @@ export default function AcademyPage() {
 
                   <div className="mt-4 flex flex-wrap gap-2 text-xs text-gray-400">
                     <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-3 py-2">
-                      {selectedCourse.level}
+                      {levelLabel(selectedCourse.level)}
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-3 py-2">
                       <Icon name="clock" size={14} />
-                      {selectedCourse.duration}
+                      {selectedCourse.duration.replace(/ hours?$/, ` ${t("hours")}`)}
                     </span>
                     {selectedCourse.modes.map((item) => (
                       <span
                         key={item}
                         className="rounded-md border border-white/[0.08] bg-white/[0.03] px-3 py-2"
                       >
-                        {modeLabels[item]}
+                        {modeLabel(item)}
                       </span>
                     ))}
                   </div>
 
                   <p className="mt-5 leading-7 text-gray-400">
-                    {selectedCourse.description}
+                    {sampleCourseCopy[selectedCourse.slug] ? t(sampleCourseCopy[selectedCourse.slug].description) : selectedCourse.description}
                   </p>
 
 
