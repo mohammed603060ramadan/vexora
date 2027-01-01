@@ -189,7 +189,7 @@ export default function PagesManagementPage() {
   const archived = pages.filter((page) => page.status === "archived").length;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 text-white">
+    <div dir={dir} className="mx-auto max-w-7xl space-y-6 text-white">
       <Link href="/admin" className="text-sm text-blue-400 hover:text-blue-300">{t("cmsPageBackDashboard")}</Link>
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
