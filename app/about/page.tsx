@@ -237,12 +237,12 @@ function CapabilityVisual({ type }: { type: string }) {
             vexora.dev
           </span>
 
-          <span className="window-status">ACTIVE</span>
+          <span className="window-status">{t("aboutVisualActive")}</span>
         </div>
 
         <div className="code-terminal-header">
-          <span>VEXORA / DEVELOPMENT</span>
-          <span>BUILD_2026</span>
+          <span>{t("aboutVisualDev")}</span>
+          <span>{t("aboutVisualBuild")}</span>
         </div>
 
         <div className="code-lines" aria-hidden="true">
@@ -285,7 +285,7 @@ function CapabilityVisual({ type }: { type: string }) {
             <i />
             SYSTEM READY
           </span>
-          <span>0 ERRORS</span>
+          <span>{t("aboutVisualErrors")}</span>
         </div>
       </div>
     );
@@ -300,7 +300,7 @@ function CapabilityVisual({ type }: { type: string }) {
         <div className="security-heading">
           <span className="security-dot" />
           SECURITY MONITOR
-          <span className="ml-auto security-live">LIVE</span>
+          <span className="ml-auto security-live">{t("aboutVisualLive")}</span>
         </div>
 
         <div className="security-center">
@@ -314,13 +314,13 @@ function CapabilityVisual({ type }: { type: string }) {
 
         <div className="security-log">
           <p>
-            <span>[OK]</span> Threat monitoring active
+            <span>[OK]</span> {t("aboutVisualThreat")}
           </p>
           <p>
-            <span>[OK]</span> Network integrity verified
+            <span>[OK]</span> {t("aboutVisualNetwork")}
           </p>
           <p>
-            <span>[SCAN]</span> Checking access events...
+            <span>[SCAN]</span> {t("aboutVisualScan")}
           </p>
         </div>
 
@@ -336,8 +336,8 @@ function CapabilityVisual({ type }: { type: string }) {
         aria-label="Network infrastructure illustration"
       >
         <div className="network-heading">
-          <span>INFRASTRUCTURE MAP</span>
-          <span>NODE STATUS: ONLINE</span>
+          <span>{t("aboutVisualInfra")}</span>
+          <span>{t("aboutVisualNode")}</span>
         </div>
 
         <svg
@@ -389,7 +389,7 @@ function CapabilityVisual({ type }: { type: string }) {
             <i />
             05 NODES CONNECTED
           </span>
-          <span>LATENCY 12ms</span>
+          <span>{t("aboutVisualLatency")}</span>
         </div>
       </div>
     );
@@ -402,7 +402,7 @@ function CapabilityVisual({ type }: { type: string }) {
         aria-label="Data analytics illustration"
       >
         <div className="data-topline">
-          <span>PERFORMANCE OVERVIEW</span>
+          <span>{t("aboutVisualPerformance")}</span>
           <b>+24.8%</b>
         </div>
 
@@ -421,13 +421,13 @@ function CapabilityVisual({ type }: { type: string }) {
         </div>
 
         <div className="data-axis">
-          <span>WEEK 01</span>
-          <span>WEEK 04</span>
-          <span>WEEK 08</span>
+          <span>{t("aboutVisualWeek1")}</span>
+          <span>{t("aboutVisualWeek4")}</span>
+          <span>{t("aboutVisualWeek8")}</span>
         </div>
 
         <div className="data-footer">
-          <span>DATA SIGNAL</span>
+          <span>{t("aboutVisualSignal")}</span>
           <span>
             <i />
             ANALYZING
@@ -443,8 +443,8 @@ function CapabilityVisual({ type }: { type: string }) {
       aria-label="Digital marketing growth illustration"
     >
       <div className="growth-topline">
-        <span>CAMPAIGN GROWTH</span>
-        <span className="growth-pill">TRENDING ↗</span>
+        <span>{t("aboutVisualGrowth")}</span>
+        <span className="growth-pill">{t("aboutVisualTrending")} ↗</span>
       </div>
 
       <svg
@@ -480,15 +480,15 @@ function CapabilityVisual({ type }: { type: string }) {
 
       <div className="growth-metrics">
         <span>
-          <b>Reach</b>
+          <b>{t("aboutVisualReach")}</b>
           <strong>+38%</strong>
         </span>
         <span>
-          <b>Engagement</b>
+          <b>{t("aboutVisualEngagement")}</b>
           <strong>+21%</strong>
         </span>
         <span>
-          <b>Conversion</b>
+          <b>{t("aboutVisualConversion")}</b>
           <strong>+16%</strong>
         </span>
       </div>
@@ -1757,11 +1757,11 @@ export default function AboutPage() {
 
               <span className="h-4 w-px bg-white/10" />
 
-              <span>Strategy</span>
+              <span>{t("aboutVisualStrategy")}</span>
 
               <span className="h-4 w-px bg-white/10" />
 
-              <span>Growth</span>
+              <span>{t("aboutVisualGrowthLabel")}</span>
             </div>
           </div>
 
@@ -1798,27 +1798,27 @@ export default function AboutPage() {
                 <div className="terminal-output">
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Software engineering</strong> initialized
+                    <strong>{t("aboutVisualSoftware")}</strong> initialized
                   </div>
 
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Cybersecurity</strong> layer active
+                    <strong>{t("aboutVisualCyber")}</strong> layer active
                   </div>
 
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Infrastructure</strong> systems connected
+                    <strong>{t("aboutVisualInfrastructure")}</strong> systems connected
                   </div>
 
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Data intelligence</strong> online
+                    <strong>{t("aboutVisualData")}</strong> online
                   </div>
 
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Digital growth</strong> ready
+                    <strong>{t("aboutVisualDigital")}</strong> ready
                   </div>
                 </div>
 
@@ -1829,17 +1829,17 @@ export default function AboutPage() {
                 <div className="hero-terminal-footer">
                   <span>
                     SYSTEM
-                    <strong>READY</strong>
+                    <strong>{t("aboutVisualReady")}</strong>
                   </span>
 
                   <span>
                     SIGNAL
-                    <strong>STABLE</strong>
+                    <strong>{t("aboutVisualStable")}</strong>
                   </span>
 
                   <span>
                     MODE
-                    <strong>BUILD</strong>
+                    <strong>{t("aboutVisualBuild")}</strong>
                   </span>
                 </div>
               </div>
