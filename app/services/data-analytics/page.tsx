@@ -379,9 +379,9 @@ export default function DataAnalyticsPage() {
 
             {/* Telemetry */}
             <div className="relative mt-4 grid grid-cols-3 gap-2">
-              {telemetry.map((item) => (
+              {telemetry.map((item, index) => (
                 <div
-                  key={item.label}
+                  key={t(["dataTelemetryFlow", "dataTelemetryPipeline", "dataTelemetryQuality"][index])}
                   className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2"
                 >
                   <p className="text-[8px] tracking-[0.16em] text-gray-600">
@@ -532,7 +532,7 @@ export default function DataAnalyticsPage() {
 
           {/* Floating status */}
           <div className="pointer-events-none absolute -right-3 top-20 hidden animate-[float_4s_ease-in-out_infinite] rounded-2xl border border-sky-300/20 bg-[#101b2b]/95 px-4 py-3 shadow-xl shadow-blue-950/30 backdrop-blur-md sm:block">
-            <p className="text-[10px] text-gray-400">Analytics Engine</p>
+            <p className="text-[10px] text-gray-400">{t("dataAnalyticsEngine")}</p>
 
             <p className="mt-1 text-sm font-semibold text-sky-200">
               Data → Insights
@@ -621,8 +621,8 @@ export default function DataAnalyticsPage() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-between text-[9px] uppercase tracking-[0.18em] text-gray-600">
-                  <span>Analytics Module</span>
-                  <span className="text-sky-400/70">Ready</span>
+                  <span>{t("dataModuleLabel")}</span>
+                  <span className="text-sky-400/70">{t("dataReadyLabel")}</span>
                 </div>
               </article>
             ))}
@@ -642,13 +642,11 @@ export default function DataAnalyticsPage() {
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
-                A clear path from
-                <span className="text-gray-500"> data to insight.</span>
+                {t("dataProcessTitle")}
               </h2>
 
               <p className="mt-5 max-w-md text-sm leading-7 text-gray-400">
-                Every project starts with your business goals. We build the
-                analytical approach around the questions you need answered.
+                {t("dataProcessIntro")}
               </p>
 
               <Link
@@ -710,16 +708,15 @@ export default function DataAnalyticsPage() {
           <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-300">
-                Let&apos;s Work Together
+                {t("dataCtaEyebrow")}
               </p>
 
               <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">
-                Ready to discover what your data can tell you?
+                {t("dataCtaTitle")}
               </h2>
 
               <p className="mt-4 max-w-xl text-sm leading-7 text-gray-400">
-                Tell us about your goals, and let&apos;s explore the right
-                analytical solution for your business.
+                {t("dataCtaIntro")}
               </p>
             </div>
 
