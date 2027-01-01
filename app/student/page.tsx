@@ -180,6 +180,11 @@ export default function StudentDashboard() {
     };
     return keys[key] ? t(keys[key]) : value.replaceAll("_", " ");
   };
+  const priorityLabel = (value: string) => {
+    const key = value.toLowerCase();
+    const keys: Record<string, string> = { high: "studentPriorityHigh", urgent: "studentPriorityHigh", critical: "studentPriorityHigh", medium: "studentPriorityMedium", normal: "studentPriorityMedium", low: "studentPriorityLow" };
+    return keys[key] ? t(keys[key]) : value;
+  };
   const levelLabel = (value: string) => {
     const key = value.toLowerCase();
     const keys: Record<string, string> = {
@@ -478,7 +483,7 @@ export default function StudentDashboard() {
       router.refresh();
     } catch (caughtError) {
       console.error("Sign out failed:", caughtError);
-      setError("Couldn't sign out. Please try again.");
+      setError(t("studentSignoutError"));
     } finally {
       setSigningOut(false);
     }
@@ -756,7 +761,7 @@ export default function StudentDashboard() {
           <div className="section-heading"><div><p className="eyebrow">{t("studentAssignedByVexora")}</p><h2>{t("studentMyTasks")}</h2><p className="section-description">{t("studentTaskDesc")}</p></div><span className="resource-count">{studentTasks.length} {t("studentTasksCount")}</span></div>
           {studentTasks.length === 0 ? <div className="empty-state"><span aria-hidden="true">◈</span><strong>{t("studentNoTasks")}</strong><p>{t("studentNoTasksDesc")}</p></div> : (
             <div className="resource-grid">
-              {studentTasks.map((task) => <article key={task.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">◈</span><span className={`status-pill ${task.status === "completed" ? "status-active" : task.status === "blocked" ? "status-cancelled" : "status-pending"}`}>{statusLabel(task.status)}</span></div><h3>{task.title}</h3><p>{task.description || task.project_title}</p><div className="course-meta"><span>{task.project_title}</span><span>{task.priority} {t("studentPriority")}</span>{task.due_date && <span>{t("studentDue")} {formatDate(task.due_date, locale)}</span>}</div><label className="mt-4 block text-xs font-semibold uppercase tracking-wider text-slate-500">{t("studentUpdateTaskStatus")}<select value={task.status} disabled={taskBusyId === task.id} onChange={(event) => void updateStudentTask(task, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080d16] px-3 py-2.5 text-sm normal-case text-white outline-none focus:border-cyan-300/50 disabled:opacity-50"><option value="todo">{t("studentTodo")}</option><option value="in_progress">{t("studentInProgressStatus")}</option><option value="review">{t("studentReadyReview")}</option><option value="completed">{t("studentCompleted")}</option><option value="blocked">{t("studentBlocked")}</option></select></label></article>)}
+              {studentTasks.map((task) => <article key={task.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">◈</span><span className={`status-pill ${task.status === "completed" ? "status-active" : task.status === "blocked" ? "status-cancelled" : "status-pending"}`}>{statusLabel(task.status)}</span></div><h3>{task.title}</h3><p>{task.description || task.project_title}</p><div className="course-meta"><span>{task.project_title}</span><span>{priorityLabel(task.priority)} {t("studentPriority")}</span>{task.due_date && <span>{t("studentDue")} {formatDate(task.due_date, locale)}</span>}</div><label className="mt-4 block text-xs font-semibold uppercase tracking-wider text-slate-500">{t("studentUpdateTaskStatus")}<select value={task.status} disabled={taskBusyId === task.id} onChange={(event) => void updateStudentTask(task, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080d16] px-3 py-2.5 text-sm normal-case text-white outline-none focus:border-cyan-300/50 disabled:opacity-50"><option value="todo">{t("studentTodo")}</option><option value="in_progress">{t("studentInProgressStatus")}</option><option value="review">{t("studentReadyReview")}</option><option value="completed">{t("studentCompleted")}</option><option value="blocked">{t("studentBlocked")}</option></select></label></article>)}
             </div>
           )}
         </section>
