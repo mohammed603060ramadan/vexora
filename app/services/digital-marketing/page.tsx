@@ -960,7 +960,7 @@ export default function DigitalMarketingPage() {
                   </span>
 
                   <h3 className="mt-4 text-xl font-semibold sm:text-2xl">
-                    {work.title}
+                    {t(work.titleKey)}
                   </h3>
 
                   <p className="mt-2 text-sm text-gray-300">
