@@ -136,7 +136,7 @@ const navItems: {
 
 const techResources = [
   {
-    category: "Artificial Intelligence",
+    category: "Artificial Intelligence", categoryKey: "clientResourceCategoryAI", descriptionKey: "clientResourceDesc1",
     title: "OpenAI News",
     description:
       "Announcements, AI products, research and technology developments.",
@@ -144,7 +144,7 @@ const techResources = [
     code: "AI",
   },
   {
-    category: "Cybersecurity",
+    category: "Cybersecurity", categoryKey: "clientResourceCategoryCyber", descriptionKey: "clientResourceDesc2",
     title: "The Hacker News",
     description:
       "Cybersecurity reporting, vulnerabilities and threat intelligence.",
@@ -152,7 +152,7 @@ const techResources = [
     code: "SEC",
   },
   {
-    category: "Cloud Infrastructure",
+    category: "Cloud Infrastructure", categoryKey: "clientResourceCategoryCloud", descriptionKey: "clientResourceDesc3",
     title: "Cloudflare Blog",
     description:
       "Internet infrastructure, application security and networking.",
@@ -160,7 +160,7 @@ const techResources = [
     code: "NET",
   },
   {
-    category: "Developer Ecosystem",
+    category: "Developer Ecosystem", categoryKey: "clientResourceCategoryDev", descriptionKey: "clientResourceDesc4",
     title: "GitHub Changelog",
     description:
       "Developer tools, platform updates and ecosystem announcements.",
@@ -1434,7 +1434,7 @@ export default function ClientPage() {
         <header className="client-topbar">
           <div>
             <p className="topbar-path">
-              VEXORA / CLIENT /{" "}
+              VEXORA / {t("clientClient")} /{" "}
               <span>
                 {navItems.find(
                   (item) => item.id === activeView
@@ -2138,7 +2138,7 @@ export default function ClientPage() {
                   </div>
                   <h2 className="relative mt-5 text-2xl font-semibold text-white">{t("clientLearningJourney")}</h2>
                   <p className="relative mt-3 max-w-xl text-sm leading-7 text-slate-400">
-                    No course registrations were found for {user?.email || "this account"}. Explore the offline classroom tracks and submit the registration form using this email address.
+                    {t("clientNoCourseRegistrations")}
                   </p>
                   <Link href="/academy" className="relative mt-6 inline-flex items-center gap-2 rounded-xl border border-cyan-300/25 bg-cyan-300/10 px-5 py-3 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200/50 hover:bg-cyan-300/15">
                     {t("clientExploreAcademy")} <span aria-hidden="true">↗</span>
@@ -2696,17 +2696,11 @@ export default function ClientPage() {
                   </span>
 
                   <h2>
-                    Stay ahead of the
-                    <strong>
-                      technology curve.
-                    </strong>
+                    {t("clientTechCurve")}
                   </h2>
 
                   <p>
-                    Explore trusted technology
-                    publishers and official product
-                    feeds from the wider technology
-                    ecosystem.
+                    {t("clientTechIntro")}
                   </p>
                 </div>
 
@@ -2718,7 +2712,7 @@ export default function ClientPage() {
                     />
                   </div>
                   <span>
-                    RADAR
+                    {t("clientRadar")}
                   </span>
                 </div>
               </section>
@@ -2736,12 +2730,12 @@ export default function ClientPage() {
                         </span>
 
                         <span className="technology-external">
-                          EXTERNAL
+                          {t("clientExternal")}
                         </span>
                       </div>
 
                       <span className="technology-category">
-                        {resource.category}
+                        {t(resource.categoryKey)}
                       </span>
 
                       <h3>
@@ -2749,7 +2743,7 @@ export default function ClientPage() {
                       </h3>
 
                       <p>
-                        {resource.description}
+                        {t(resource.descriptionKey)}
                       </p>
 
                       <a
@@ -2757,7 +2751,7 @@ export default function ClientPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Visit source
+                        {t("clientVisitSource")}
                         <Icon
                           name="external"
                           size={14}
@@ -2778,16 +2772,15 @@ export default function ClientPage() {
             <div className="social-command-top">
               <div>
                 <span>
-                  VEXORA CONNECT
+                  {t("clientVexoraConnect")}
                 </span>
 
                 <h2>
-                  Stay connected.
+                  {t("clientStayConnected")}
                 </h2>
 
                 <p>
-                  Follow VEXORA and contact our team
-                  through the official channels.
+                  {t("clientFollowContact")}
                 </p>
               </div>
 
@@ -2834,7 +2827,7 @@ export default function ClientPage() {
                         : social.name ===
                             "Email"
                           ? EMAIL
-                          : "Official channel"}
+                          : t("clientOfficialChannel")}
                     </small>
                   </span>
 
@@ -2861,17 +2854,17 @@ export default function ClientPage() {
               />
 
               <span>
-                CLIENT COMMAND CENTER
+                {t("clientFooterCommand")}
               </span>
             </div>
 
             <p>
               © {new Date().getFullYear()} VEXORA
-              Technology. Secure client workspace.
+              Technology. {t("clientFooterLine")}
             </p>
 
             <Link href="/">
-              Main website
+              {t("clientMainWebsite")}
               <Icon
                 name="arrow"
                 size={13}
