@@ -2224,6 +2224,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "academyShowAll": "عرض جميع البرامج",
     "academyLearnByDoing": "تعلّم بالممارسة",
     "academyPracticeFeedback": "تدريب · ملاحظات · تحسين",
+    "academyCategoryAll": "الكل",
   },
   "en": {
     "language": "Language",
@@ -4445,6 +4446,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "academyShowAll": "Show all programs",
     "academyLearnByDoing": "Learn by doing",
     "academyPracticeFeedback": "Practice · Feedback · Improve",
+    "academyCategoryAll": "All",
   },
   "fr": {
     "language": "Langue",
@@ -6666,6 +6668,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "academyShowAll": "Afficher tous les programmes",
     "academyLearnByDoing": "Apprendre en pratiquant",
     "academyPracticeFeedback": "Pratique · Retour · Progrès",
+    "academyCategoryAll": "Tout",
   },
   "de": {
     "language": "Sprache",
@@ -8887,6 +8890,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "academyShowAll": "Alle Programme anzeigen",
     "academyLearnByDoing": "Durch Praxis lernen",
     "academyPracticeFeedback": "Praxis · Feedback · Verbesserung",
+    "academyCategoryAll": "Alle",
   },
   "es": {
     "language": "Idioma",
@@ -11107,6 +11111,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "academyShowAll": "Mostrar todos los programas",
     "academyLearnByDoing": "Aprender haciendo",
     "academyPracticeFeedback": "Práctica · Comentarios · Mejora",
+    "academyCategoryAll": "Todos",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
