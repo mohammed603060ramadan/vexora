@@ -218,7 +218,7 @@ function TerminalIcon() {
   );
 }
 
-function CapabilityVisual({ type }: { type: string }) {
+function CapabilityVisual({ type, t }: { type: string; t: (key: string) => string }) {
   if (type === "code") {
     return (
       <div
@@ -1912,7 +1912,7 @@ export default function AboutPage() {
                 key={item.number}
                 className="service-card group rounded-2xl border border-white/[0.09] bg-[#090e15] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#1687ff]/45 hover:bg-[#0a111b] hover:shadow-[0_20px_65px_rgba(0,80,180,.12)] sm:p-5"
               >
-                <CapabilityVisual type={item.visual} />
+                <CapabilityVisual type={item.visual} t={t} />
 
                 <div className="flex items-start justify-between gap-4 px-1 pt-5">
                   <div>
