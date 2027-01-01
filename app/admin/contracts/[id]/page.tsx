@@ -1,4 +1,6 @@
 ﻿import Link from "next/link";
+import type { ReactNode } from "react";
+import { TranslatedText } from "@/components/i18n/translated-text";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -52,7 +54,7 @@ function Detail({
   label,
   value,
 }: {
-  label: string;
+  label: ReactNode;
   value: string;
 }) {
   return (
@@ -79,10 +81,9 @@ export default async function ContractDetailsPage({ params }: PageProps) {
     return (
       <main className="min-h-screen bg-[#080b10] px-5 py-10 text-white sm:px-8">
         <div className="mx-auto max-w-5xl rounded-2xl border border-red-400/20 bg-red-400/5 p-6">
-          <h1 className="text-xl font-semibold">Unable to load contract</h1>
+          <h1 className="text-xl font-semibold"><TranslatedText k="contractLoadErrorTitle" /></h1>
           <p className="mt-2 text-sm text-slate-400">
-            The contract could not be retrieved. Check the database schema and
-            your account permissions, then try again.
+            <TranslatedText k="contractLoadErrorDesc" />
           </p>
           <Link
             href="/admin/contracts"
@@ -98,8 +99,9 @@ export default async function ContractDetailsPage({ params }: PageProps) {
   if (!data) notFound();
 
   const contract = data as unknown as Contract;
-  const title = contract.title || contract.name || "Untitled contract";
-  const status = (contract.status || "unknown").replaceAll("_", " ");
+  const title = contract.title || contract.name || null;
+  const status = (contract.status || "unknown").toLowerCase().replaceAll("_", " ");
+  const statusKey: Record<string, string> = { draft: "contractStatusDraft", pending: "contractStatusPending", active: "contractStatusActive", signed: "contractStatusSigned", completed: "contractStatusCompleted", cancelled: "contractStatusCancelled", canceled: "contractStatusCancelled", expired: "contractStatusExpired", terminated: "contractStatusTerminated" };
 
   return (
     <main className="min-h-screen bg-[#080b10] px-5 py-8 text-white sm:px-8">
@@ -108,19 +110,19 @@ export default async function ContractDetailsPage({ params }: PageProps) {
           href="/admin/contracts"
           className="text-sm text-blue-400 transition hover:text-blue-300"
         >
-          ← Back to contracts
+          ← <TranslatedText k="contractBack" />
         </Link>
 
         <header className="mt-6 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-start">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
-              Contract details
+              <TranslatedText k="contractDetails" />
             </p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {title}
+              {title || <TranslatedText k="contractUntitled" />}
             </h1>
             <p className="mt-2 text-sm text-slate-400">
-              Contract number: {contract.contract_number || contract.id}
+              <TranslatedText k="contractNumber" />: {contract.contract_number || contract.id}
             </p>
           </div>
 
@@ -130,42 +132,41 @@ export default async function ContractDetailsPage({ params }: PageProps) {
         </header>
 
         <section className="mt-8">
-          <h2 className="text-lg font-semibold">Financial information</h2>
+          <h2 className="text-lg font-semibold"><TranslatedText k="contractFinancialInfo" /></h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <Detail
-              label="Contract value"
+              label={<TranslatedText k="contractValue" />}
               value={formatAmount(
                 contract.total_amount ?? contract.amount,
                 contract.currency
               )}
             />
-            <Detail label="Currency" value={contract.currency || "EGP"} />
+            <Detail label={<TranslatedText k="contractCurrency" />} value={contract.currency || "EGP"} />
           </div>
         </section>
 
         <section className="mt-8">
-          <h2 className="text-lg font-semibold">Contract timeline</h2>
+          <h2 className="text-lg font-semibold"><TranslatedText k="contractTimeline" /></h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Detail label="Start date" value={formatDate(contract.start_date)} />
-            <Detail label="End date" value={formatDate(contract.end_date)} />
+            <Detail label={<TranslatedText k="contractStartDate" />} value={formatDate(contract.start_date)} />
+            <Detail label={<TranslatedText k="contractEndDate" />} value={formatDate(contract.end_date)} />
             <Detail
-              label="Created at"
+              label={<TranslatedText k="contractCreatedAt" />}
               value={formatDate(contract.created_at)}
             />
           </div>
         </section>
 
         <section className="mt-8">
-          <h2 className="text-lg font-semibold">Related records</h2>
+          <h2 className="text-lg font-semibold"><TranslatedText k="contractRelatedRecords" /></h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Detail label="Client ID" value={contract.client_id || "—"} />
-            <Detail label="Project ID" value={contract.project_id || "—"} />
+            <Detail label={<TranslatedText k="contractClientId" />} value={contract.client_id || "—"} />
+            <Detail label={<TranslatedText k="contractProjectId" />} value={contract.project_id || "—"} />
           </div>
         </section>
 
         <div className="mt-8 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-slate-400">
-          This page is read-only. Contract editing, document uploads, and
-          electronic signatures are not enabled here.
+          <TranslatedText k="contractReadOnlyNotice" />
         </div>
       </div>
     </main>
