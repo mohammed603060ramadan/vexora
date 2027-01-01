@@ -377,8 +377,10 @@ function ServiceIcon({ icon }: { icon: string }) {
 
 function ServiceVisual({
   icon,
+  t,
 }: {
   icon: string;
+  t: (key: string) => string;
 }) {
   if (icon === "code") {
     return (
@@ -2198,7 +2200,7 @@ export default function ProjectsPage() {
               id={`project-${project.number}`}
               className="project-card rounded-2xl p-3 sm:p-4"
             >
-              <ServiceVisual icon={project.icon} />
+              <ServiceVisual icon={project.icon} t={t} />
 
               <div className="px-1 pt-5">
                 <div className="flex items-start justify-between gap-4">
@@ -2428,7 +2430,7 @@ export default function ProjectsPage() {
                     </div>
                     <div className="p-6">
                       <div className="font-mono text-[9px] uppercase tracking-[.16em] text-blue-300/75">{project.portfolio_category || "VEXORA PROJECT"}</div>
-                      <h3 className="mt-3 text-xl font-semibold leading-snug text-white">{t(`projectTitle${projects.indexOf(project) + 1}`)}</h3>
+                      <h3 className="mt-3 text-xl font-semibold leading-snug text-white">{project.title}</h3>
                       <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-400">{project.description || t("projectFallback")}</p>
                       <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4 text-xs text-slate-500">
                         <span>{project.deadline ? `Target: ${project.deadline}` : "VEXORA selected work"}</span>
