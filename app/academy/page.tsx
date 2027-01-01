@@ -354,6 +354,21 @@ export default function AcademyPage() {
     const keys: Record<string, string> = { All: "academyCategoryAll", Cybersecurity: "adminCourseCategoryCybersecurity", "Software Development": "adminCourseCategorySoftware", "Networks & Infrastructure": "adminCourseCategoryNetworks", "Data Analytics": "adminCourseCategoryAnalytics", "Digital Marketing": "adminCourseCategoryMarketing" };
     return keys[value] ? t(keys[value]) : value;
   };
+
+  const topicKeys: Record<string, string> = {
+    "Cyber hygiene": "academyTopic1", "Security principles": "academyTopic2", "Threat awareness": "academyTopic3", "Defensive practice": "academyTopic4",
+    "Alert triage": "academyTopic5", "Incident response": "academyTopic6", "Log analysis": "academyTopic7", "Threat hunting": "academyTopic8",
+    "HTML & CSS": "academyTopic9", JavaScript: "academyTopic10", React: "academyTopic11", Accessibility: "academyTopic12",
+    APIs: "academyTopic13", Authentication: "academyTopic14", "Database design": "academyTopic15", Deployment: "academyTopic16",
+    "IP addressing": "academyTopic17", Routing: "academyTopic18", Switching: "academyTopic19", Troubleshooting: "academyTopic20",
+    "Network design": "academyTopic21", Infrastructure: "academyTopic22", Monitoring: "academyTopic23", Maintenance: "academyTopic24",
+    "Data cleaning": "academyTopic25", SQL: "academyTopic26", Visualization: "academyTopic27", Reporting: "academyTopic28",
+    KPIs: "academyTopic29", "Data modeling": "academyTopic30", Dashboards: "academyTopic31", "Business insights": "academyTopic32",
+    "Audience research": "academyTopic33", "Content strategy": "academyTopic34", SEO: "academyTopic35", "Social campaigns": "academyTopic36",
+    "Campaign setup": "academyTopic37", "A/B testing": "academyTopic38", "Conversion tracking": "academyTopic39", Optimization: "academyTopic40",
+  };
+  const topicLabel = (topic: string) => topicKeys[topic] ? t(topicKeys[topic]) : topic;
+
   const levelLabel = (value: string) => {
     const key = value.toLowerCase();
     return ["beginner", "intermediate", "advanced"].includes(key) ? t(`adminCourseDifficulty_${key}`) : value;
@@ -1660,7 +1675,7 @@ export default function AcademyPage() {
                         <span className="mt-0.5 text-blue-200">
                           <Icon name="check" size={17} />
                         </span>
-                        <span>{topic}</span>
+                        <span>{topicLabel(topic)}</span>
                       </li>
                     ))}
                   </ul>
