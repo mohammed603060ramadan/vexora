@@ -580,7 +580,7 @@ export default function AcademyPage() {
       <main className="flex min-h-screen items-center justify-center bg-[#05080e] px-5 text-white">
         <div className="text-center">
           <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-blue-400/20 border-t-blue-400" />
-          <p className="mt-4 text-sm text-slate-400">Verifying your VEXORA account...</p>
+          <p className="mt-4 text-sm text-slate-400">{t("academyVerifying")}</p>
         </div>
       </main>
     );
@@ -1052,9 +1052,9 @@ export default function AcademyPage() {
                     <Icon name="terminal" size={23} />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold">Learn by practice</p>
+                    <p className="text-sm font-semibold">{t("academyLearnPractice")}</p>
                     <p className="mt-1 text-xs text-gray-500">
-                      Projects & workshops
+                      {t("academyProjectsWorkshops")}
                     </p>
                   </div>
                 </div>
@@ -1491,7 +1491,7 @@ export default function AcademyPage() {
                     </p>
                     <div className="mt-7 flex justify-between border-t border-[#b1bfd0] pt-3 text-[8px] uppercase tracking-wider text-[#526b89]">
                       <span>VEXORA Academy</span>
-                      <span>Sample preview</span>
+                      <span>{t("academySamplePreview")}</span>
                     </div>
                   </div>
                 </button>
@@ -1644,7 +1644,7 @@ export default function AcademyPage() {
                   </p>
 
 
-                  <h3 className="mt-7 font-semibold">What you will explore</h3>
+                  <h3 className="mt-7 font-semibold">{t("academyExploreTopics")}</h3>
                   <ul className="mt-4 space-y-3">
                     {selectedCourse.topics.map((topic) => (
                       <li
@@ -1672,7 +1672,7 @@ export default function AcademyPage() {
                         {freeEnrollmentLoading ? t("enrolling") : t("enrollFree")} <Icon name="arrow" size={18} />
                       </button>
                       {freeEnrollmentError && <p role="alert" className="mt-3 rounded-lg border border-rose-300/20 bg-rose-300/[0.06] p-3 text-sm text-rose-200">{freeEnrollmentError}</p>}
-                      {freeEnrollmentSuccess && <div role="status" className="mt-4 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.06] p-4"><p className="text-sm leading-6 text-emerald-100">{freeEnrollmentSuccess}</p><Link href="/student" className="mt-3 inline-flex rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white">Open student area ↗</Link></div>}
+                      {freeEnrollmentSuccess && <div role="status" className="mt-4 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.06] p-4"><p className="text-sm leading-6 text-emerald-100">{freeEnrollmentSuccess}</p><Link href="/student" className="mt-3 inline-flex rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white">{t("academyOpenStudent")} ↗</Link></div>}
                     </>
                   )}
                 </>
