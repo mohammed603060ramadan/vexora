@@ -470,7 +470,7 @@ export default function StudentDashboard() {
       const { error: signOutError } = await supabase.auth.signOut();
 
       if (signOutError) {
-        setError("Couldn't sign out. Please try again.");
+        setError(t("studentSignoutError"));
         return;
       }
 
@@ -725,7 +725,7 @@ export default function StudentDashboard() {
             </div>
             <span className="resource-count">{studentProjects.length} {t("studentProjectsCount")}</span>
           </div>
-          {workspaceError && <div className="error-banner" role="alert"><span>{workspaceError}</span><button type="button" onClick={() => void loadStudent()}>Try again</button></div>}
+          {workspaceError && <div className="error-banner" role="alert"><span>{workspaceError}</span><button type="button" onClick={() => void loadStudent()}>{t("studentTryAgain")}</button></div>}
           {studentProjects.length === 0 ? (
             <div className="empty-state"><span aria-hidden="true">✧</span><strong>{t("studentNoProjects")}</strong><p>{t("studentNoProjectsDesc")}</p><Link href="/contact" className="primary-button">Contact VEXORA ↗</Link></div>
           ) : (
@@ -734,8 +734,8 @@ export default function StudentDashboard() {
                 <article key={project.id} className="resource-card group relative overflow-hidden">
                   <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-cyan-400/10 blur-2xl transition group-hover:bg-cyan-400/20" />
                   <div className="resource-top"><span className="resource-icon" aria-hidden="true">✦</span><span className={`status-pill ${project.status === "completed" ? "status-active" : "status-pending"}`}>{statusLabel(project.status)}</span></div>
-                  <h3>{project.title}</h3><p>{project.description || "Project delivered by the VEXORA team."}</p>
-                  <div className="course-meta"><span>{Math.max(0, Math.min(100, Number(project.progress_percent) || 0))}% {t("studentProgressLabel")}</span>{project.deadline && <span>Due {formatDate(project.deadline, locale)}</span>}</div>
+                  <h3>{project.title}</h3><p>{project.description || t("studentProjectDelivered")}</p>
+                  <div className="course-meta"><span>{Math.max(0, Math.min(100, Number(project.progress_percent) || 0))}% {t("studentProgressLabel")}</span>{project.deadline && <span>{t("studentDue")} {formatDate(project.deadline, locale)}</span>}</div>
                   <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all" style={{ width: `${Math.max(0, Math.min(100, Number(project.progress_percent) || 0))}%` }} /></div>
                 </article>
               ))}
@@ -747,7 +747,7 @@ export default function StudentDashboard() {
           <div className="section-heading"><div><p className="eyebrow">{t("studentProjectCommunication")}</p><h2>{t("studentProjectRequests")}</h2><p className="section-description">{t("studentTrackRequests")}</p></div><span className="resource-count">{projectRequests.length} {t("studentRequestsCount")}</span></div>
           {projectRequests.length === 0 ? <div className="empty-state"><span aria-hidden="true">⌁</span><strong>{t("studentNoProjectRequests")}</strong><p>{t("studentNoProjectRequestsDesc")}</p><Link href="/projects" className="primary-button">{t("studentExploreProjectsAction")} ↗</Link></div> : (
             <div className="resource-grid">
-              {projectRequests.map((request) => <article key={request.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">⌁</span><span className={`status-pill ${request.status === "approved" || request.status === "completed" ? "status-active" : request.status === "rejected" ? "status-cancelled" : "status-pending"}`}>{statusLabel(request.status)}</span></div><h3>{request.project_title}</h3><p>{request.message || "Project request submitted to VEXORA."}</p><div className="course-meta"><span>Submitted {formatDate(request.created_at, locale)}</span><span>Updated {formatDate(request.updated_at, locale)}</span></div></article>)}
+              {projectRequests.map((request) => <article key={request.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">⌁</span><span className={`status-pill ${request.status === "approved" || request.status === "completed" ? "status-active" : request.status === "rejected" ? "status-cancelled" : "status-pending"}`}>{statusLabel(request.status)}</span></div><h3>{request.project_title}</h3><p>{request.message || t("studentProjectSubmitted")}</p><div className="course-meta"><span>{t("studentSubmitted")} {formatDate(request.created_at, locale)}</span><span>{t("studentUpdated")} {formatDate(request.updated_at, locale)}</span></div></article>)}
             </div>
           )}
         </section>
@@ -756,7 +756,7 @@ export default function StudentDashboard() {
           <div className="section-heading"><div><p className="eyebrow">{t("studentAssignedByVexora")}</p><h2>{t("studentMyTasks")}</h2><p className="section-description">{t("studentTaskDesc")}</p></div><span className="resource-count">{studentTasks.length} {t("studentTasksCount")}</span></div>
           {studentTasks.length === 0 ? <div className="empty-state"><span aria-hidden="true">◈</span><strong>{t("studentNoTasks")}</strong><p>{t("studentNoTasksDesc")}</p></div> : (
             <div className="resource-grid">
-              {studentTasks.map((task) => <article key={task.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">◈</span><span className={`status-pill ${task.status === "completed" ? "status-active" : task.status === "blocked" ? "status-cancelled" : "status-pending"}`}>{statusLabel(task.status)}</span></div><h3>{task.title}</h3><p>{task.description || task.project_title}</p><div className="course-meta"><span>{task.project_title}</span><span>{task.priority} {t("studentPriority")}</span>{task.due_date && <span>Due {formatDate(task.due_date, locale)}</span>}</div><label className="mt-4 block text-xs font-semibold uppercase tracking-wider text-slate-500">{t("studentUpdateTaskStatus")}<select value={task.status} disabled={taskBusyId === task.id} onChange={(event) => void updateStudentTask(task, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080d16] px-3 py-2.5 text-sm normal-case text-white outline-none focus:border-cyan-300/50 disabled:opacity-50"><option value="todo">{t("studentTodo")}</option><option value="in_progress">{t("studentInProgressStatus")}</option><option value="review">{t("studentReadyReview")}</option><option value="completed">{t("studentCompleted")}</option><option value="blocked">{t("studentBlocked")}</option></select></label></article>)}
+              {studentTasks.map((task) => <article key={task.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">◈</span><span className={`status-pill ${task.status === "completed" ? "status-active" : task.status === "blocked" ? "status-cancelled" : "status-pending"}`}>{statusLabel(task.status)}</span></div><h3>{task.title}</h3><p>{task.description || task.project_title}</p><div className="course-meta"><span>{task.project_title}</span><span>{task.priority} {t("studentPriority")}</span>{task.due_date && <span>{t("studentDue")} {formatDate(task.due_date, locale)}</span>}</div><label className="mt-4 block text-xs font-semibold uppercase tracking-wider text-slate-500">{t("studentUpdateTaskStatus")}<select value={task.status} disabled={taskBusyId === task.id} onChange={(event) => void updateStudentTask(task, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080d16] px-3 py-2.5 text-sm normal-case text-white outline-none focus:border-cyan-300/50 disabled:opacity-50"><option value="todo">{t("studentTodo")}</option><option value="in_progress">{t("studentInProgressStatus")}</option><option value="review">{t("studentReadyReview")}</option><option value="completed">{t("studentCompleted")}</option><option value="blocked">{t("studentBlocked")}</option></select></label></article>)}
             </div>
           )}
         </section>
@@ -841,7 +841,7 @@ export default function StudentDashboard() {
                     <div
                       className="progress-track"
                       role="progressbar"
-                      aria-label={`Progress in ${enrollment.course?.title ?? "course"}`}
+                      aria-label={`${t("studentCourseProgress")} ${enrollment.course?.title ?? t("studentMyCourses")}`}
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-valuenow={progress}
@@ -882,7 +882,7 @@ export default function StudentDashboard() {
           {registrationError ? (
             <div className="error-banner" role="alert">
               <span>{registrationError}</span>
-              <button type="button" onClick={() => void loadStudent()}>Try again</button>
+              <button type="button" onClick={() => void loadStudent()}>{t("studentTryAgain")}</button>
             </div>
           ) : courseRegistrations.length === 0 ? (
             <div className="empty-state">
@@ -1063,7 +1063,7 @@ export default function StudentDashboard() {
               onClick={() => void loadTechnologyNews()}
               disabled={newsLoading}
             >
-              {newsLoading ? "Loading..." : "↻ Refresh news"}
+              {newsLoading ? t("studentLoading") : `↻ ${t("studentRefreshNews")}`}
             </button>
           </div>
 
