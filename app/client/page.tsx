@@ -1701,9 +1701,7 @@ export default function ClientPage() {
                     value={
                       loading
                         ? "..."
-                        : formatMoney(
-                            totalBudget
-                          )
+                        : formatMoney(totalBudget, locale)
                     }
                     description={t("clientBudgetDesc")}
                     icon="database"
@@ -1936,29 +1934,22 @@ export default function ClientPage() {
                               </strong>
                               <span>
                                 {t("clientCreated")}{" "}
-                                {formatDate(
-                                  project.created_at
-                                )}
+                                {formatDate(project.created_at, locale)}
                               </span>
                             </div>
                           </div>
 
                           <StatusBadge
-                            value={
-                              project.status
-                            }
+                            value={project.status}
+                            label={statusLabel(project.status)}
                           />
 
                           <span className="table-muted">
-                            {formatDate(
-                              project.deadline
-                            )}
+                            {formatDate(project.deadline, locale)}
                           </span>
 
                           <span className="table-money">
-                            {formatMoney(
-                              project.budget
-                            )}
+                            {formatMoney(project.budget, locale)}
                           </span>
                         </div>
                       ))}
@@ -2021,9 +2012,7 @@ export default function ClientPage() {
 
                             <span>
                               {t("clientDue")}{" "}
-                              {formatDate(
-                                task.due_date
-                              )}
+                              {formatDate(task.due_date, locale)}
                             </span>
                           </div>
 
@@ -2032,9 +2021,7 @@ export default function ClientPage() {
                               task.priority
                             )}`}
                           >
-                            {readableStatus(
-                              task.priority
-                            )}
+                            {priorityLabel(task.priority)}
                           </span>
                         </div>
                       ))}
@@ -2253,6 +2240,7 @@ export default function ClientPage() {
 
                       <StatusBadge
                         value={project.status}
+                        label={statusLabel(project.status)}
                       />
                     </div>
 
@@ -2442,9 +2430,8 @@ export default function ClientPage() {
                             </h4>
 
                             <StatusBadge
-                              value={
-                                task.status
-                              }
+                              value={task.status}
+                              label={statusLabel(task.status)}
                             />
                           </div>
 
@@ -2460,16 +2447,12 @@ export default function ClientPage() {
                                 size={12}
                               />
                               Due:{" "}
-                              {formatDate(
-                                task.due_date
-                              )}
+                              {formatDate(task.due_date, locale)}
                             </span>
 
                             <span>
                               {t("clientPriority")}:{" "}
-                              {readableStatus(
-                                task.priority
-                              )}
+                              {priorityLabel(task.priority)}
                             </span>
                           </div>
                         </div>
@@ -2681,7 +2664,7 @@ export default function ClientPage() {
                     <article key={item.id} className="rounded-2xl border border-white/10 bg-[#08101b]/80 p-5 sm:p-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-blue-300">{item.projects?.portfolio_category || "{t("clientVexoraProject")}"}</p><h3 className="mt-2 text-lg font-semibold text-white">{item.projects?.title || "{t("clientRequestedProject")}"}</h3></div>
-                        <StatusBadge value={item.status} />
+                        <StatusBadge value={item.status} label={statusLabel(item.status)} />
                       </div>
                       {item.message && <p className="mt-3 text-sm leading-6 text-slate-400">{item.message}</p>}
                       <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[.07] pt-4 text-xs text-slate-500"><span>{t("clientSubmitted")} {formatDate(item.created_at, locale)}</span><span className="font-mono">REQ-{item.id.slice(0, 8).toUpperCase()}</span></div>
