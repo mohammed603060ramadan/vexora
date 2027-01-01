@@ -505,7 +505,7 @@ export default function NetworksInfrastructurePage() {
                     </p>
 
                     <div className="mt-7 flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-white/20">
-                      <span>INFRA PHASE</span>
+                      <span>{t("servicePhase")}</span>
                       <span className="text-[#1687ff]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
