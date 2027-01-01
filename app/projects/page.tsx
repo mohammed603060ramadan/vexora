@@ -101,7 +101,7 @@ const projects = [
   },
   {
     number: "04",
-    code: "{t("projectsHeroData")} / 004",
+    code: "DATA / 004",
     category: "Data Analytics",
     title: "Business Intelligence Dashboard",
     description:
