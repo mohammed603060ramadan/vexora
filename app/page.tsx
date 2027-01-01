@@ -941,7 +941,7 @@ export default function Home() {
           {learningPaths.map((path, index) => (
             <article
               className="learning-card reveal"
-              key={path.label}
+              key={t(`homeLearningLabel${index + 1}`)}
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="learning-icon" aria-hidden="true">
@@ -950,14 +950,14 @@ export default function Home() {
 
               <p className="learning-label">{path.label}</p>
 
-              <h3>{path.title}</h3>
+              <h3>{t(`homeLearningTitle${index + 1}`)}</h3>
 
               <p className="learning-description">
-                {path.description}
+                {t(`homeLearningDesc${index + 1}`)}
               </p>
 
               <Link href="/academy" className="text-link">
-                Explore learning path <span aria-hidden="true">↗</span>
+                {t("homeLearningPath")} <span aria-hidden="true">↗</span>
               </Link>
             </article>
           ))}
@@ -966,7 +966,7 @@ export default function Home() {
         <div className="academy-banner reveal">
           <div>
             <p className="section-kicker">
-              YOUR NEXT STEP STARTS HERE
+              {t("homeAcademyNext")}
             </p>
 
             <h3>{t("homeAcademyTitle")}</h3>
