@@ -495,7 +495,7 @@ function ServiceVisual({ service, t }: { service: Service; t: (key: string) => s
       {/* Metric */}
       <div className="absolute right-4 top-4 z-30 rounded-md border border-white/[0.06] bg-black/30 px-2.5 py-1.5 backdrop-blur-sm">
         <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-slate-500">
-          {service.metric}
+          {t(`serviceVisualMetric${service.number}`)}
         </span>
       </div>
 
@@ -547,7 +547,7 @@ export default function ServicesPage() {
     const interval = window.setInterval(updateTime, 1000);
 
     return () => window.clearInterval(interval);
-  }, []);
+  }, [locale]);
 
   const activeIndex = useMemo(
     () =>
@@ -975,7 +975,7 @@ ${code}`}
                 key={service.number}
                 href={service.href}
                 onMouseEnter={() => setActiveService(service)}
-                aria-label={`Explore ${service.title}`}
+                aria-label={`Explore ${t(`servicesOverviewTitle${service.number}`)}`}
                 className={`group relative block overflow-hidden rounded-2xl border p-6 transition duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:p-7 ${
                   isActive
                     ? "border-blue-400/25 bg-blue-500/[0.045] shadow-[0_20px_70px_rgba(22,135,255,0.08)]"
@@ -1008,7 +1008,7 @@ ${code}`}
                   </div>
 
                   <h3 className="text-xl font-semibold tracking-[-0.025em] text-white">
-                    {service.title}
+                    {t(`servicesOverviewTitle${service.number}`)}
                   </h3>
 
                   <p className="mt-4 min-h-[105px] text-sm leading-7 text-slate-500 transition-colors duration-300 group-hover:text-slate-400">
