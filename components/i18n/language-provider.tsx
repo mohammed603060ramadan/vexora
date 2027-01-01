@@ -8140,6 +8140,18 @@ const messages: Record<Locale, Record<string, string>> = {
     "marketingProcessDesc3": "Publicar campañas, verificar el seguimiento y establecer una referencia de rendimiento.",
     "marketingProcessTitle4": "Optimizar",
     "marketingProcessDesc4": "Revisar resultados, probar variaciones y perfeccionar las siguientes acciones.",
+    "projectsPageTitle": "Proyectos destacados de VEXORA",
+    "projectsPageIntro": "Trabajos seleccionados por el equipo VEXORA, con medios, progreso y detalles.",
+    "projectsViewDetails": "Ver detalles",
+    "projectsOverview": "Resumen del proyecto",
+    "projectsLoading": "Cargando proyectos...",
+    "projectsEmpty": "Aún no se han publicado proyectos.",
+    "projectsRetry": "Intentar de nuevo",
+    "projectsAll": "Todos los proyectos",
+    "projectsStatus": "Estado del proyecto",
+    "projectsDepartment": "Departamento",
+    "projectsContact": "Contáctanos",
+    "projectsView": "Ver proyectos",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
