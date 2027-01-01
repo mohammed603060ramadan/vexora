@@ -2079,6 +2079,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "projectsWhatsappCta": "تحدث مع VEXORA عبر واتساب",
     "projectsContactPage": "فتح صفحة التواصل",
     "projectsHome": "الرئيسية",
+    "enrollmentCancelled": "ملغي",
   },
   "en": {
     "language": "Language",
@@ -4155,6 +4156,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "projectsWhatsappCta": "Talk to VEXORA on WhatsApp",
     "projectsContactPage": "Open contact page",
     "projectsHome": "Home",
+    "enrollmentCancelled": "Cancelled",
   },
   "fr": {
     "language": "Langue",
@@ -6231,6 +6233,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "projectsWhatsappCta": "Parler à VEXORA sur WhatsApp",
     "projectsContactPage": "Ouvrir la page de contact",
     "projectsHome": "Accueil",
+    "enrollmentCancelled": "Annulé",
   },
   "de": {
     "language": "Sprache",
@@ -8307,6 +8310,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "projectsWhatsappCta": "Mit VEXORA über WhatsApp sprechen",
     "projectsContactPage": "Kontaktseite öffnen",
     "projectsHome": "Startseite",
+    "enrollmentCancelled": "Storniert",
   },
   "es": {
     "language": "Idioma",
@@ -10367,6 +10371,8 @@ const messages: Record<Locale, Record<string, string>> = {
     "projectsWhatsappCta": "Hablar con VEXORA por WhatsApp",
     "projectsContactPage": "Abrir página de contacto",
     "projectsHome": "Inicio",
+    "enrollmentPending": "Pendiente",
+    "enrollmentCancelled": "Cancelado",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
