@@ -243,30 +243,22 @@ export default function SoftwareDevelopmentPage() {
               <Link
                 href="/"
                 className="transition duration-300 hover:text-[#45a5ff]"
-              >
-                Home
-              </Link>
+              >{t("serviceNavHome")}</Link>
 
               <Link
                 href="/services"
                 className="text-[#45a5ff] transition duration-300"
-              >
-                Services
-              </Link>
+              >{t("serviceNavServices")}</Link>
 
               <Link
                 href="/about"
                 className="transition duration-300 hover:text-[#45a5ff]"
-              >
-                About
-              </Link>
+              >{t("serviceNavAbout")}</Link>
 
               <Link
                 href="/contact"
                 className="transition duration-300 hover:text-[#45a5ff]"
-              >
-                Contact
-              </Link>
+              >{t("serviceNavContact")}</Link>
             </nav>
 
             <Link
@@ -288,9 +280,7 @@ export default function SoftwareDevelopmentPage() {
                 >
                   <span className="transition-transform duration-300 group-hover:-translate-x-1">
                     ←
-                  </span>
-                  All Services
-                </Link>
+                  </span>{t("serviceAllServices")}</Link>
 
                 <div className="mt-10 flex items-center gap-3">
                   <span className="h-px w-10 bg-[#1687ff]" />
