@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const CATEGORIES = [
   { name: "Cybersecurity", code: "SEC / 01", icon: "⌘", description: "Security engineering, risk reduction, and digital protection.", tone: "from-cyan-400/20 to-blue-500/5" },
@@ -26,6 +27,7 @@ function CategoryGlyph({ name }: { name: string }) {
 }
 
 export default function AchievementsPage() {
+  const { t, dir } = useLanguage();
   const router = useRouter();
   const [projects, setProjects] = useState<Achievement[]>([]);
   const [requestingId, setRequestingId] = useState<string | null>(null);
@@ -118,7 +120,7 @@ export default function AchievementsPage() {
   const selectedCategory = CATEGORIES.find((item) => item.name === activeCategory);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#03060c] px-4 py-6 text-white sm:px-7 lg:px-10 lg:py-9">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#03060c] px-4 py-6 text-white sm:px-7 lg:px-10 lg:py-9">
       <div aria-hidden="true" className="portfolio-code-field pointer-events-none fixed inset-0 opacity-40"><div className="portfolio-code-column code-sec">0101 // AUTH // FIREWALL // 0xA7 // SECURE // HASH // 1010</div><div className="portfolio-code-column code-dev">&lt;/&gt; const app = await build(); // API // UI // 0101</div><div className="portfolio-code-column code-net">NODE_01 ─ NODE_02 ─ ROUTE // TCP // DNS // 101010</div><div className="portfolio-code-column code-data">SELECT * FROM insights; // 001 // QUERY // MODEL</div><div className="portfolio-code-column code-growth">SEO // CTR // ROI // CAMPAIGN // GROWTH // 0101</div></div>\n      <div aria-hidden="true" className="pointer-events-none fixed inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(rgba(59,130,246,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.045) 1px,transparent 1px)", backgroundSize: "48px 48px" }} />
       <div aria-hidden="true" className="pointer-events-none fixed -left-40 top-40 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl">
@@ -131,19 +133,19 @@ export default function AchievementsPage() {
           <div aria-hidden="true" className="absolute -right-12 -top-14 h-72 w-72 rounded-full border border-blue-300/10 sm:h-96 sm:w-96"><div className="absolute inset-8 rounded-full border border-blue-300/10"><div className="absolute inset-8 rounded-full border border-blue-300/10" /></div></div>
           <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.32em] text-blue-300 sm:text-xs"><span className="h-px w-8 bg-blue-400" /> VEXORA / Achievements</p>
-              <h1 className="mt-5 max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-.04em] sm:text-6xl lg:text-7xl">Technology that <span className="bg-gradient-to-r from-blue-300 via-cyan-200 to-white bg-clip-text text-transparent">moves business</span> forward.</h1>
-              <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">Explore published work from our five departments. Choose a discipline to open its dedicated project collection; approved uploads appear here automatically.</p>
+              <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.32em] text-blue-300 sm:text-xs"><span className="h-px w-8 bg-blue-400" /> {t("achievementEyebrow")}</p>
+              <h1 className="mt-5 max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-.04em] sm:text-6xl lg:text-7xl">{t("achievementTitle")}</h1>
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">{t("achievementIntro")}</p>
             </div>
             <div className="relative grid grid-cols-2 gap-3 lg:w-56">
-              <div className="rounded-2xl border border-white/10 bg-black/25 p-4"><p className="font-mono text-3xl font-semibold">{projects.length.toString().padStart(2, "0")}</p><p className="mt-2 text-[10px] uppercase tracking-[.18em] text-slate-500">Published projects</p></div>
-              <div className="rounded-2xl border border-white/10 bg-black/25 p-4"><p className="font-mono text-3xl font-semibold">05</p><p className="mt-2 text-[10px] uppercase tracking-[.18em] text-slate-500">Departments</p></div>
+              <div className="rounded-2xl border border-white/10 bg-black/25 p-4"><p className="font-mono text-3xl font-semibold">{projects.length.toString().padStart(2, "0")}</p><p className="mt-2 text-[10px] uppercase tracking-[.18em] text-slate-500">{t("achievementPublished")}</p></div>
+              <div className="rounded-2xl border border-white/10 bg-black/25 p-4"><p className="font-mono text-3xl font-semibold">05</p><p className="mt-2 text-[10px] uppercase tracking-[.18em] text-slate-500">{t("achievementDepartments")}</p></div>
             </div>
           </div>
         </header>
 
         <section className="relative mt-8" aria-label="Portfolio departments">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="font-mono text-[10px] tracking-[.25em] text-blue-300">01 / SELECT A DEPARTMENT</p><h2 className="mt-2 text-xl font-semibold sm:text-2xl">Explore by expertise</h2></div><p className="text-xs text-slate-500">Select a card to view its projects</p></div>
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="font-mono text-[10px] tracking-[.25em] text-blue-300">{t("achievementSelect")}</p><h2 className="mt-2 text-xl font-semibold sm:text-2xl">{t("achievementExplore")}</h2></div><p className="text-xs text-slate-500">{t("achievementSelectHint")}</p></div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {CATEGORIES.map((item, index) => {
               const active = activeCategory === item.name;
@@ -155,18 +157,18 @@ export default function AchievementsPage() {
               </button>;
             })}
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[.025] p-4"><p className="text-xs text-slate-400">Need a tailored solution for this department?</p><Link href={`/contact?service=${encodeURIComponent(selectedCategory?.name ?? "General inquiry")}`} className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 transition hover:text-white">Contact this department <span aria-hidden="true">↗</span></Link></div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[.025] p-4"><p className="text-xs text-slate-400">{t("achievementNeedSolution")}</p><Link href={`/contact?service=${encodeURIComponent(selectedCategory?.name ?? "General inquiry")}`} className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 transition hover:text-white">{t("achievementContactDept")} <span aria-hidden="true">↗</span></Link></div>
         </section>
 
         <section className="relative mt-12 scroll-mt-8" aria-live="polite">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
-            <div><p className="font-mono text-[10px] tracking-[.25em] text-blue-300">02 / PROJECT ARCHIVE</p><h2 className="mt-2 text-2xl font-bold sm:text-3xl">{selectedCategory?.name ?? "All achievements"}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">{selectedCategory?.description ?? "Browse the complete collection of projects approved for public display."}</p></div>
+            <div><p className="font-mono text-[10px] tracking-[.25em] text-blue-300">{t("achievementArchive")}</p><h2 className="mt-2 text-2xl font-bold sm:text-3xl">{selectedCategory?.name ?? "All achievements"}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">{selectedCategory?.description ?? "Browse the complete collection of projects approved for public display."}</p></div>
             <button type="button" onClick={() => setActiveCategory("All")} className={`rounded-lg border px-3 py-2 text-xs transition ${activeCategory === "All" ? "border-blue-300/30 bg-blue-400/10 text-blue-100" : "border-white/10 text-slate-400 hover:border-white/25 hover:text-white"}`}>View all projects</button>
           </div>
 
           {loading ? <div role="status" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{[0,1,2].map((n) => <div key={n} className="h-80 animate-pulse rounded-2xl border border-white/10 bg-white/[.03]" />)}</div> :
-            error ? <div role="alert" className="rounded-2xl border border-rose-300/20 bg-rose-300/[.05] p-6 sm:p-8"><p className="font-semibold text-rose-100">Portfolio connection needs attention</p><p className="mt-2 text-sm leading-6 text-rose-100/70">{error}</p><button type="button" onClick={() => void loadProjects()} className="mt-5 rounded-xl border border-rose-200/20 px-4 py-2.5 text-sm font-semibold text-rose-100 transition hover:bg-rose-300/10">Try again</button></div> :
-            visibleProjects.length === 0 ? <div className="rounded-2xl border border-dashed border-white/15 bg-white/[.015] px-6 py-12 text-center sm:px-10"><div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-300/20 bg-blue-400/[.06] text-blue-200"><CategoryGlyph name={selectedCategory?.name ?? "Software Development"} /></div><h3 className="mt-5 text-xl font-semibold">{activeCategory === "All" ? "Your portfolio starts here" : "This department is ready for its first project"}</h3><p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-400">Upload a project from Admin → Projects, choose the matching portfolio department, set its status to In progress or Completed, and enable Public projects page. It will appear here automatically.</p><Link href="/admin/projects" className="mt-6 inline-flex rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-400">Open project manager ↗</Link></div> :
+            error ? <div role="alert" className="rounded-2xl border border-rose-300/20 bg-rose-300/[.05] p-6 sm:p-8"><p className="font-semibold text-rose-100">{t("achievementError")}</p><p className="mt-2 text-sm leading-6 text-rose-100/70">{error}</p><button type="button" onClick={() => void loadProjects()} className="mt-5 rounded-xl border border-rose-200/20 px-4 py-2.5 text-sm font-semibold text-rose-100 transition hover:bg-rose-300/10">{t("achievementTryAgain")}</button></div> :
+            visibleProjects.length === 0 ? <div className="rounded-2xl border border-dashed border-white/15 bg-white/[.015] px-6 py-12 text-center sm:px-10"><div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-300/20 bg-blue-400/[.06] text-blue-200"><CategoryGlyph name={selectedCategory?.name ?? "Software Development"} /></div><h3 className="mt-5 text-xl font-semibold">{activeCategory === "All" ? "Your portfolio starts here" : "This department is ready for its first project"}</h3><p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-400">Upload a project from Admin → Projects, choose the matching portfolio department, set its status to In progress or Completed, and enable Public projects page. It will appear here automatically.</p><Link href="/admin/projects" className="mt-6 inline-flex rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-400">{t("achievementProjectManager")} ↗</Link></div> :
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{visibleProjects.map((project, index) => {
               const imageMedia = project.media.find((media) => media.url && media.mime_type?.startsWith("image/"));
               const videoMedia = project.media.find((media) => media.url && media.mime_type?.startsWith("video/"));
