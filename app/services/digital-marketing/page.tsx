@@ -184,7 +184,7 @@ function AnimatedNumber({
 }
 
 export default function DigitalMarketingPage() {
-  const { t, dir } = useLanguage();
+  const { t, dir, locale } = useLanguage();
   const [activeMetric, setActiveMetric] = useState("ROAS");
   const [activeFilter, setActiveFilter] = useState("All");
   const [budget, setBudget] = useState(1000);
@@ -210,7 +210,7 @@ export default function DigitalMarketingPage() {
       value: 0.42,
       suffix: "$",
       label: "Cost Per Click",
-      note: "Illustrative cost per click",
+      note: "{t("marketingIllustrativeCpc")}",
     },
     Leads: {
       value: 186,
@@ -372,21 +372,21 @@ export default function DigitalMarketingPage() {
             <div className="marketing-mini-stat">
               <p className="text-lg font-semibold sm:text-xl">Strategy</p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Built around goals
+                {t("marketingBuiltAroundGoals")}
               </p>
             </div>
 
             <div className="marketing-mini-stat">
               <p className="text-lg font-semibold sm:text-xl">Creative</p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Made to stand out
+                {t("marketingMadeToStandOut")}
               </p>
             </div>
 
             <div className="marketing-mini-stat">
               <p className="text-lg font-semibold sm:text-xl">Analytics</p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Measured & refined
+                {t("marketingMeasuredRefined")}
               </p>
             </div>
           </div>
@@ -415,7 +415,7 @@ export default function DigitalMarketingPage() {
 
               <div className="absolute inset-x-4 top-4 flex items-center justify-between">
                 <span className="rounded-full border border-white/15 bg-black/30 px-2.5 py-1 text-[8px] uppercase tracking-[0.18em] text-white/70 backdrop-blur">
-                  VISUAL SYSTEM
+                  {t("marketingVisualSystem")}
                 </span>
 
                 <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-black/25 text-xs text-sky-200 backdrop-blur">
@@ -425,10 +425,10 @@ export default function DigitalMarketingPage() {
 
               <div className="absolute bottom-4 left-4">
                 <span className="rounded-full border border-sky-300/20 bg-black/30 px-3 py-1 text-[10px] text-sky-200 backdrop-blur">
-                  CREATIVE DESIGN
+                  {t("marketingCreativeDesign")}
                 </span>
 
-                <p className="mt-2 text-sm font-semibold">Visual Identity</p>
+                <p className="mt-2 text-sm font-semibold">{t("marketingVisualIdentity")}</p>
               </div>
             </div>
 
@@ -445,7 +445,7 @@ export default function DigitalMarketingPage() {
 
               <div className="absolute inset-x-4 top-4 flex items-center justify-between">
                 <span className="rounded-full border border-white/15 bg-black/30 px-2.5 py-1 text-[8px] uppercase tracking-[0.18em] text-white/70 backdrop-blur">
-                  MOTION LAB
+                  {t("marketingMotionLab")}
                 </span>
 
                 <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-black/25 text-xs text-sky-200 backdrop-blur">
@@ -455,11 +455,11 @@ export default function DigitalMarketingPage() {
 
               <div className="absolute bottom-4 left-4">
                 <span className="rounded-full border border-sky-300/20 bg-black/30 px-3 py-1 text-[10px] text-sky-200 backdrop-blur">
-                  VIDEO PRODUCTION
+                  {t("marketingVideoProduction")}
                 </span>
 
                 <p className="mt-2 text-sm font-semibold">
-                  Motion & Storytelling
+                  {t("marketingMotionStorytelling")}
                 </p>
               </div>
             </div>
@@ -468,11 +468,11 @@ export default function DigitalMarketingPage() {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-gray-500">
-                    Our Approach
+                    {t("marketingOurApproach")}
                   </p>
 
                   <p className="mt-2 text-lg font-semibold">
-                    Creative meets performance.
+                    {t("marketingCreativePerformance")}
                   </p>
                 </div>
 
@@ -494,14 +494,14 @@ export default function DigitalMarketingPage() {
               </div>
 
               <p className="mt-2 text-[10px] text-gray-500">
-                Strategy · Design · Production · Measurement
+                {t("marketingStrategyDesignProduction")}
               </p>
             </div>
           </div>
 
           <div className="pointer-events-none absolute -bottom-8 -left-8 hidden rounded-xl border border-sky-300/15 bg-[#07101a]/70 px-4 py-3 shadow-2xl backdrop-blur-xl sm:block">
             <p className="text-[8px] uppercase tracking-[0.2em] text-gray-500">
-              Creative Engine
+              {t("marketingCreativeEngine")}
             </p>
             <div className="mt-2 flex items-center gap-2">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.9)]" />
@@ -525,19 +525,16 @@ export default function DigitalMarketingPage() {
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-                Media Buying & Performance
+                {t("marketingMediaBuyingPerformance")}
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Every click has
-                <span className="text-gray-500"> a story.</span>
+                {t("marketingEveryClick")} <span className="text-gray-500">{t("marketingEveryClickSecond")}</span>
               </h2>
             </div>
 
             <p className="max-w-md text-sm leading-7 text-gray-400">
-              Explore a sample campaign dashboard with interactive performance
-              indicators. Actual results depend on the campaign, market,
-              audience, offer, and budget.
+              {t("marketingDashboardIntro")}
             </p>
           </div>
 
@@ -551,17 +548,17 @@ export default function DigitalMarketingPage() {
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]" />
                   <p className="text-sm font-semibold">
-                    Campaign Performance Lab
+                    {t("marketingCampaignLab")}
                   </p>
                 </div>
 
                 <p className="mt-2 text-xs text-gray-500">
-                  Illustrative dashboard · Not connected to an ad account
+                  {t("marketingIllustrativeDashboard")}
                 </p>
               </div>
 
               <span className="rounded-full border border-sky-300/20 bg-sky-300/[0.06] px-3 py-1.5 text-[10px] text-sky-200">
-                INTERACTIVE DEMO
+                {t("marketingInteractiveDemo")}
               </span>
             </div>
 
@@ -648,7 +645,7 @@ export default function DigitalMarketingPage() {
                   </div>
 
                   <p className="mt-3 text-[10px] text-gray-500">
-                    Click to explore
+                    {t("marketingClickExplore")}
                   </p>
                 </button>
               ))}
@@ -668,7 +665,7 @@ export default function DigitalMarketingPage() {
                   </div>
 
                   <span className="rounded-lg border border-white/[0.08] bg-black/10 px-3 py-1.5 text-[10px] text-gray-400">
-                    Sample data
+                    {t("marketingSampleData")}
                   </span>
                 </div>
 
@@ -692,15 +689,15 @@ export default function DigitalMarketingPage() {
                 </div>
 
                 <div className="mt-3 flex justify-between text-[9px] text-gray-600">
-                  <span>Week 01</span>
-                  <span>Week 02</span>
-                  <span>Week 03</span>
-                  <span>Week 04</span>
+                  <span>{t("marketingWeek1")}</span>
+                  <span>{t("marketingWeek2")}</span>
+                  <span>{t("marketingWeek3")}</span>
+                  <span>{t("marketingWeek4")}</span>
                 </div>
 
                 <p className="mt-5 rounded-xl border border-white/[0.06] bg-black/20 p-3 text-xs leading-6 text-gray-400">
                   <span className="font-semibold text-sky-200">
-                    Selected metric:
+                    {t("marketingSelectedMetric")}
                   </span>{" "}
                   {activeMetric}. Use these example indicators to explore how
                   a campaign dashboard can present performance.
@@ -709,11 +706,11 @@ export default function DigitalMarketingPage() {
 
               <div className="marketing-inner-panel rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:p-6">
                 <p className="text-sm font-semibold">
-                  Budget & Traffic Sandbox
+                  {t("marketingBudgetSandbox")}
                 </p>
 
                 <p className="mt-1 text-xs leading-6 text-gray-500">
-                  Adjust the values to explore a simple budget scenario.
+                  {t("marketingAdjustBudget")}
                 </p>
 
                 <div className="mt-7">
@@ -722,11 +719,11 @@ export default function DigitalMarketingPage() {
                       htmlFor="budget"
                       className="text-xs text-gray-400"
                     >
-                      Monthly budget
+                      {t("marketingMonthlyBudget")}
                     </label>
 
                     <span className="text-sm font-semibold text-sky-200">
-                      ${budget.toLocaleString("en-US")}
+                      ${budget.toLocaleString(locale)}
                     </span>
                   </div>
 
@@ -753,11 +750,11 @@ export default function DigitalMarketingPage() {
                       htmlFor="clicks"
                       className="text-xs text-gray-400"
                     >
-                      Example monthly clicks
+                      {t("marketingExampleClicks")}
                     </label>
 
                     <span className="text-sm font-semibold text-sky-200">
-                      {monthlyClicks.toLocaleString("en-US")}
+                      {monthlyClicks.toLocaleString(locale)}
                     </span>
                   </div>
 
@@ -790,9 +787,7 @@ export default function DigitalMarketingPage() {
                   </p>
 
                   <p className="mt-2 text-[10px] leading-5 text-gray-500">
-                    Calculated as budget ÷ example clicks. This is a
-                    mathematical scenario, not a forecast or guaranteed
-                    advertising result.
+                    {t("marketingCpcDisclaimer")}
                   </p>
                 </div>
               </div>
