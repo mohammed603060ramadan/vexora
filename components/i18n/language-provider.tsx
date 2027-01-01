@@ -2571,6 +2571,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentCourseStatus": "حالة الدورة",
     "studentTechnologyFallback": "التقنية",
     "studentArticleFallback": "اقرأ المقال الكامل لمزيد من التفاصيل.",
+    "studentMainWebsite": "الموقع الرئيسي",
   },
   "en": {
     "language": "Language",
@@ -5139,6 +5140,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentCourseStatus": "Course status",
     "studentTechnologyFallback": "Technology",
     "studentArticleFallback": "Read the full article for more details.",
+    "studentMainWebsite": "Main Website",
   },
   "fr": {
     "language": "Langue",
@@ -7707,6 +7709,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentCourseStatus": "Statut du cours",
     "studentTechnologyFallback": "Technologie",
     "studentArticleFallback": "Lisez l’article complet pour plus de détails.",
+    "studentMainWebsite": "Site principal",
   },
   "de": {
     "language": "Sprache",
@@ -10275,6 +10278,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentCourseStatus": "Kursstatus",
     "studentTechnologyFallback": "Technologie",
     "studentArticleFallback": "Lesen Sie den vollständigen Artikel für weitere Details.",
+    "studentMainWebsite": "Hauptwebsite",
   },
   "es": {
     "language": "Idioma",
@@ -12842,6 +12846,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentCourseStatus": "Estado del curso",
     "studentTechnologyFallback": "Tecnología",
     "studentArticleFallback": "Lee el artículo completo para obtener más detalles.",
+    "studentMainWebsite": "Sitio principal",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
