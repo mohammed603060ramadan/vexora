@@ -61,42 +61,42 @@ const resources = [
   {
     category: "Web Development",
     title: "Next.js Documentation",
-    description: "Learn routing, rendering, server components and modern web development.",
+    description: "Learn routing, rendering, server components and modern web development.", descriptionKey: "studentResourceDesc1",
     url: "https://nextjs.org/docs",
     icon: "⌘",
   },
   {
     category: "Programming",
     title: "MDN Web Docs",
-    description: "Practical references for HTML, CSS, JavaScript and browser APIs.",
+    description: "Practical references for HTML, CSS, JavaScript and browser APIs.", descriptionKey: "studentResourceDesc2",
     url: "https://developer.mozilla.org/",
     icon: "</>",
   },
   {
     category: "Artificial Intelligence",
     title: "Hugging Face",
-    description: "Explore AI models, datasets and machine-learning projects.",
+    description: "Explore AI models, datasets and machine-learning projects.", descriptionKey: "studentResourceDesc3",
     url: "https://huggingface.co/",
     icon: "✳",
   },
   {
     category: "Cybersecurity",
     title: "OWASP",
-    description: "Security guides, application risks and practical best practices.",
+    description: "Security guides, application risks and practical best practices.", descriptionKey: "studentResourceDesc4",
     url: "https://owasp.org/",
     icon: "◈",
   },
   {
     category: "Cloud & Development",
     title: "GitHub Explore",
-    description: "Discover repositories, open-source projects and developer tools.",
+    description: "Discover repositories, open-source projects and developer tools.", descriptionKey: "studentResourceDesc5",
     url: "https://github.com/explore",
     icon: "⌘",
   },
   {
     category: "Technology News",
     title: "Google Developers Blog",
-    description: "Read official updates about developer tools, platforms and technologies.",
+    description: "Read official updates about developer tools, platforms and technologies.", descriptionKey: "studentResourceDesc6",
     url: "https://developers.googleblog.com/",
     icon: "↗",
   },
@@ -112,35 +112,35 @@ const navigation = [
 const eventSources = [
   {
     title: "Google Cloud Events",
-    description: "Cloud, AI, data and developer events from Google Cloud.",
+    description: "Cloud, AI, data and developer events from Google Cloud.", descriptionKey: "studentEventDesc1",
     url: "https://cloud.google.com/events",
     icon: "☁",
   },
   {
     title: "Microsoft Events",
-    description: "Technology sessions, workshops and Microsoft developer events.",
+    description: "Technology sessions, workshops and Microsoft developer events.", descriptionKey: "studentEventDesc2",
     url: "https://events.microsoft.com/",
     icon: "▦",
   },
   {
     title: "AWS Events",
-    description: "Explore cloud computing events, webinars and technical sessions.",
+    description: "Explore cloud computing events, webinars and technical sessions.", descriptionKey: "studentEventDesc3",
     url: "https://aws.amazon.com/events/",
     icon: "◇",
   },
   {
     title: "GitHub Events",
-    description: "Discover developer community events and GitHub sessions.",
+    description: "Discover developer community events and GitHub sessions.", descriptionKey: "studentEventDesc4",
     url: "https://github.com/resources/events",
     icon: "⌘",
   },
 ];
 
-function formatDate(value: string, locale: string) {
+function formatDate(value: string, locale: string, fallback: string) {
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) {
-    return "Recently published";
+    return fallback;
   }
 
   return new Intl.DateTimeFormat(locale, {
@@ -727,7 +727,7 @@ export default function StudentDashboard() {
           </div>
           {workspaceError && <div className="error-banner" role="alert"><span>{workspaceError}</span><button type="button" onClick={() => void loadStudent()}>{t("studentTryAgain")}</button></div>}
           {studentProjects.length === 0 ? (
-            <div className="empty-state"><span aria-hidden="true">✧</span><strong>{t("studentNoProjects")}</strong><p>{t("studentNoProjectsDesc")}</p><Link href="/contact" className="primary-button">Contact VEXORA ↗</Link></div>
+            <div className="empty-state"><span aria-hidden="true">✧</span><strong>{t("studentNoProjects")}</strong><p>{t("studentNoProjectsDesc")}</p><Link href="/contact" className="primary-button">{t("studentContactVexora")} ↗</Link></div>
           ) : (
             <div className="resource-grid">
               {studentProjects.map((project) => (
@@ -957,7 +957,7 @@ export default function StudentDashboard() {
               <span>
                 {t("studentDiscoverProjects")}
               </span>
-              <span className="card-action">Explore projects ↗</span>
+              <span className="card-action">{t("studentExploreProjectsAction")} ↗</span>
             </a>
           </div>
         </section>
@@ -1102,7 +1102,7 @@ export default function StudentDashboard() {
                       "Read the full article for more details."}
                   </p>
                   <div className="news-meta">
-                    <span>{formatDate(article.publishedAt, locale)}</span>
+                    <span>{formatDate(article.publishedAt, locale, t("studentRecentlyPublished"))}</span>
                     <span>{article.readingTime} {t("studentMinRead")}</span>
                   </div>
                   <a
