@@ -3,87 +3,79 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const services = [
   {
     number: "01",
     icon: "↗",
-    title: "Media Buying",
-    subtitle: "Paid Advertising & Performance",
-    description:
-      "Plan, launch, test, and optimize paid campaigns across digital advertising platforms with a focus on measurable business goals.",
+    titleKey: "marketingServiceTitle1",
+    subtitleKey: "marketingServiceSubtitle1",
+    descriptionKey: "marketingServiceDescription1",
     tags: ["Campaign Strategy", "A/B Testing", "ROAS"],
   },
   {
     number: "02",
     icon: "✳",
-    title: "Graphic Design",
-    subtitle: "Visual Identity & Creative",
-    description:
-      "Create standout visual identities, advertising creatives, social media designs, and campaign assets that fit your brand.",
+    titleKey: "marketingServiceTitle2",
+    subtitleKey: "marketingServiceSubtitle2",
+    descriptionKey: "marketingServiceDescription2",
     tags: ["Branding", "Ad Creatives", "Social Design"],
   },
   {
     number: "03",
     icon: "▶",
-    title: "Video Editing",
-    subtitle: "Reels, Ads & Motion Graphics",
-    description:
-      "Transform raw footage into polished videos with dynamic editing, color grading, transitions, subtitles, and motion graphics.",
+    titleKey: "marketingServiceTitle3",
+    subtitleKey: "marketingServiceSubtitle3",
+    descriptionKey: "marketingServiceDescription3",
     tags: ["Reels", "Video Ads", "Motion Design"],
   },
   {
     number: "04",
     icon: "◎",
-    title: "Photography",
-    subtitle: "Commercial & Product Shoots",
-    description:
-      "Create product photography, promotional visuals, and commercial content designed for digital campaigns and brand storytelling.",
+    titleKey: "marketingServiceTitle4",
+    subtitleKey: "marketingServiceSubtitle4",
+    descriptionKey: "marketingServiceDescription4",
     tags: ["Product Shoots", "Studio", "Campaigns"],
   },
   {
     number: "05",
     icon: "◉",
-    title: "Social Media Management",
-    subtitle: "Strategy, Publishing & Community",
-    description:
-      "Build a consistent social presence through content planning, publishing calendars, audience engagement, and performance reviews.",
+    titleKey: "marketingServiceTitle5",
+    subtitleKey: "marketingServiceSubtitle5",
+    descriptionKey: "marketingServiceDescription5",
     tags: ["Content Calendar", "Community", "Insights"],
   },
   {
     number: "06",
     icon: "✎",
-    title: "Content Creation",
-    subtitle: "Copywriting & Creative Strategy",
-    description:
-      "Develop campaign concepts, compelling copy, content ideas, and creative messaging tailored to your audience.",
+    titleKey: "marketingServiceTitle6",
+    subtitleKey: "marketingServiceSubtitle6",
+    descriptionKey: "marketingServiceDescription6",
     tags: ["Copywriting", "Scripts", "Storytelling"],
   },
   {
     number: "07",
     icon: "⌕",
-    title: "SEO & Organic Growth",
-    subtitle: "Search Visibility",
-    description:
-      "Improve website discoverability through keyword research, on-page optimization, content structure, and technical recommendations.",
+    titleKey: "marketingServiceTitle7",
+    subtitleKey: "marketingServiceSubtitle7",
+    descriptionKey: "marketingServiceDescription7",
     tags: ["Keyword Research", "On-page SEO", "Content"],
   },
   {
     number: "08",
     icon: "✉",
-    title: "Email Marketing",
-    subtitle: "Retention & Customer Journeys",
-    description:
-      "Plan email campaigns and customer journeys that help businesses communicate with their audience and nurture leads.",
+    titleKey: "marketingServiceTitle8",
+    subtitleKey: "marketingServiceSubtitle8",
+    descriptionKey: "marketingServiceDescription8",
     tags: ["Newsletters", "Automation Strategy", "Retention"],
   },
   {
     number: "09",
     icon: "⌘",
-    title: "Marketing Analytics",
-    subtitle: "Tracking, Reporting & Insights",
-    description:
-      "Organize campaign reporting, evaluate performance indicators, and identify opportunities for better marketing decisions.",
+    titleKey: "marketingServiceTitle9",
+    subtitleKey: "marketingServiceSubtitle9",
+    descriptionKey: "marketingServiceDescription9",
     tags: ["KPIs", "Attribution", "Reporting"],
   },
 ];
@@ -126,27 +118,23 @@ const creativeWork = [
 const steps = [
   {
     number: "01",
-    title: "Discover",
-    description:
-      "Understand your business, target audience, objectives, and competitive landscape.",
+    titleKey: "marketingProcessTitle1",
+    descriptionKey: "marketingProcessDesc1",
   },
   {
     number: "02",
-    title: "Create",
-    description:
-      "Build the strategy, advertising concepts, content, and creative assets.",
+    titleKey: "marketingProcessTitle2",
+    descriptionKey: "marketingProcessDesc2",
   },
   {
     number: "03",
-    title: "Launch",
-    description:
-      "Deploy campaigns, verify tracking, and establish a performance baseline.",
+    titleKey: "marketingProcessTitle3",
+    descriptionKey: "marketingProcessDesc3",
   },
   {
     number: "04",
-    title: "Optimize",
-    description:
-      "Review results, test variations, and refine the next round of activity.",
+    titleKey: "marketingProcessTitle4",
+    descriptionKey: "marketingProcessDesc4",
   },
 ];
 
@@ -244,7 +232,7 @@ export default function DigitalMarketingPage() {
     estimatedClicks > 0 ? estimatedCost / estimatedClicks : 0;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05070c] text-white selection:bg-sky-300/30 selection:text-white">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#05070c] text-white selection:bg-sky-300/30 selection:text-white">
       {/* =========================================================
           VEXORA TECH BACKGROUND
           ========================================================= */}
@@ -869,15 +857,15 @@ export default function DigitalMarketingPage() {
                 </div>
 
                 <h3 className="relative mt-7 text-xl font-semibold transition-colors duration-300 group-hover:text-sky-200">
-                  {service.title}
+                  {t(service.titleKey)}
                 </h3>
 
                 <p className="relative mt-2 text-xs font-medium text-sky-300/80">
-                  {service.subtitle}
+                  {t(service.subtitleKey)}
                 </p>
 
                 <p className="relative mt-4 min-h-[105px] text-sm leading-7 text-gray-400">
-                  {service.description}
+                  {t(service.descriptionKey)}
                 </p>
 
                 <div className="relative mt-5 flex flex-wrap gap-2">
@@ -1042,11 +1030,11 @@ export default function DigitalMarketingPage() {
                   </div>
 
                   <h3 className="mt-5 text-lg font-semibold transition-colors duration-300 group-hover:text-sky-200">
-                    {step.title}
+                    {t(step.titleKey)}
                   </h3>
 
                   <p className="mt-3 text-sm leading-7 text-gray-400">
-                    {step.description}
+                    {t(step.descriptionKey)}
                   </p>
                 </div>
               ))}
