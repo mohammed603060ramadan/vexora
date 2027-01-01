@@ -177,7 +177,7 @@ function PreferenceRow({
 }
 
 export default function AdminSettingsPage() {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const [activeTab, setActiveTab] = useState<TabId>("overview");
   const [search, setSearch] = useState("");
   const [notice, setNotice] = useState("");
@@ -440,7 +440,7 @@ export default function AdminSettingsPage() {
   const currentTab = tabs.find((tab) => tab.id === activeTab);
 
   return (
-    <main className="min-h-screen bg-[#080b12] px-4 py-5 text-white sm:px-6 lg:px-8 lg:py-8">
+    <main dir={dir} className="min-h-screen bg-[#080b12] px-4 py-5 text-white sm:px-6 lg:px-8 lg:py-8">
       <div className="mx-auto max-w-[1600px] space-y-6">
         <header className="relative overflow-hidden rounded-3xl border border-blue-400/15 bg-gradient-to-br from-[#111d32] via-[#0d1422] to-[#0b1019] p-5 sm:p-7 lg:p-9">
           <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full bg-blue-500/[0.10] blur-3xl" />
