@@ -2731,6 +2731,8 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc2": "تقارير الأمن السيبراني والثغرات ومعلومات التهديدات.",
     "clientResourceDesc3": "البنية التحتية للإنترنت وأمن التطبيقات والشبكات.",
     "clientResourceDesc4": "أدوات المطورين وتحديثات المنصة وإعلانات المنظومة.",
+    "clientNotScheduled": "غير محدد الموعد",
+    "clientNotSpecified": "غير محدد",
   },
   "en": {
     "language": "Language",
@@ -5459,6 +5461,8 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc2": "Cybersecurity reporting, vulnerabilities and threat intelligence.",
     "clientResourceDesc3": "Internet infrastructure, application security and networking.",
     "clientResourceDesc4": "Developer tools, platform updates and ecosystem announcements.",
+    "clientNotScheduled": "Not scheduled",
+    "clientNotSpecified": "Not specified",
   },
   "fr": {
     "language": "Langue",
@@ -8187,6 +8191,8 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc2": "Actualités cybersécurité, vulnérabilités et renseignements sur les menaces.",
     "clientResourceDesc3": "Infrastructure Internet, sécurité des applications et réseaux.",
     "clientResourceDesc4": "Outils développeur, mises à jour de plateforme et annonces de l’écosystème.",
+    "clientNotScheduled": "Non planifié",
+    "clientNotSpecified": "Non précisé",
   },
   "de": {
     "language": "Sprache",
@@ -10915,6 +10921,8 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc2": "Cybersicherheitsberichte, Schwachstellen und Bedrohungsinformationen.",
     "clientResourceDesc3": "Internetinfrastruktur, Anwendungssicherheit und Netzwerke.",
     "clientResourceDesc4": "Entwicklertools, Plattformupdates und Ökosystem-Ankündigungen.",
+    "clientNotScheduled": "Nicht geplant",
+    "clientNotSpecified": "Nicht angegeben",
   },
   "es": {
     "language": "Idioma",
@@ -13642,6 +13650,8 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc2": "Noticias de ciberseguridad, vulnerabilidades e inteligencia de amenazas.",
     "clientResourceDesc3": "Infraestructura de Internet, seguridad de aplicaciones y redes.",
     "clientResourceDesc4": "Herramientas para desarrolladores, actualizaciones de plataforma y novedades del ecosistema.",
+    "clientNotScheduled": "Sin programar",
+    "clientNotSpecified": "No especificado",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
