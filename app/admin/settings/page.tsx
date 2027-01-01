@@ -773,7 +773,7 @@ export default function AdminSettingsPage() {
                       <article key={module.id} className="flex flex-col gap-3 rounded-xl border border-white/[0.07] bg-[#080c14] p-4 sm:flex-row sm:items-center">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/15 bg-blue-400/[0.06] text-lg text-blue-300">▦</div>
                         <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-slate-200">{module.name}</h3><span className="rounded-md border border-white/10 px-2 py-0.5 text-[10px] text-slate-500">{categoryKeys[module.category] ? t(categoryKeys[module.category]) : module.category}</span></div>
+                          <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-slate-200">{moduleName(module)}</h3><span className="rounded-md border border-white/10 px-2 py-0.5 text-[10px] text-slate-500">{categoryKeys[module.category] ? t(categoryKeys[module.category]) : module.category}</span></div>
                           <p className="mt-1 text-xs leading-5 text-slate-500">{moduleDescription(module)}</p>
                           <p className="mt-1 text-[10px] text-slate-600">{module.enabled ? t("settingsEnabled") : t("settingsDisabled")} · {module.id}</p>
                         </div>
