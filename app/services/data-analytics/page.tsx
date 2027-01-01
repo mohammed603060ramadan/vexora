@@ -55,28 +55,28 @@ const services = [
     number: "01",
     titleKey: "dataServiceTitle1",
     descriptionKey: "dataServiceDesc1",
-    tags: [t("dataServiceTag1a"), t("dataServiceTag1b"), t("dataServiceTag1c")],
+    tagKeys: ["dataServiceTag1a", "dataServiceTag1b", "dataServiceTag1c"],
     icon: "◫",
   },
   {
     number: "02",
     titleKey: "dataServiceTitle2",
     descriptionKey: "dataServiceDesc2",
-    tags: [t("dataServiceTag2a"), t("dataServiceTag2b"), t("dataServiceTag2c")],
+    tagKeys: ["dataServiceTag2a", "dataServiceTag2b", "dataServiceTag2c"],
     icon: "⌁",
   },
   {
     number: "03",
     titleKey: "dataServiceTitle3",
     descriptionKey: "dataServiceDesc3",
-    tags: [t("dataServiceTag3a"), t("dataServiceTag3b"), t("dataServiceTag3c")],
+    tagKeys: ["dataServiceTag3a", "dataServiceTag3b", "dataServiceTag3c"],
     icon: "▥",
   },
   {
     number: "04",
     titleKey: "dataServiceTitle4",
     descriptionKey: "dataServiceDesc4",
-    tags: [t("dataServiceTag4a"), t("dataServiceTag4b"), t("dataServiceTag4c")],
+    tagKeys: ["dataServiceTag4a", "dataServiceTag4b", "dataServiceTag4c"],
     icon: "⌘",
   },
 ];
@@ -606,12 +606,12 @@ export default function DataAnalyticsPage() {
                 </p>
 
                 <div className="relative mt-5 flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
+                  {service.tagKeys.map((tagKey) => (
                     <span
-                      key={tag}
+                      key={tagKey}
                       className="rounded-full border border-white/[0.08] bg-white/[0.015] px-2.5 py-1 text-[10px] text-gray-400 transition group-hover:border-sky-400/20 group-hover:text-sky-200"
                     >
-                      {tag}
+                      {t(tagKey)}
                     </span>
                   ))}
                 </div>
