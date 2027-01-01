@@ -1819,6 +1819,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningDesc3": "تعلم تنظيم المعلومات وفهم الأنماط وعرض الرؤى بوضوح.",
     "homeLearningPath": "استكشف المسار التعليمي",
     "homeAcademyNext": "خطوتك التالية تبدأ هنا",
+    "workspaceTechnologyTitle": "حلول التكنولوجيا المتكاملة",
+    "workspaceTechnologyDesc": "نجمع التخصصات الرقمية في حلول مترابطة تساعد المؤسسات على تطوير أعمالها.",
+    "workspaceTechnologySubtitle": "منظومة تقنية متكاملة لاحتياجات أعمالك",
   },
   "en": {
     "language": "Language",
@@ -3635,6 +3638,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningDesc3": "Learn how to organize information, understand patterns, and communicate insights.",
     "homeLearningPath": "Explore learning path",
     "homeAcademyNext": "YOUR NEXT STEP STARTS HERE",
+    "workspaceTechnologyTitle": "Integrated Technology Solutions",
+    "workspaceTechnologyDesc": "We bring digital disciplines together in connected solutions that help organizations improve their business.",
+    "workspaceTechnologySubtitle": "A connected technology ecosystem for your business",
   },
   "fr": {
     "language": "Langue",
@@ -5451,6 +5457,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningDesc3": "Apprenez à organiser les informations, comprendre les tendances et communiquer des résultats.",
     "homeLearningPath": "Découvrir le parcours",
     "homeAcademyNext": "VOTRE PROCHAINE ÉTAPE COMMENCE ICI",
+    "workspaceTechnologyTitle": "Solutions technologiques intégrées",
+    "workspaceTechnologyDesc": "Nous réunissons les expertises numériques dans des solutions connectées pour aider les organisations à progresser.",
+    "workspaceTechnologySubtitle": "Un écosystème technologique intégré pour votre entreprise",
   },
   "de": {
     "language": "Sprache",
@@ -7267,6 +7276,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningDesc3": "Lernen Sie, Informationen zu organisieren, Muster zu erkennen und Erkenntnisse zu vermitteln.",
     "homeLearningPath": "Lernpfad entdecken",
     "homeAcademyNext": "IHR NÄCHSTER SCHRITT BEGINNT HIER",
+    "workspaceTechnologyTitle": "Integrierte Technologielösungen",
+    "workspaceTechnologyDesc": "Wir verbinden digitale Fachbereiche in vernetzten Lösungen, die Unternehmen voranbringen.",
+    "workspaceTechnologySubtitle": "Ein integriertes Technologieökosystem für Ihr Unternehmen",
   },
   "es": {
     "language": "Idioma",
@@ -9067,6 +9079,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningDesc3": "Aprende a organizar información, comprender patrones y comunicar conclusiones.",
     "homeLearningPath": "Explorar ruta de aprendizaje",
     "homeAcademyNext": "TU PRÓXIMO PASO EMPIEZA AQUÍ",
+    "workspaceTechnologyTitle": "Soluciones tecnológicas integradas",
+    "workspaceTechnologyDesc": "Unimos disciplinas digitales en soluciones conectadas que ayudan a las organizaciones a mejorar su negocio.",
+    "workspaceTechnologySubtitle": "Un ecosistema tecnológico integrado para tu negocio",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
