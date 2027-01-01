@@ -2261,9 +2261,7 @@ export default function ClientPage() {
                           {t("clientDeadline")}
                         </span>
                         <strong>
-                          {formatDate(
-                            project.deadline
-                          )}
+                          {formatDate(project.deadline, locale)}
                         </strong>
                       </div>
 
@@ -2276,9 +2274,7 @@ export default function ClientPage() {
                           {t("clientBudget")}
                         </span>
                         <strong>
-                          {formatMoney(
-                            project.budget
-                          )}
+                          {formatMoney(project.budget, locale)}
                         </strong>
                       </div>
                     </div>
@@ -2286,9 +2282,7 @@ export default function ClientPage() {
                     <div className="project-card-footer">
                       <span>
                         {t("clientCreated")}{" "}
-                        {formatDate(
-                          project.created_at
-                        )}
+                        {formatDate(project.created_at, locale)}
                       </span>
 
                       <span className="project-live-dot">
@@ -2570,10 +2564,7 @@ export default function ClientPage() {
                 <article className="profile-info-panel">
                   <span>{t("clientSince")}</span>
                   <strong>
-                    {formatDate(
-                      client?.created_at ??
-                        null
-                    )}
+                    {formatDate(client?.created_at ?? null, locale)}
                   </strong>
                 </article>
 
