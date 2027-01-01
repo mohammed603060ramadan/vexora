@@ -440,11 +440,11 @@ export default function NetworksInfrastructurePage() {
                     </span>
 
                     <h3 className="mt-4 text-xl font-semibold">
-                      {item.title}
+                      {t(item.titleKey)}
                     </h3>
 
                     <p className="mt-4 text-sm leading-7 text-white/45">
-                      {item.description}
+                      {t(item.descriptionKey)}
                     </p>
                   </div>
 
