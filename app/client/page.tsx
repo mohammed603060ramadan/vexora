@@ -2663,7 +2663,7 @@ export default function ClientPage() {
                   {projectRequests.map((item) => (
                     <article key={item.id} className="rounded-2xl border border-white/10 bg-[#08101b]/80 p-5 sm:p-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-blue-300">{item.projects?.portfolio_category || "{t("clientVexoraProject")}"}</p><h3 className="mt-2 text-lg font-semibold text-white">{item.projects?.title || "{t("clientRequestedProject")}"}</h3></div>
+                        <div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-blue-300">{item.projects?.portfolio_category || t("clientVexoraProject")}</p><h3 className="mt-2 text-lg font-semibold text-white">{item.projects?.title || t("clientRequestedProject")}</h3></div>
                         <StatusBadge value={item.status} label={statusLabel(item.status)} />
                       </div>
                       {item.message && <p className="mt-3 text-sm leading-6 text-slate-400">{item.message}</p>}
@@ -2794,7 +2794,7 @@ export default function ClientPage() {
             <div className="social-links-grid">
               {SOCIAL_LINKS.map((social) => (
                 <a
-                  key={social.name}
+                  key={social.name === "Email" ? t("clientEmail") : social.name === "WhatsApp" ? t("clientWhatsapp") : social.name}
                   href={social.href}
                   target={
                     social.icon === "mail"
