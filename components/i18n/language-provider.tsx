@@ -2345,6 +2345,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsHexHint": "لون HEX، مثل #1687ff.",
     "settingsAllModules": "جميع الوحدات",
     "settingsModulePreviewLabel": "وحدة مضافة في معاينة الإعدادات.",
+    "marketingPerformanceLabel": "الأداء",
   },
   "en": {
     "language": "Language",
@@ -4687,6 +4688,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsHexHint": "Hex color, for example #1687ff.",
     "settingsAllModules": "All modules",
     "settingsModulePreviewLabel": "Custom module added in the settings preview.",
+    "marketingPerformanceLabel": "Performance",
   },
   "fr": {
     "language": "Langue",
@@ -7029,6 +7031,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsHexHint": "Couleur HEX, par exemple #1687ff.",
     "settingsAllModules": "Tous les modules",
     "settingsModulePreviewLabel": "Module personnalisé ajouté à l’aperçu des paramètres.",
+    "marketingPerformanceLabel": "Performance",
   },
   "de": {
     "language": "Sprache",
@@ -9371,6 +9374,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsHexHint": "HEX-Farbe, zum Beispiel #1687ff.",
     "settingsAllModules": "Alle Module",
     "settingsModulePreviewLabel": "Benutzerdefiniertes Modul in der Einstellungs-Vorschau hinzugefügt.",
+    "marketingPerformanceLabel": "Leistung",
   },
   "es": {
     "language": "Idioma",
@@ -11712,6 +11716,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "settingsHexHint": "Color HEX, por ejemplo #1687ff.",
     "settingsAllModules": "Todos los módulos",
     "settingsModulePreviewLabel": "Módulo personalizado añadido a la vista previa de configuración.",
+    "marketingPerformanceLabel": "Rendimiento",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
