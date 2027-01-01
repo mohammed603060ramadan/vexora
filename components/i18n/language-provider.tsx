@@ -2317,6 +2317,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "marketingExampleClicks": "نقرات شهرية افتراضية",
     "marketingIllustrativeCpc": "تكلفة افتراضية لكل نقرة",
     "marketingCpcDisclaimer": "محسوبة بقسمة الميزانية على عدد النقرات الافتراضي. هذا سيناريو حسابي وليس توقعًا أو نتيجة إعلانية مضمونة.",
+    "marketingDashboardIntro": "استكشف لوحة تجريبية للحملات مع مؤشرات أداء تفاعلية. تختلف النتائج الفعلية حسب الحملة والسوق والجمهور والعرض والميزانية.",
   },
   "en": {
     "language": "Language",
@@ -4631,6 +4632,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "marketingExampleClicks": "Example monthly clicks",
     "marketingIllustrativeCpc": "Illustrative cost per click",
     "marketingCpcDisclaimer": "Calculated as budget divided by example clicks. This is a mathematical scenario, not a forecast or guaranteed advertising result.",
+    "marketingDashboardIntro": "Explore a sample campaign dashboard with interactive performance indicators. Actual results depend on the campaign, market, audience, offer, and budget.",
   },
   "fr": {
     "language": "Langue",
@@ -6945,6 +6947,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "marketingExampleClicks": "Clics mensuels estimés",
     "marketingIllustrativeCpc": "Coût indicatif par clic",
     "marketingCpcDisclaimer": "Calculé en divisant le budget par les clics estimés. Il s’agit d’un scénario mathématique, pas d’une prévision ni d’un résultat publicitaire garanti.",
+    "marketingDashboardIntro": "Découvrez un tableau de bord de campagne d’exemple avec des indicateurs interactifs. Les résultats réels dépendent de la campagne, du marché, de l’audience, de l’offre et du budget.",
   },
   "de": {
     "language": "Sprache",
@@ -9259,6 +9262,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "marketingExampleClicks": "Beispielhafte monatliche Klicks",
     "marketingIllustrativeCpc": "Beispielhafte Kosten pro Klick",
     "marketingCpcDisclaimer": "Berechnet als Budget geteilt durch Beispielklicks. Dies ist ein mathematisches Szenario, keine Prognose oder garantierte Werbewirkung.",
+    "marketingDashboardIntro": "Entdecken Sie ein beispielhaftes Kampagnen-Dashboard mit interaktiven Leistungskennzahlen. Tatsächliche Ergebnisse hängen von Kampagne, Markt, Zielgruppe, Angebot und Budget ab.",
   },
   "es": {
     "language": "Idioma",
@@ -11572,6 +11576,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "marketingExampleClicks": "Clics mensuales de ejemplo",
     "marketingIllustrativeCpc": "Coste ilustrativo por clic",
     "marketingCpcDisclaimer": "Calculado como presupuesto dividido por clics de ejemplo. Es un escenario matemático, no una previsión ni un resultado publicitario garantizado.",
+    "marketingDashboardIntro": "Explora un panel de campaña de ejemplo con indicadores de rendimiento interactivos. Los resultados reales dependen de la campaña, el mercado, la audiencia, la oferta y el presupuesto.",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
