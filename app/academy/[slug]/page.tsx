@@ -73,6 +73,7 @@ function formatDuration(minutes: number) {
 }
 
 function CourseDetailsContent() {
+  const { t, dir } = useLanguage();
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
 
