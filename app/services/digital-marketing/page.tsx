@@ -300,9 +300,7 @@ export default function DigitalMarketingPage() {
             <Link
               href="/services"
               className="transition duration-300 hover:text-sky-300"
-            >
-              Services
-            </Link>
+            >{t("serviceNavServices")}</Link>
 
             <a
               href="#creative"
