@@ -173,8 +173,8 @@ const techResources = [
    HELPERS
 ========================================================= */
 
-function formatDate(value: string | null, locale: string) {
-  if (!value) return "Not scheduled";
+function formatDate(value: string | null, locale: string, fallback: string) {
+  if (!value) return fallback;
 
   const date = new Date(value);
 
@@ -189,8 +189,8 @@ function formatDate(value: string | null, locale: string) {
   }).format(date);
 }
 
-function formatMoney(value: number | null, locale: string) {
-  if (value == null) return "Not specified";
+function formatMoney(value: number | null, locale: string, fallback: string) {
+  if (value == null) return fallback;
 
   return new Intl.NumberFormat(locale, {
     style: "currency",
@@ -1701,7 +1701,7 @@ export default function ClientPage() {
                     value={
                       loading
                         ? "..."
-                        : formatMoney(totalBudget, locale)
+                        : formatMoney(totalBudget, locale, t("clientNotSpecified"))
                     }
                     description={t("clientBudgetDesc")}
                     icon="database"
@@ -1934,7 +1934,7 @@ export default function ClientPage() {
                               </strong>
                               <span>
                                 {t("clientCreated")}{" "}
-                                {formatDate(project.created_at, locale)}
+                                {formatDate(project.created_at, locale, t("clientNotScheduled"))}
                               </span>
                             </div>
                           </div>
@@ -1945,11 +1945,11 @@ export default function ClientPage() {
                           />
 
                           <span className="table-muted">
-                            {formatDate(project.deadline, locale)}
+                            {formatDate(project.deadline, locale, t("clientNotScheduled"))}
                           </span>
 
                           <span className="table-money">
-                            {formatMoney(project.budget, locale)}
+                            {formatMoney(project.budget, locale, t("clientNotSpecified"))}
                           </span>
                         </div>
                       ))}
@@ -2012,7 +2012,7 @@ export default function ClientPage() {
 
                             <span>
                               {t("clientDue")}{" "}
-                              {formatDate(task.due_date, locale)}
+                              {formatDate(task.due_date, locale, t("clientNotScheduled"))}
                             </span>
                           </div>
 
@@ -2215,7 +2215,7 @@ export default function ClientPage() {
 
                 <AnalyticsCard
                   label={t("clientRecordedBudget")}
-                  value={formatMoney(totalBudget, locale)}
+                  value={formatMoney(totalBudget, locale, t("clientNotSpecified"))}
                   description={t("clientBudgetDesc")}
                   icon="database"
                   accent="amber"
@@ -2261,7 +2261,7 @@ export default function ClientPage() {
                           {t("clientDeadline")}
                         </span>
                         <strong>
-                          {formatDate(project.deadline, locale)}
+                          {formatDate(project.deadline, locale, t("clientNotScheduled"))}
                         </strong>
                       </div>
 
@@ -2274,7 +2274,7 @@ export default function ClientPage() {
                           {t("clientBudget")}
                         </span>
                         <strong>
-                          {formatMoney(project.budget, locale)}
+                          {formatMoney(project.budget, locale, t("clientNotSpecified"))}
                         </strong>
                       </div>
                     </div>
@@ -2282,7 +2282,7 @@ export default function ClientPage() {
                     <div className="project-card-footer">
                       <span>
                         {t("clientCreated")}{" "}
-                        {formatDate(project.created_at, locale)}
+                        {formatDate(project.created_at, locale, t("clientNotScheduled"))}
                       </span>
 
                       <span className="project-live-dot">
@@ -2441,7 +2441,7 @@ export default function ClientPage() {
                                 size={12}
                               />
                               Due:{" "}
-                              {formatDate(task.due_date, locale)}
+                              {formatDate(task.due_date, locale, t("clientNotScheduled"))}
                             </span>
 
                             <span>
@@ -2564,7 +2564,7 @@ export default function ClientPage() {
                 <article className="profile-info-panel">
                   <span>{t("clientSince")}</span>
                   <strong>
-                    {formatDate(client?.created_at ?? null, locale)}
+                    {formatDate(client?.created_at ?? null, locale, t("clientNotScheduled"))}
                   </strong>
                 </article>
 
@@ -2658,7 +2658,7 @@ export default function ClientPage() {
                         <StatusBadge value={item.status} label={statusLabel(item.status)} />
                       </div>
                       {item.message && <p className="mt-3 text-sm leading-6 text-slate-400">{item.message}</p>}
-                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[.07] pt-4 text-xs text-slate-500"><span>{t("clientSubmitted")} {formatDate(item.created_at, locale)}</span><span className="font-mono">REQ-{item.id.slice(0, 8).toUpperCase()}</span></div>
+                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[.07] pt-4 text-xs text-slate-500"><span>{t("clientSubmitted")} {formatDate(item.created_at, locale, t("clientNotScheduled"))}</span><span className="font-mono">REQ-{item.id.slice(0, 8).toUpperCase()}</span></div>
                     </article>
                   ))}
                 </div>
