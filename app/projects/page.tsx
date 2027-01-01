@@ -449,14 +449,14 @@ function ServiceVisual({
         </div>
 
         <div className="security-lines">
-          <span>THREAT MONITORING</span>
-          <span>ACCESS CONTROL</span>
-          <span>RISK ANALYSIS</span>
+          <span>{t("projectVisualThreat")}</span>
+          <span>{t("projectVisualAccess")}</span>
+          <span>{t("projectVisualRisk")}</span>
         </div>
 
         <div className="visual-label">
           <span>02</span>
-          SECURITY OPERATIONS
+          {t("projectVisualSecurity")}
         </div>
       </div>
     );
@@ -468,7 +468,7 @@ function ServiceVisual({
         <div className="network-status">
           <span>
             <i />
-            NETWORK ONLINE
+            {t("projectVisualNetwork")}
           </span>
           <b>99.98%</b>
         </div>
@@ -511,7 +511,7 @@ function ServiceVisual({
 
         <div className="visual-label">
           <span>03</span>
-          CONNECTED INFRASTRUCTURE
+          {t("projectVisualInfrastructure")}
         </div>
       </div>
     );
@@ -521,7 +521,7 @@ function ServiceVisual({
     return (
       <div className="project-visual chart-visual">
         <div className="chart-header">
-          <span>BUSINESS PERFORMANCE</span>
+          <span>{t("projectVisualBusiness")}</span>
           <b>+24.8%</b>
         </div>
 
@@ -547,7 +547,7 @@ function ServiceVisual({
 
         <div className="visual-label">
           <span>04</span>
-          BUSINESS INTELLIGENCE
+          {t("projectVisualIntelligence")}
         </div>
       </div>
     );
@@ -557,7 +557,7 @@ function ServiceVisual({
     return (
       <div className="project-visual growth-visual">
         <div className="growth-header">
-          <span>DIGITAL GROWTH</span>
+          <span>{t("projectVisualDigital")}</span>
           <b>LIVE</b>
         </div>
 
@@ -583,22 +583,22 @@ function ServiceVisual({
 
         <div className="growth-stats">
           <span>
-            <b>REACH</b>
+            <b>{t("projectVisualReach")}</b>
             <strong>+38%</strong>
           </span>
           <span>
-            <b>ENGAGEMENT</b>
+            <b>{t("projectVisualEngagement")}</b>
             <strong>+21%</strong>
           </span>
           <span>
-            <b>CONVERSION</b>
+            <b>{t("projectVisualConversion")}</b>
             <strong>+16%</strong>
           </span>
         </div>
 
         <div className="visual-label">
           <span>05</span>
-          DIGITAL GROWTH ENGINE
+          {t("projectVisualEngine")}
         </div>
       </div>
     );
@@ -2207,7 +2207,7 @@ export default function ProjectsPage() {
                       <Link
                         href={`#project-${project.number}`}
                         aria-label={`Open ${t(`projectTitle${projects.indexOf(project) + 1}`)} service details`}
-                        title={`Open ${project.title} service details`}
+                        title={`Open ${t(`projectTitle${projects.indexOf(project) + 1}`)} service details`}
                         className={`service-icon ${project.accent}`}
                       >
                         <ServiceIcon icon={project.icon} />
@@ -2219,11 +2219,11 @@ export default function ProjectsPage() {
                     </div>
 
                     <p className="font-mono text-[8px] uppercase tracking-[.13em] text-[#50677f]">
-                      {project.category}
+                      {t(`projectCategory${projects.indexOf(project) + 1}`)}
                     </p>
 
                     <h3 className="mt-2 text-xl font-semibold leading-tight tracking-tight text-[#edf6ff]">
-                      {project.title}
+                      {t(`projectTitle${projects.indexOf(project) + 1}`)}
                     </h3>
                   </div>
                 </div>
@@ -2250,7 +2250,7 @@ export default function ProjectsPage() {
                       <span className="font-mono text-[8px] text-[#45a5ff]">
                         DETAILS
                       </span>
-                      View service details
+                      {t("projectViewDetails")}
                     </span>
 
                     <span className="details-arrow text-[#45a5ff]">
@@ -2428,8 +2428,8 @@ export default function ProjectsPage() {
                     </div>
                     <div className="p-6">
                       <div className="font-mono text-[9px] uppercase tracking-[.16em] text-blue-300/75">{project.portfolio_category || "VEXORA PROJECT"}</div>
-                      <h3 className="mt-3 text-xl font-semibold leading-snug text-white">{project.title}</h3>
-                      <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-400">{project.description || "Project details will be shared soon."}</p>
+                      <h3 className="mt-3 text-xl font-semibold leading-snug text-white">{t(`projectTitle${projects.indexOf(project) + 1}`)}</h3>
+                      <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-400">{project.description || t("projectFallback")}</p>
                       <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4 text-xs text-slate-500">
                         <span>{project.deadline ? `Target: ${project.deadline}` : "VEXORA selected work"}</span>
                         <span className="inline-flex items-center gap-2 font-semibold text-blue-200 transition group-hover:gap-3">{t("projectsOverview")} <ArrowUpRight /></span>
