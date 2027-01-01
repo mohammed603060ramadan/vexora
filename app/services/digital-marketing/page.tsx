@@ -197,26 +197,26 @@ export default function DigitalMarketingPage() {
     ROAS: {
       value: 3.8,
       suffix: "x",
-      label: "Return on Ad Spend",
-      note: "Illustrative return multiple",
+      label: t("marketingMetricRoasLabel"),
+      note: t("marketingMetricRoasNote"),
     },
     CTR: {
       value: 2.9,
       suffix: "%",
-      label: "Click-Through Rate",
-      note: "Illustrative click rate",
+      label: t("marketingMetricCtrLabel"),
+      note: t("marketingMetricCtrNote"),
     },
     CPC: {
       value: 0.42,
       suffix: "$",
-      label: "Cost Per Click",
-      note: "{t("marketingIllustrativeCpc")}",
+      label: t("marketingMetricCpcLabel"),
+      note: t("marketingMetricCpcNote"),
     },
     Leads: {
       value: 186,
       suffix: "",
-      label: "Conversions",
-      note: "Illustrative conversion count",
+      label: t("marketingMetricLeadsLabel"),
+      note: t("marketingMetricLeadsNote"),
     },
   };
 
@@ -586,7 +586,7 @@ export default function DigitalMarketingPage() {
                   color: "text-indigo-300",
                 },
                 {
-                  name: "Conversions",
+                  name: "Leads",
                   value: 186,
                   suffix: "",
                   icon: "✦",
@@ -605,7 +605,7 @@ export default function DigitalMarketingPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-gray-400">
-                      {metric.name}
+                      {metric.name === "Leads" ? t("marketingMetricLeadsLabel") : metric.name}
                     </span>
 
                     <span className={`text-lg ${metric.color}`}>
@@ -910,18 +910,23 @@ export default function DigitalMarketingPage() {
           </div>
 
           <div className="mb-7 flex flex-wrap gap-2">
-            {[t("marketingFilterAll"), t("marketingFilterDesign"), t("marketingFilterVideo"), t("marketingFilterPhoto")].map((filter) => (
+            {[
+              { value: "All", label: t("marketingFilterAll") },
+              { value: "Design", label: t("marketingFilterDesign") },
+              { value: "Video", label: t("marketingFilterVideo") },
+              { value: "Photography", label: t("marketingFilterPhoto") },
+            ].map((filter) => (
               <button
-                key={filter}
+                key={filter.value}
                 type="button"
-                onClick={() => setActiveFilter(filter)}
+                onClick={() => setActiveFilter(filter.value)}
                 className={`marketing-filter rounded-full border px-4 py-2 text-xs ${
-                  activeFilter === filter
+                  activeFilter === filter.value
                     ? "marketing-filter-active border-sky-300/40 bg-sky-300/10 text-sky-200"
                     : "border-white/10 text-gray-400"
                 }`}
               >
-                {filter}
+                {filter.label}
               </button>
             ))}
           </div>
@@ -963,7 +968,7 @@ export default function DigitalMarketingPage() {
                   </p>
 
                   <div className="mt-5 flex items-center gap-2 text-xs font-medium text-white/80 transition group-hover:text-sky-200">
-                    Explore creative direction
+                    {t("marketingExploreCreativeDirection")}
                     <span className="transition-transform group-hover:translate-x-1">
                       →
                     </span>
