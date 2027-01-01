@@ -55,28 +55,28 @@ const services = [
     number: "01",
     titleKey: "dataServiceTitle1",
     descriptionKey: "dataServiceDesc1",
-    tags: ["KPIs", "Dashboards", "Reporting"],
+    tags: [t("dataServiceTag1a"), t("dataServiceTag1b"), t("dataServiceTag1c")],
     icon: "◫",
   },
   {
     number: "02",
     titleKey: "dataServiceTitle2",
     descriptionKey: "dataServiceDesc2",
-    tags: ["Data Cleaning", "Exploration", "Insights"],
+    tags: [t("dataServiceTag2a"), t("dataServiceTag2b"), t("dataServiceTag2c")],
     icon: "⌁",
   },
   {
     number: "03",
     titleKey: "dataServiceTitle3",
     descriptionKey: "dataServiceDesc3",
-    tags: ["Charts", "Visual Reports", "Analytics"],
+    tags: [t("dataServiceTag3a"), t("dataServiceTag3b"), t("dataServiceTag3c")],
     icon: "▥",
   },
   {
     number: "04",
     titleKey: "dataServiceTitle4",
     descriptionKey: "dataServiceDesc4",
-    tags: ["Data Quality", "Organization", "Integration"],
+    tags: [t("dataServiceTag4a"), t("dataServiceTag4b"), t("dataServiceTag4c")],
     icon: "⌘",
   },
 ];
@@ -126,7 +126,7 @@ const telemetry = [
 ];
 
 export default function DataAnalyticsPage() {
-  const { t, dir } = useLanguage();
+  const { t, dir, locale } = useLanguage();
   const [activeTab, setActiveTab] = useState("Overview");
 
   return (
