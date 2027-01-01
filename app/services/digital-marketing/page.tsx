@@ -12,7 +12,7 @@ const services = [
     titleKey: "marketingServiceTitle1",
     subtitleKey: "marketingServiceSubtitle1",
     descriptionKey: "marketingServiceDescription1",
-    tags: ["Campaign Strategy", "A/B Testing", "ROAS"],
+    tagKeys: ["marketingTag1a", "marketingTag1b", "marketingTag1c"],
   },
   {
     number: "02",
@@ -20,7 +20,7 @@ const services = [
     titleKey: "marketingServiceTitle2",
     subtitleKey: "marketingServiceSubtitle2",
     descriptionKey: "marketingServiceDescription2",
-    tags: ["Branding", "Ad Creatives", "Social Design"],
+    tagKeys: ["marketingTag2a", "marketingTag2b", "marketingTag2c"],
   },
   {
     number: "03",
@@ -28,7 +28,7 @@ const services = [
     titleKey: "marketingServiceTitle3",
     subtitleKey: "marketingServiceSubtitle3",
     descriptionKey: "marketingServiceDescription3",
-    tags: ["Reels", "Video Ads", "Motion Design"],
+    tagKeys: ["marketingTag3a", "marketingTag3b", "marketingTag3c"],
   },
   {
     number: "04",
@@ -36,7 +36,7 @@ const services = [
     titleKey: "marketingServiceTitle4",
     subtitleKey: "marketingServiceSubtitle4",
     descriptionKey: "marketingServiceDescription4",
-    tags: ["Product Shoots", "Studio", "Campaigns"],
+    tagKeys: ["marketingTag4a", "marketingTag4b", "marketingTag4c"],
   },
   {
     number: "05",
@@ -44,7 +44,7 @@ const services = [
     titleKey: "marketingServiceTitle5",
     subtitleKey: "marketingServiceSubtitle5",
     descriptionKey: "marketingServiceDescription5",
-    tags: ["Content Calendar", "Community", "Insights"],
+    tagKeys: ["marketingTag5a", "marketingTag5b", "marketingTag5c"],
   },
   {
     number: "06",
@@ -52,7 +52,7 @@ const services = [
     titleKey: "marketingServiceTitle6",
     subtitleKey: "marketingServiceSubtitle6",
     descriptionKey: "marketingServiceDescription6",
-    tags: ["Copywriting", "Scripts", "Storytelling"],
+    tagKeys: ["marketingTag6a", "marketingTag6b", "marketingTag6c"],
   },
   {
     number: "07",
@@ -60,7 +60,7 @@ const services = [
     titleKey: "marketingServiceTitle7",
     subtitleKey: "marketingServiceSubtitle7",
     descriptionKey: "marketingServiceDescription7",
-    tags: ["Keyword Research", "On-page SEO", "Content"],
+    tagKeys: ["marketingTag7a", "marketingTag7b", "marketingTag7c"],
   },
   {
     number: "08",
@@ -68,7 +68,7 @@ const services = [
     titleKey: "marketingServiceTitle8",
     subtitleKey: "marketingServiceSubtitle8",
     descriptionKey: "marketingServiceDescription8",
-    tags: ["Newsletters", "Automation Strategy", "Retention"],
+    tagKeys: ["marketingTag8a", "marketingTag8b", "marketingTag8c"],
   },
   {
     number: "09",
@@ -76,39 +76,39 @@ const services = [
     titleKey: "marketingServiceTitle9",
     subtitleKey: "marketingServiceSubtitle9",
     descriptionKey: "marketingServiceDescription9",
-    tags: ["KPIs", "Attribution", "Reporting"],
+    tagKeys: ["marketingTag9a", "marketingTag9b", "marketingTag9c"],
   },
 ];
 
 const creativeWork = [
   {
     category: "Design",
-    title: "Brand Identity",
-    subtitle: "Visual direction & brand systems",
+    titleKey: "marketingCreativeTitle1",
+    subtitleKey: "marketingCreativeSubtitle1",
     image:
       "https://images.unsplash.com/photo-1634942536790-2534dbd3d5b3?auto=format&fit=crop&w=900&q=85",
     className: "md:col-span-2",
   },
   {
     category: "Video",
-    title: "Video Production",
-    subtitle: "Cinematic storytelling",
+    titleKey: "marketingCreativeTitle2",
+    subtitleKey: "marketingCreativeSubtitle2",
     image:
       "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85",
     className: "",
   },
   {
     category: "Photography",
-    title: "Creative Photography",
-    subtitle: "Visuals made to stand out",
+    titleKey: "marketingCreativeTitle3",
+    subtitleKey: "marketingCreativeSubtitle3",
     image:
       "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=900&q=85",
     className: "",
   },
   {
     category: "Design",
-    title: "Digital Campaigns",
-    subtitle: "Creative concepts & advertising",
+    titleKey: "marketingCreativeTitle4",
+    subtitleKey: "marketingCreativeSubtitle4",
     image:
       "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=85",
     className: "md:col-span-2",
@@ -174,7 +174,7 @@ function AnimatedNumber({
 
   return (
     <>
-      {count.toLocaleString("en-US", {
+      {count.toLocaleString(locale, {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals,
       })}
@@ -855,9 +855,9 @@ export default function DigitalMarketingPage() {
                 </p>
 
                 <div className="relative mt-5 flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
+                  {service.tagKeys.map((tagKey) => (
                     <span
-                      key={tag}
+                      key={tagKey}
                       className="rounded-full border border-white/[0.08] bg-white/[0.015] px-2.5 py-1.5 text-[10px] text-gray-400 transition duration-300 group-hover:border-sky-300/20 group-hover:text-sky-200"
                     >
                       {tag}
@@ -934,7 +934,7 @@ export default function DigitalMarketingPage() {
           <div className="grid gap-5 md:grid-cols-3">
             {filteredWork.map((work) => (
               <article
-                key={work.title}
+                key={t(work.titleKey)}
                 className={`marketing-gallery-card group relative min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#101827] sm:min-h-[360px] ${work.className}`}
               >
                 <div
@@ -956,7 +956,7 @@ export default function DigitalMarketingPage() {
 
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
                   <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-sky-200 backdrop-blur">
-                    {work.category}
+                    {t(work.category === "Design" ? "marketingFilterDesign" : work.category === "Video" ? "marketingFilterVideo" : "marketingFilterPhoto")}
                   </span>
 
                   <h3 className="mt-4 text-xl font-semibold sm:text-2xl">
@@ -964,7 +964,7 @@ export default function DigitalMarketingPage() {
                   </h3>
 
                   <p className="mt-2 text-sm text-gray-300">
-                    {work.subtitle}
+                    {t(work.subtitleKey)}
                   </p>
 
                   <div className="mt-5 flex items-center gap-2 text-xs font-medium text-white/80 transition group-hover:text-sky-200">
