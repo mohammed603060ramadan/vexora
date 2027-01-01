@@ -29,7 +29,7 @@ export default async function NewsIndexPage() {
         </header>
         <section className="py-16 sm:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-300"><TranslatedText k="news" /></p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl"><TranslatedText k="news" /></h1>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl"><TranslatedText k="newsPageEyebrow" /></h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400"><TranslatedText k="newsPageIntro" /></p>
         </section>
         {data.length === 0 ? (
