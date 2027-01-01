@@ -437,6 +437,65 @@ export default function AdminSettingsPage() {
     setNotice("Form values reset to defaults. Save settings to persist the reset.");
   }
 
+
+  const moduleName = (module: ModuleItem) => {
+    const keys: Record<string, string> = {
+      dashboard: "settingsModuleDashboard",
+      projects: "adminDashProjects",
+      tasks: "adminDashTasks",
+      clients: "adminDashClients",
+      services: "adminDashServices",
+      inquiries: "adminDashInquiries",
+      messages: "adminDashMessages",
+      users: "adminDashUsers",
+      team: "adminDashTeam",
+      contracts: "adminDashContracts",
+      reports: "adminDashAnalytics",
+      news: "adminDashNews",
+      events: "adminDashEvents",
+      academy: "adminDashAcademy",
+    };
+    return keys[module.id] ? t(keys[module.id]) : module.name;
+  };
+  const moduleDescription = (module: ModuleItem) => {
+    const keys: Record<string, string> = {
+      dashboard: "settingsModuleDashboardDesc",
+      projects: "adminDashProjectsDesc",
+      tasks: "adminDashTasksDesc",
+      clients: "adminDashClientsDesc",
+      services: "adminDashServicesDesc",
+      inquiries: "adminDashInquiriesDesc",
+      messages: "adminDashMessagesDesc",
+      users: "adminDashUsersDesc",
+      team: "adminDashTeamDesc",
+      contracts: "adminDashContractsDesc",
+      reports: "adminDashAnalyticsDesc",
+      news: "adminDashNewsDesc",
+      events: "adminDashEventsDesc",
+      academy: "adminDashAcademyDesc",
+    };
+    return keys[module.id] ? t(keys[module.id]) : module.description;
+  };
+  const categoryKeys: Record<string, string> = {
+    Core: "settingsCategoryCore", Operations: "settingsCategoryOperations",
+    Business: "settingsCategoryBusiness", Communication: "settingsCategoryCommunication",
+    Security: "settingsCategorySecurity", People: "settingsCategoryPeople",
+    Analytics: "settingsCategoryAnalytics", Content: "settingsCategoryContent",
+    Custom: "settingsCategoryCustom",
+  };
+  const preferenceText = (item: ToggleItem) => {
+    const keys: Record<string, [string, string]> = {
+      emailAlerts: ["settingsToggleEmailTitle", "settingsToggleEmailDesc"],
+      newInquiry: ["settingsToggleInquiryTitle", "settingsToggleInquiryDesc"],
+      projectAlerts: ["settingsToggleProjectsTitle", "settingsToggleProjectsDesc"],
+      securityAlerts: ["settingsToggleSecurityTitle", "settingsToggleSecurityDesc"],
+      weeklyReports: ["settingsToggleWeeklyTitle", "settingsToggleWeeklyDesc"],
+      marketingEmails: ["settingsToggleMarketingTitle", "settingsToggleMarketingDesc"],
+    };
+    const pair = keys[item.id];
+    return pair ? { title: t(pair[0]), description: t(pair[1]) } : { title: item.title, description: item.description };
+  };
+
   const currentTab = tabs.find((tab) => tab.id === activeTab);
 
   return (
@@ -499,10 +558,10 @@ export default function AdminSettingsPage() {
 
         <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           {[
-            { label: "Configured modules", value: modules.length, note: "Core and custom entries", icon: "▦" },
-            { label: "Enabled modules", value: enabledModules, note: "Enabled in this preview", icon: "◉" },
-            { label: "Preferences enabled", value: preferences.filter((item) => item.enabled).length, note: "Notification preferences", icon: "♧" },
-            { label: "Integration switches", value: Object.values(integrations).filter(Boolean).length, note: "Not a connection health check", icon: "⛓" },
+            { label: t("settingsConfiguredModules"), value: modules.length, note: t("settingsCoreCustomEntries"), icon: "▦" },
+            { label: t("settingsEnabledModules"), value: enabledModules, note: t("settingsEnabledPreview"), icon: "◉" },
+            { label: t("settingsPreferencesEnabled"), value: preferences.filter((item) => item.enabled).length, note: t("settingsNotificationPreferences"), icon: "♧" },
+            { label: t("settingsIntegrationSwitches"), value: Object.values(integrations).filter(Boolean).length, note: t("settingsNotConnectionHealth"), icon: "⛓" },
           ].map((item) => (
             <article key={item.label} className="rounded-2xl border border-white/[0.08] bg-[#0c111b] p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
@@ -534,7 +593,7 @@ export default function AdminSettingsPage() {
             ))}
             <div className="mt-3 rounded-xl border border-amber-300/10 bg-amber-300/[0.035] p-3">
               <p className="text-xs font-medium text-emerald-200">{t("settingsSharedConfiguration")}</p>
-              <p className="mt-1 text-[11px] leading-5 text-slate-400">{loadingSettings ? "Loading saved settings..." : settingsLoadError ? "Unable to load saved settings. Check the message above." : "Connected to the shared settings database."}</p>
+              <p className="mt-1 text-[11px] leading-5 text-slate-400">{loadingSettings ? t("settingsLiveSavedSettings") : settingsLoadError ? t("settingsUnableLoadSettings") : t("settingsConnectedDatabase")}</p>
             </div>
           </aside>
 
@@ -666,7 +725,7 @@ export default function AdminSettingsPage() {
                     <p className="text-xs uppercase tracking-[0.18em] text-slate-500">{t("brandPreview")}</p>
                     <div className="mt-5 flex flex-wrap items-center gap-4">
                       <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 text-2xl font-bold" style={{ backgroundColor: `${branding.primary}20`, color: branding.secondary }}>V</div>
-                      <div><p className="text-xl font-semibold">{company.name || "Your company"}</p><p className="mt-1 text-xs text-slate-500">Technology · Innovation · Security</p></div>
+                      <div><p className="text-xl font-semibold">{company.name || "Your company"}</p><p className="mt-1 text-xs text-slate-500">{t("settingsTechnologyTagline")}</p></div>
                     </div>
                     <div className="mt-5 flex flex-wrap gap-2">
                       {[branding.primary, branding.secondary, branding.accent].map((color, index) => (
@@ -677,7 +736,7 @@ export default function AdminSettingsPage() {
                       ))}
                     </div>
                     <div className="mt-5 rounded-xl p-4" style={{ background: `linear-gradient(120deg, ${/^#[0-9a-fA-F]{6}$/.test(branding.primary) ? branding.primary : "#1687ff"}25, #0c111b)` }}>
-                      <p className="text-sm font-medium">Technology that moves your business forward.</p>
+                      <p className="text-sm font-medium">{t("settingsBrandTagline")}</p>
                       <button type="button" className="mt-3 rounded-lg px-4 py-2 text-xs font-semibold text-white" style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(branding.primary) ? branding.primary : "#1687ff" }}>{t("primaryButtonPreview")}</button>
                     </div>
                   </div>
@@ -695,7 +754,7 @@ export default function AdminSettingsPage() {
                   {showModuleForm && (
                     <form onSubmit={addModule} className="grid gap-3 rounded-xl border border-blue-400/20 bg-blue-400/[0.035] p-4 sm:grid-cols-[1fr_180px_auto] sm:items-end">
                       <Field label={t("settingsModuleName")} value={newModuleName} onChange={setNewModuleName} placeholder={t("moduleNameExample")} />
-                      <label className="block text-sm text-slate-300">Category
+                      <label className="block text-sm text-slate-300">{t("settingsCategoryLabel")}
                         <select value={newModuleCategory} onChange={(event) => setNewModuleCategory(event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
                           {["Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((category) => <option key={category} value={category}>{category}</option>)}
                         </select>
@@ -714,12 +773,12 @@ export default function AdminSettingsPage() {
                       <article key={module.id} className="flex flex-col gap-3 rounded-xl border border-white/[0.07] bg-[#080c14] p-4 sm:flex-row sm:items-center">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/15 bg-blue-400/[0.06] text-lg text-blue-300">▦</div>
                         <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-slate-200">{module.name}</h3><span className="rounded-md border border-white/10 px-2 py-0.5 text-[10px] text-slate-500">{module.category}</span></div>
-                          <p className="mt-1 text-xs leading-5 text-slate-500">{module.description}</p>
-                          <p className="mt-1 text-[10px] text-slate-600">{module.enabled ? "Enabled" : "Disabled"} · {module.id}</p>
+                          <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-slate-200">{module.name}</h3><span className="rounded-md border border-white/10 px-2 py-0.5 text-[10px] text-slate-500">{categoryKeys[module.category] ? t(categoryKeys[module.category]) : module.category}</span></div>
+                          <p className="mt-1 text-xs leading-5 text-slate-500">{moduleDescription(module)}</p>
+                          <p className="mt-1 text-[10px] text-slate-600">{module.enabled ? t("settingsEnabled") : t("settingsDisabled")} · {module.id}</p>
                         </div>
                         <div className="flex items-center justify-between gap-3 sm:justify-end">
-                          <Toggle checked={module.enabled} onChange={(value) => toggleModule(module.id, value)} label={`Enable ${module.name}`} />
+                          <Toggle checked={module.enabled} onChange={(value) => toggleModule(module.id, value)} label={`${t("settingsEnableModule")} ${moduleName(module)}`} />
                           <button type="button" onClick={() => deleteModule(module)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400 transition hover:border-rose-400/30 hover:text-rose-300">{t("remove")}</button>
                         </div>
                       </article>
@@ -759,7 +818,7 @@ export default function AdminSettingsPage() {
 
             {activeTab === "notifications" && (
               <Panel title={t("settingsNotificationPreferences")} description={t("settingsNotificationPreferencesDesc")}>
-                {preferences.map((item) => <PreferenceRow key={item.id} title={item.title} description={item.description} checked={item.enabled} onChange={(value) => togglePreference(item.id, value)} />)}
+                {preferences.map((item) => <PreferenceRow key={item.id} title={preferenceText(item).title} description={preferenceText(item).description} checked={item.enabled} onChange={(value) => togglePreference(item.id, value)} />)}
                 <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4">
                   <p className="text-sm font-medium text-slate-200">{t("settingsDeliveryConfiguration")}</p>
                   <p className="mt-1 text-xs leading-5 text-slate-500">{t("settingsDeliveryNotice")}</p>
