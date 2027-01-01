@@ -654,6 +654,7 @@ export default function ClientPage() {
   const [requestsError, setRequestsError] = useState("");
 
   const [activeView, setActiveView] = useState<View>("overview");
+  const activeNavItem = navItems.find((item) => item.id === activeView);
 
   const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -1436,9 +1437,7 @@ export default function ClientPage() {
             <p className="topbar-path">
               VEXORA / {t("clientClient")} /{" "}
               <span>
-                {navItems.find(
-                  (item) => item.id === activeView
-                 ) ? navLabel(navItems.find((item) => item.id === activeView)!).toUpperCase() : ""}
+                {activeNavItem ? navLabel(activeNavItem).toUpperCase() : ""}
               </span>
             </p>
 
@@ -1446,7 +1445,7 @@ export default function ClientPage() {
               <h1>
                 {activeView === "overview"
                   ? t("clientCommandCenter")
-                  : navItems.find((item) => item.id === activeView) ? navLabel(navItems.find((item) => item.id === activeView)!) : ""}
+                  : activeNavItem ? navLabel(activeNavItem) : ""}
               </h1>
 
               <span className="topbar-live">
