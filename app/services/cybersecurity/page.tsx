@@ -409,9 +409,7 @@ export default function CybersecurityPage() {
             <Link
               href="/"
               className="transition duration-300 hover:text-white"
-            >
-              Home
-            </Link>
+            >{t("serviceNavHome")}</Link>
 
             <Link
               href="/services"
@@ -424,16 +422,12 @@ export default function CybersecurityPage() {
             <Link
               href="/about"
               className="transition duration-300 hover:text-white"
-            >
-              About
-            </Link>
+            >{t("serviceNavAbout")}</Link>
 
             <Link
               href="/contact"
               className="rounded-full border border-white/10 px-4 py-2 transition duration-300 hover:border-cyan-300/40 hover:bg-cyan-300/5 hover:text-cyan-300"
-            >
-              Contact
-            </Link>
+            >{t("serviceNavContact")}</Link>
           </nav>
         </div>
       </header>
@@ -451,9 +445,7 @@ export default function CybersecurityPage() {
             >
               <span className="transition-transform duration-300 group-hover:-translate-x-1">
                 ←
-              </span>
-              Back to Services
-            </Link>
+              </span>{t("serviceBackToServices")}</Link>
 
             <div className="mt-9 flex items-center gap-3">
               <span className="h-px w-10 bg-cyan-300 shadow-[0_0_8px_#67e8f9]" />
