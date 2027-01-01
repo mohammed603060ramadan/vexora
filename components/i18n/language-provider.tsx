@@ -1807,6 +1807,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "workspaceSubtitle3": "نبني بنية موثوقة تحافظ على اتصال الفرق والأنظمة",
     "workspaceSubtitle4": "نحوّل البيانات إلى رؤى تدعم القرارات",
     "workspaceSubtitle5": "نصمم حملات رقمية للوصول إلى الجمهور المناسب",
+    "homeExploreService": "استكشف الخدمة",
   },
   "en": {
     "language": "Language",
@@ -3611,6 +3612,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "workspaceSubtitle3": "We build reliable foundations that keep teams and systems connected",
     "workspaceSubtitle4": "We turn data into insights that support decisions",
     "workspaceSubtitle5": "We design digital campaigns that reach the right audience",
+    "homeExploreService": "Explore service",
   },
   "fr": {
     "language": "Langue",
@@ -5415,6 +5417,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "workspaceSubtitle3": "Nous créons des bases fiables pour connecter équipes et systèmes",
     "workspaceSubtitle4": "Nous transformons les données en informations utiles à la décision",
     "workspaceSubtitle5": "Nous concevons des campagnes numériques pour toucher le bon public",
+    "homeExploreService": "Découvrir le service",
   },
   "de": {
     "language": "Sprache",
@@ -7219,6 +7222,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "workspaceSubtitle3": "Wir schaffen zuverlässige Grundlagen für vernetzte Teams und Systeme",
     "workspaceSubtitle4": "Wir verwandeln Daten in entscheidungsrelevante Erkenntnisse",
     "workspaceSubtitle5": "Wir entwickeln digitale Kampagnen für die passende Zielgruppe",
+    "homeExploreService": "Leistung entdecken",
   },
   "es": {
     "language": "Idioma",
@@ -9007,6 +9011,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "workspaceSubtitle3": "Creamos bases fiables que conectan equipos y sistemas",
     "workspaceSubtitle4": "Convertimos datos en información útil para decidir",
     "workspaceSubtitle5": "Diseñamos campañas digitales para llegar al público adecuado",
+    "homeExploreService": "Explorar servicio",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
