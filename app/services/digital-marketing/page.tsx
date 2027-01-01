@@ -306,7 +306,7 @@ export default function DigitalMarketingPage() {
               href="#creative"
               className="transition duration-300 hover:text-sky-300"
             >
-              Creative Studio
+              {t("marketingCreativeStudio")}
             </a>
 
             <a
@@ -338,20 +338,15 @@ export default function DigitalMarketingPage() {
               <span className="absolute h-full w-full animate-ping rounded-full bg-sky-300 opacity-60" />
               <span className="relative h-2 w-2 rounded-full bg-sky-300 shadow-[0_0_12px_rgba(125,211,252,0.9)]" />
             </span>
-            Digital Marketing & Creative Studio
+            {t("marketingHeroEyebrow")}
           </div>
 
           <h1 className="max-w-2xl text-4xl font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl lg:text-[4.35rem]">
-            Creativity that
-            <span className="marketing-gradient-text mt-3 block pb-2">
-              moves numbers.
-            </span>
+            {t("marketingHeroTitle")}
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-8 text-gray-400 sm:text-lg">
-            Performance marketing, powerful creative, and data-driven
-            strategy. We help businesses build a stronger digital presence
-            and make every campaign more purposeful.
+            {t("marketingHeroIntro")}
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -359,7 +354,7 @@ export default function DigitalMarketingPage() {
               href="/contact"
               className="marketing-primary-button group inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-semibold text-white"
             >
-              <span className="relative z-10">Build Your Campaign</span>
+              <span className="relative z-10">{t("marketingBuildCampaign")}</span>
               <span className="relative z-10 transition-transform group-hover:translate-x-1">
                 →
               </span>
@@ -369,7 +364,7 @@ export default function DigitalMarketingPage() {
               href="#creative"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.015] px-6 py-3.5 text-sm text-gray-300 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-sky-300/40 hover:bg-white/[0.04] hover:text-white"
             >
-              Explore Our Capabilities ↓
+              {t("marketingExploreCapabilities")}
             </a>
           </div>
 
@@ -814,18 +809,15 @@ export default function DigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-14">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-              Our Capabilities
+              {t("marketingCapabilities")}
             </p>
 
             <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
-              Everything your brand needs
-              <span className="text-gray-500"> to grow digitally.</span>
+              {t("marketingCapabilitiesTitle")}
             </h2>
 
             <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-400">
-              From campaign planning and paid advertising to content
-              production, creative design, and analytics, our services cover
-              the core building blocks of digital growth.
+              {t("marketingCapabilitiesIntro")}
             </p>
           </div>
 
@@ -903,14 +895,11 @@ export default function DigitalMarketingPage() {
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Ideas made
-                <span className="text-gray-500"> visual.</span>
+                {t("marketingCreativeTitle")}
               </h2>
 
               <p className="mt-4 max-w-xl text-sm leading-7 text-gray-400">
-                Explore visual directions across design, video, and
-                photography. The gallery below uses illustrative reference
-                imagery, not a claim of completed VEXORA client projects.
+                {t("marketingCreativeIntro")}
               </p>
             </div>
 
@@ -918,7 +907,7 @@ export default function DigitalMarketingPage() {
               href="/contact"
               className="group inline-flex items-center gap-2 text-sm font-medium text-sky-200 transition hover:text-white"
             >
-              Request Creative Work
+              {t("marketingRequestCreative")}
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 ↗
               </span>
@@ -926,7 +915,7 @@ export default function DigitalMarketingPage() {
           </div>
 
           <div className="mb-7 flex flex-wrap gap-2">
-            {["All", "Design", "Video", "Photography"].map((filter) => (
+            {[t("marketingFilterAll"), t("marketingFilterDesign"), t("marketingFilterVideo"), t("marketingFilterPhoto")].map((filter) => (
               <button
                 key={filter}
                 type="button"
