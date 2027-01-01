@@ -30,7 +30,7 @@ function dateLabel(value: string, locale: string) {
 }
 
 export default function PagesManagementPage() {
-  const { t, locale } = useLanguage();
+  const { t, locale, dir } = useLanguage();
   const [pages, setPages] = useState<SitePage[]>([]);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
