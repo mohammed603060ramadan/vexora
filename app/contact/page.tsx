@@ -524,8 +524,7 @@ export default function ContactPage() {
               </h3>
 
               <p className="mt-4 leading-7 text-gray-400">
-                Complete the form below. Your inquiry will be sent to our team
-                and saved for follow-up.
+                {t("contactFormIntro")}
               </p>
 
               <form
@@ -632,7 +631,7 @@ export default function ContactPage() {
                     }
                     className={inputClassName}
                   >
-                    <option value="">Select a service (optional)</option>
+                    <option value="">{t("contactServiceOptional")}</option>
                     <option value="Software Development">
                       Software Development
                     </option>
@@ -644,7 +643,7 @@ export default function ContactPage() {
                     <option value="Digital Marketing">
                       Digital Marketing
                     </option>
-                    <option value="Other">Other</option>
+                    <option value="Other">{t("contactOther")}</option>
                   </select>
                 </div>
 
