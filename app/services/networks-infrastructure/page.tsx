@@ -331,21 +331,19 @@ export default function NetworksInfrastructurePage() {
                   <span className="h-px w-10 bg-[#1687ff]" />
 
                   <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">
-                    NETWORKS &amp; INFRASTRUCTURE
+                    {t("networkHeroEyebrow")}
                   </p>
                 </div>
 
                 <h1 className="mt-6 max-w-5xl text-4xl font-bold leading-[1.04] tracking-[-0.05em] sm:text-6xl lg:text-[5.5rem]">
-                  Build a stronger
+                  {t("networkHeroTitle")}
                   <span className="block bg-gradient-to-r from-white via-[#c3e2ff] to-[#45a5ff] bg-clip-text text-transparent">
-                    foundation.
+                    
                   </span>
                 </h1>
 
                 <p className="mt-8 max-w-3xl text-base leading-8 text-white/50 sm:text-lg sm:leading-9">
-                  We help businesses plan, build, and improve reliable network
-                  and IT infrastructure that supports secure connectivity and
-                  efficient operations.
+                  {t("networkHeroIntro")}
                 </p>
 
                 <div className="mt-10 flex flex-wrap gap-4">
@@ -353,7 +351,7 @@ export default function NetworksInfrastructurePage() {
                     href="/contact"
                     className="network-primary-button inline-flex items-center rounded-full px-7 py-4 font-semibold"
                   >
-                    Discuss Your Infrastructure
+                    {t("networkDiscuss")}
                     <span className="ml-3" aria-hidden="true">
                       ↗
                     </span>
@@ -366,10 +364,10 @@ export default function NetworksInfrastructurePage() {
                 </div>
 
                 <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/[0.08] pt-7 text-[10px] tracking-[0.16em] text-white/30 sm:text-xs">
-                  <span>CONNECTIVITY</span>
-                  <span>INFRASTRUCTURE</span>
-                  <span>NETWORK SECURITY</span>
-                  <span>IT SOLUTIONS</span>
+                  <span>{t("networkPill1")}</span>
+                  <span>{t("networkPill2")}</span>
+                  <span>{t("networkPill3")}</span>
+                  <span>{t("networkPill4")}</span>
                 </div>
               </div>
 
@@ -393,14 +391,13 @@ export default function NetworksInfrastructurePage() {
                 </div>
 
                 <h2 className="mt-5 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
-                  Infrastructure that
-                  <span className="text-[#45a5ff]"> works for you.</span>
+                  {t("networkExpertiseTitle")}
+                  <span className="text-[#45a5ff]"></span>
                 </h2>
               </div>
 
               <p className="max-w-2xl text-sm leading-8 text-white/40 lg:justify-self-end">
-                From network planning to infrastructure optimization, we focus
-                on practical solutions aligned with your business requirements.
+                {t("networkExpertiseIntro")}
               </p>
             </div>
 
@@ -457,9 +454,9 @@ export default function NetworksInfrastructurePage() {
               </div>
 
               <h2 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
-                A clear path from
+                {t("networkProcessTitle")}
                 <span className="block text-white/45">
-                  planning to implementation.
+                  
                 </span>
               </h2>
             </div>
@@ -532,7 +529,7 @@ export default function NetworksInfrastructurePage() {
                   href="/contact"
                   className="network-primary-button inline-flex w-fit shrink-0 items-center gap-3 rounded-full px-7 py-4 font-semibold"
                 >
-                  Contact VEXORA
+                  {t("networkContact")}
                   <span aria-hidden="true">↗</span>
                 </Link>
               </div>
