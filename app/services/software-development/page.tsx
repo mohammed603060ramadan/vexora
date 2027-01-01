@@ -123,7 +123,7 @@ function TechBackground() {
   );
 }
 
-function CodeVisual() {
+function CodeVisual({ t }: { t: (key: string) => string }) {
   return (
     <div className="relative mx-auto w-full max-w-[620px]">
       <div className="software-visual-glow" />
@@ -140,7 +140,7 @@ function CodeVisual() {
             VEXORA / DEVELOPMENT
           </span>
 
-          <span className="text-[10px] text-[#45a5ff]">ONLINE</span>
+          <span className="text-[10px] text-[#45a5ff]">{t("softwareVisualOnline")}</span>
         </div>
 
         <div className="software-terminal-body">
@@ -163,7 +163,7 @@ function CodeVisual() {
           <div className="software-terminal-line">
             <span className="text-white/25">03</span>
             <span className="text-white/30">
-              // architecture designed for growth
+              {t("softwareVisualArchitecture")}
             </span>
           </div>
 
@@ -182,7 +182,7 @@ function CodeVisual() {
 
           <div className="software-progress">
             <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em]">
-              <span className="text-white/40">Build Progress</span>
+              <span className="text-white/40">{t("softwareVisualBuildProgress")}</span>
               <span className="text-[#45a5ff]">94%</span>
             </div>
 
@@ -199,7 +199,7 @@ function CodeVisual() {
           <p className="text-[9px] uppercase tracking-[0.18em] text-white/35">
             System
           </p>
-          <p className="mt-1 text-xs font-semibold text-white">Operational</p>
+          <p className="mt-1 text-xs font-semibold text-white">{t("softwareVisualOperational")}</p>
         </div>
       </div>
 
@@ -346,7 +346,7 @@ export default function SoftwareDevelopmentPage() {
               </div>
 
               <div className="relative">
-                <CodeVisual />
+                <CodeVisual t={t} />
               </div>
             </div>
           </div>
