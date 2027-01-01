@@ -184,6 +184,7 @@ function AnimatedNumber({
 }
 
 export default function DigitalMarketingPage() {
+  const { t, dir } = useLanguage();
   const [activeMetric, setActiveMetric] = useState("ROAS");
   const [activeFilter, setActiveFilter] = useState("All");
   const [budget, setBudget] = useState(1000);
