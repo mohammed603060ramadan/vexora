@@ -196,7 +196,7 @@ function CyberVisual({ t }: { t: (key: string) => string }) {
           <p className="font-mono text-[7px] tracking-widest text-gray-600">
             NETWORK
           </p>
-          <p className="mt-1 text-[10px] text-cyan-300">ACTIVE</p>
+          <p className="mt-1 text-[10px] text-cyan-300">{t("cyberVisualActive")}</p>
         </div>
 
         <div className="rounded-xl border border-white/5 bg-black/30 p-3 backdrop-blur-md">
@@ -505,7 +505,7 @@ export default function CybersecurityPage() {
                 <p className="font-mono text-[8px] tracking-[0.2em] text-gray-600">
                   APPLICATION
                 </p>
-                <p className="mt-1 text-xs text-gray-300">SECURITY</p>
+                <p className="mt-1 text-xs text-gray-300">{t("cyberVisualSecurityLabel")}</p>
               </div>
 
               <div className="py-4 pl-4">
