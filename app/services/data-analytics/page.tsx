@@ -342,10 +342,10 @@ export default function DataAnalyticsPage() {
 
             <div className="group">
               <p className="text-lg font-semibold transition-colors group-hover:text-sky-300 sm:text-xl">
-                Decisions
+                {t("dataAnalyticsDecisionsLabel")}
               </p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Act confidently
+                {t("dataAnalyticsDecisionsDesc")}
               </p>
             </div>
           </div>
@@ -368,19 +368,19 @@ export default function DataAnalyticsPage() {
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]" />
                   <p className="text-sm font-semibold tracking-wide">
-                    Analytics Dashboard
+                    {t("dataAnalyticsDashboard")}
                   </p>
                 </div>
 
                 <p className="mt-1 text-xs text-gray-500">
-                  Intelligence monitoring interface
+                  {t("dataAnalyticsMonitoring")}
                 </p>
               </div>
 
               <div className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1.5">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
                 <span className="text-[10px] text-emerald-300">
-                  System online
+                  {t("dataAnalyticsSystemOnline")}
                 </span>
               </div>
             </div>
@@ -405,7 +405,7 @@ export default function DataAnalyticsPage() {
             <div className="relative mt-4 grid grid-cols-2 gap-3">
               <div className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition duration-300 hover:border-sky-400/40 hover:bg-sky-400/[0.04]">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs text-gray-400">Records analyzed</p>
+                  <p className="text-xs text-gray-400">{t("dataAnalyticsRecords")}</p>
                   <span className="text-sky-300">◫</span>
                 </div>
 
@@ -424,7 +424,7 @@ export default function DataAnalyticsPage() {
 
               <div className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition duration-300 hover:border-sky-400/40 hover:bg-sky-400/[0.04]">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs text-gray-400">Quality score</p>
+                  <p className="text-xs text-gray-400">{t("dataAnalyticsQuality")}</p>
                   <span className="text-sky-300">✦</span>
                 </div>
 
@@ -446,10 +446,10 @@ export default function DataAnalyticsPage() {
             <div className="relative mt-4 rounded-2xl border border-white/[0.08] bg-[#070d16]/90 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-semibold">Data performance</p>
+                  <p className="text-sm font-semibold">{t("dataAnalyticsPerformance")}</p>
 
                   <p className="mt-1 text-[10px] text-gray-500">
-                    Illustrative values · Not live metrics
+                    {t("dataAnalyticsIllustrative")}
                   </p>
                 </div>
 
@@ -566,12 +566,12 @@ export default function DataAnalyticsPage() {
           <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-                What We Do
+                {t("dataAnalyticsWhatWeDo")}
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Data that drives
-                <span className="text-gray-500"> better decisions.</span>
+                {t("dataAnalyticsSectionTitle")}
+                <span className="text-gray-500"> {t("dataAnalyticsBetterDecisions")}</span>
               </h2>
             </div>
 
@@ -646,7 +646,7 @@ export default function DataAnalyticsPage() {
           <div className="grid gap-14 md:grid-cols-[0.8fr_1.2fr]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-                How We Work
+                {t("dataAnalyticsHowWeWork")}
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
@@ -663,7 +663,7 @@ export default function DataAnalyticsPage() {
                 href="/contact"
                 className="group mt-8 inline-flex items-center gap-3 text-sm font-medium text-sky-300 transition hover:text-white"
               >
-                Talk to our team
+                {t("dataAnalyticsTalkTeam")}
                 <span className="transition-transform group-hover:translate-x-1">
                   →
                 </span>
@@ -736,7 +736,7 @@ export default function DataAnalyticsPage() {
               className="group relative inline-flex shrink-0 items-center justify-center gap-3 overflow-hidden rounded-full bg-sky-400 px-7 py-4 text-sm font-semibold text-[#07101d] transition duration-300 hover:-translate-y-1 hover:bg-sky-300 hover:shadow-lg hover:shadow-sky-400/20"
             >
               <span className="relative z-10">
-                Contact VEXORA
+                {t("dataAnalyticsContact")}
                 <span className="ml-2 transition-transform group-hover:translate-x-1">
                   →
                 </span>
@@ -775,7 +775,7 @@ export default function DataAnalyticsPage() {
             href="/services"
             className="text-xs text-gray-400 transition hover:text-sky-300"
           >
-            All Services →
+            {t("dataAnalyticsAllServices")} →
           </Link>
         </div>
       </footer>
