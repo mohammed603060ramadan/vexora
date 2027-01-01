@@ -458,16 +458,11 @@ export default function CybersecurityPage() {
             </div>
 
             <h1 className="mt-7 max-w-4xl text-5xl font-bold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-[5.6rem]">
-              Protect your business.
-              <span className="mt-2 block bg-gradient-to-r from-white via-blue-100 to-cyan-300 bg-clip-text text-transparent">
-                Strengthen your security.
-              </span>
+              {t("cyberHeroTitle")}
             </h1>
 
             <p className="mt-8 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg sm:leading-9">
-              Identify security risks, improve protection, and make informed
-              decisions with practical cybersecurity services designed around
-              your business, systems, and priorities.
+              {t("cyberHeroIntro")}
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
@@ -475,7 +470,7 @@ export default function CybersecurityPage() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 rounded-xl border border-blue-400/30 bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-4 text-sm font-semibold shadow-[0_0_35px_rgba(22,135,255,.18)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_50px_rgba(22,135,255,.3)]"
               >
-                Discuss Your Security Needs
+                {t("cyberDiscuss")}
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                   ↗
                 </span>
@@ -485,7 +480,7 @@ export default function CybersecurityPage() {
                 href="#capabilities"
                 className="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-6 py-4 text-sm font-semibold text-gray-300 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/30 hover:text-cyan-300"
               >
-                Explore Our Services
+                {t("cyberExplore")}
                 <span>↓</span>
               </a>
             </div>
@@ -542,21 +537,16 @@ export default function CybersecurityPage() {
               <span className="h-px w-10 bg-blue-400" />
 
               <span className="font-mono text-[10px] tracking-[0.3em] text-blue-300">
-                OUR EXPERTISE
+                {t("cyberExpertise")}
               </span>
             </div>
 
             <h2 className="mt-6 text-4xl font-bold tracking-tight sm:text-6xl">
-              Security built around
-              <span className="block bg-gradient-to-r from-white to-blue-300 bg-clip-text text-transparent">
-                your risks.
-              </span>
+              {t("cyberExpertiseTitle")}
             </h2>
 
             <p className="mt-6 max-w-2xl leading-8 text-gray-400">
-              Every business faces different technology risks. We help you
-              understand your exposure and identify practical ways to improve
-              protection and resilience.
+              {t("cyberExpertiseIntro")}
             </p>
           </div>
 
@@ -645,20 +635,16 @@ export default function CybersecurityPage() {
                 <span className="h-px w-10 bg-cyan-300" />
 
                 <span className="font-mono text-[10px] tracking-[0.3em] text-cyan-300">
-                  HOW WE WORK
+                  {t("cyberHowWork")}
                 </span>
               </div>
 
               <h2 className="mt-6 text-4xl font-bold tracking-tight sm:text-6xl">
-                From questions
-                <span className="block text-gray-500">
-                  to clear action.
-                </span>
+                {t("cyberProcessTitle")}
               </h2>
 
               <p className="mt-6 leading-8 text-gray-400">
-                A structured process helps keep security work focused,
-                understandable, and aligned with your business priorities.
+                {t("cyberProcessIntro")}
               </p>
 
               <div className="mt-8 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
@@ -718,10 +704,7 @@ export default function CybersecurityPage() {
               <span className="mt-1 text-yellow-400">!</span>
 
               <p className="max-w-4xl text-sm leading-7 text-gray-500">
-                Security assessments are performed only on systems and assets
-                that the client owns or is explicitly authorized to have
-                assessed. Scope and deliverables are agreed upon before work
-                begins.
+                {t("cyberSecurityNotice")}
               </p>
             </div>
           </div>
@@ -751,20 +734,16 @@ export default function CybersecurityPage() {
               <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-300 shadow-[0_0_12px_#67e8f9]" />
 
               <span className="font-mono text-[10px] tracking-[0.3em] text-cyan-300">
-                SECURE YOUR NEXT STEP
+                {t("cyberCtaEyebrow")}
               </span>
             </div>
 
             <h2 className="mt-6 text-4xl font-bold tracking-tight sm:text-6xl">
-              Let&apos;s talk about your
-              <span className="block bg-gradient-to-r from-white to-blue-300 bg-clip-text text-transparent">
-                security priorities.
-              </span>
+              {t("cyberCtaTitle")}
             </h2>
 
             <p className="mt-6 max-w-2xl leading-8 text-gray-400">
-              Tell us about your systems, concerns, and goals. We can discuss
-              your requirements and identify a practical starting point.
+              {t("cyberCtaIntro")}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
@@ -772,7 +751,7 @@ export default function CybersecurityPage() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-7 py-4 text-sm font-semibold shadow-[0_0_35px_rgba(22,135,255,.18)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_50px_rgba(22,135,255,.3)]"
               >
-                Contact VEXORA
+                {t("cyberContact")}
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                   ↗
                 </span>
@@ -782,7 +761,7 @@ export default function CybersecurityPage() {
                 href="/services"
                 className="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-7 py-4 text-sm font-semibold text-gray-300 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/30 hover:text-cyan-300"
               >
-                View All Services
+                {t("cyberAllServices")}
               </Link>
             </div>
           </div>
