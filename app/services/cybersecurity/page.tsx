@@ -1,52 +1,49 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const capabilities = [
   {
     number: "01",
-    title: "Security Assessment",
-    description:
-      "Evaluate your systems, applications, and infrastructure to identify security weaknesses and understand your current security posture.",
+    titleKey: "cyberCapabilityTitle1",
+    descriptionKey: "cyberCapabilityDesc1",
     code: "SEC.ASSESS",
     type: "assessment",
   },
   {
     number: "02",
-    title: "Vulnerability Assessment",
-    description:
-      "Identify and prioritize technical vulnerabilities so your team can focus on the risks that matter most.",
+    titleKey: "cyberCapabilityTitle2",
+    descriptionKey: "cyberCapabilityDesc2",
     code: "VULN.SCAN",
     type: "vulnerability",
   },
   {
     number: "03",
-    title: "Network Security",
-    description:
-      "Review network architecture, access controls, and security configurations to help protect your business environment.",
+    titleKey: "cyberCapabilityTitle3",
+    descriptionKey: "cyberCapabilityDesc3",
     code: "NET.SEC",
     type: "network",
   },
   {
     number: "04",
-    title: "Web Application Security",
-    description:
-      "Assess web applications for common security weaknesses and recommend practical measures to reduce exposure.",
+    titleKey: "cyberCapabilityTitle4",
+    descriptionKey: "cyberCapabilityDesc4",
     code: "APP.SEC",
     type: "application",
   },
   {
     number: "05",
-    title: "Security Hardening",
-    description:
-      "Improve system configurations, access permissions, and security practices to reduce avoidable risks.",
+    titleKey: "cyberCapabilityTitle5",
+    descriptionKey: "cyberCapabilityDesc5",
     code: "SYS.HARDEN",
     type: "hardening",
   },
   {
     number: "06",
-    title: "Security Consulting",
-    description:
-      "Get clear, practical guidance on security priorities, risk management, and improvements suited to your business.",
+    titleKey: "cyberCapabilityTitle6",
+    descriptionKey: "cyberCapabilityDesc6",
     code: "SEC.CONSULT",
     type: "consulting",
   },
@@ -55,27 +52,23 @@ const capabilities = [
 const processSteps = [
   {
     number: "01",
-    title: "Discover",
-    description:
-      "We discuss your environment, business objectives, systems, and authorized assessment scope.",
+    titleKey: "cyberProcessTitle1",
+    descriptionKey: "cyberProcessDesc1",
   },
   {
     number: "02",
-    title: "Assess",
-    description:
-      "We review the agreed systems and identify potential weaknesses and security risks.",
+    titleKey: "cyberProcessTitle2",
+    descriptionKey: "cyberProcessDesc2",
   },
   {
     number: "03",
-    title: "Prioritize",
-    description:
-      "We organize findings by risk and provide recommendations based on business impact.",
+    titleKey: "cyberProcessTitle3",
+    descriptionKey: "cyberProcessDesc3",
   },
   {
     number: "04",
-    title: "Improve",
-    description:
-      "We help you plan remediation and strengthen your security posture through practical next steps.",
+    titleKey: "cyberProcessTitle4",
+    descriptionKey: "cyberProcessDesc4",
   },
 ];
 
@@ -335,8 +328,9 @@ function CapabilityVisual({
 }
 
 export default function CybersecurityPage() {
+  const { t, dir } = useLanguage();
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#03070c] text-white">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#03070c] text-white">
       {/* =========================================================
           GLOBAL BACKGROUND
       ========================================================= */}
@@ -620,11 +614,11 @@ export default function CybersecurityPage() {
                 </div>
 
                 <h3 className="relative mt-7 text-xl font-semibold tracking-tight">
-                  {capability.title}
+                  {t(capability.titleKey)}
                 </h3>
 
                 <p className="relative mt-4 text-sm leading-7 text-gray-400">
-                  {capability.description}
+                  {t(capability.descriptionKey)}
                 </p>
 
                 <CapabilityVisual type={capability.type} />
@@ -710,11 +704,11 @@ export default function CybersecurityPage() {
                       </p>
 
                       <h3 className="mt-2 text-xl font-semibold">
-                        {step.title}
+                        {t(step.titleKey)}
                       </h3>
 
                       <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-400">
-                        {step.description}
+                        {t(step.descriptionKey)}
                       </p>
                     </div>
 
