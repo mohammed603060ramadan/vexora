@@ -285,21 +285,16 @@ export default function SoftwareDevelopmentPage() {
                 <div className="mt-10 flex items-center gap-3">
                   <span className="h-px w-10 bg-[#1687ff]" />
                   <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#45a5ff]">
-                    Software Development
+                    {t("softwareHeroEyebrow")}
                   </p>
                 </div>
 
                 <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-[5.25rem]">
-                  Digital solutions
-                  <span className="block bg-gradient-to-r from-white via-[#b8dcff] to-[#45a5ff] bg-clip-text text-transparent">
-                    built around you.
-                  </span>
+                  {t("softwareHeroTitle")}
                 </h1>
 
                 <p className="mt-7 max-w-2xl text-base leading-8 text-white/50 sm:text-lg">
-                  From business websites to custom applications, VEXORA helps
-                  organizations turn ideas into practical digital products
-                  designed for usability, reliability, and growth.
+                  {t("softwareHeroIntro")}
                 </p>
 
                 <div className="mt-9 flex flex-wrap gap-4">
@@ -307,7 +302,7 @@ export default function SoftwareDevelopmentPage() {
                     href="/contact"
                     className="software-primary-button inline-flex items-center rounded-full px-7 py-4 text-sm font-semibold"
                   >
-                    Discuss Your Project
+                    {t("softwareDiscuss")}
                     <span
                       className="ml-3 transition-transform duration-300"
                       aria-hidden="true"
@@ -320,7 +315,7 @@ export default function SoftwareDevelopmentPage() {
                     href="/projects"
                     className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.02] px-7 py-4 text-sm font-semibold text-white/75 backdrop-blur-md transition duration-300 hover:border-[#1687ff]/50 hover:text-[#45a5ff]"
                   >
-                    View Our Projects
+                    {t("softwareViewProjects")}
                   </Link>
                 </div>
 
@@ -328,7 +323,7 @@ export default function SoftwareDevelopmentPage() {
                   <div>
                     <p className="text-lg font-semibold text-white">01</p>
                     <p className="mt-1 text-xs text-white/35">
-                      Business focused
+                      {t("softwareProof1")}
                     </p>
                   </div>
 
@@ -336,7 +331,7 @@ export default function SoftwareDevelopmentPage() {
 
                   <div>
                     <p className="text-lg font-semibold text-white">02</p>
-                    <p className="mt-1 text-xs text-white/35">Built to grow</p>
+                    <p className="mt-1 text-xs text-white/35">{t("softwareProof2")}</p>
                   </div>
 
                   <div className="h-10 w-px bg-white/10" />
@@ -344,7 +339,7 @@ export default function SoftwareDevelopmentPage() {
                   <div>
                     <p className="text-lg font-semibold text-white">03</p>
                     <p className="mt-1 text-xs text-white/35">
-                      Quality driven
+                      {t("softwareProof3")}
                     </p>
                   </div>
                 </div>
@@ -366,9 +361,9 @@ export default function SoftwareDevelopmentPage() {
                 <div className="software-feature-number">01</div>
 
                 <div>
-                  <h2 className="text-lg font-semibold">Business-focused</h2>
+                  <h2 className="text-lg font-semibold">{t("softwareFeatureTitle1")}</h2>
                   <p className="mt-3 text-sm leading-7 text-white/45">
-                    Solutions shaped around your actual goals and workflows.
+                    {t("softwareFeatureDesc1")}
                   </p>
                 </div>
               </article>
@@ -377,10 +372,9 @@ export default function SoftwareDevelopmentPage() {
                 <div className="software-feature-number">02</div>
 
                 <div>
-                  <h2 className="text-lg font-semibold">Built to grow</h2>
+                  <h2 className="text-lg font-semibold">{t("softwareFeatureTitle2")}</h2>
                   <p className="mt-3 text-sm leading-7 text-white/45">
-                    Flexible foundations that can evolve as your business
-                    changes.
+                    {t("softwareFeatureDesc2")}
                   </p>
                 </div>
               </article>
@@ -389,10 +383,9 @@ export default function SoftwareDevelopmentPage() {
                 <div className="software-feature-number">03</div>
 
                 <div>
-                  <h2 className="text-lg font-semibold">Quality-driven</h2>
+                  <h2 className="text-lg font-semibold">{t("softwareFeatureTitle3")}</h2>
                   <p className="mt-3 text-sm leading-7 text-white/45">
-                    Careful implementation with usability and maintainability
-                    in mind.
+                    {t("softwareFeatureDesc3")}
                   </p>
                 </div>
               </article>
@@ -407,19 +400,18 @@ export default function SoftwareDevelopmentPage() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-10 bg-[#1687ff]" />
                   <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#45a5ff]">
-                    Our Capabilities
+                    {t("softwareCapabilitiesLabel")}
                   </p>
                 </div>
 
                 <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-                  Software services for
-                  <span className="text-[#45a5ff]"> real business needs.</span>
+                  {t("softwareCapabilitiesTitle")}
+                  <span className="text-[#45a5ff]"></span>
                 </h2>
               </div>
 
               <p className="max-w-xl text-sm leading-7 text-white/40 lg:justify-self-end">
-                Whether you are launching a new idea or improving an existing
-                system, we help you choose an appropriate technical solution.
+                {t("softwareCapabilitiesIntro")}
               </p>
             </div>
 
@@ -457,7 +449,7 @@ export default function SoftwareDevelopmentPage() {
 
                   <div className="mt-8 flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-white/25 transition group-hover:text-[#45a5ff]/70">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#1687ff] shadow-[0_0_10px_rgba(22,135,255,0.9)]" />
-                    Development Module
+                    {t("softwareModule")}
                   </div>
                 </article>
               ))}
@@ -473,18 +465,17 @@ export default function SoftwareDevelopmentPage() {
               <div className="flex items-center gap-3">
                 <span className="h-px w-10 bg-[#1687ff]" />
                 <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#45a5ff]">
-                  How We Work
+                  {t("softwareHowWork")}
                 </p>
               </div>
 
               <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-5xl">
-                From the first idea
-                <span className="block text-white/45">to delivery.</span>
+                {t("softwareProcessTitle")}
+                <span className="block text-white/45"></span>
               </h2>
 
               <p className="mt-5 text-sm leading-8 text-white/40">
-                A clear process helps us align expectations, prioritize the
-                important work, and keep the project moving forward.
+                {t("softwareProcessIntro")}
               </p>
             </div>
 
@@ -511,7 +502,7 @@ export default function SoftwareDevelopmentPage() {
                     </p>
 
                     <div className="mt-7 flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-white/20">
-                      <span>PHASE</span>
+                      <span>{t("softwarePhase")}</span>
                       <span className="text-[#1687ff]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
@@ -535,19 +526,17 @@ export default function SoftwareDevelopmentPage() {
                     <span className="h-2 w-2 animate-pulse rounded-full bg-[#45a5ff] shadow-[0_0_15px_rgba(69,165,255,0.9)]" />
 
                     <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#45a5ff]">
-                      Have a project in mind?
+                      {t("softwareProjectCta")}
                     </p>
                   </div>
 
                   <h2 className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-                    Let&apos;s build something
-                    <span className="text-[#45a5ff]"> useful together.</span>
+                    {t("softwareBuildTitle")}
+                    <span className="text-[#45a5ff]"></span>
                   </h2>
 
                   <p className="mt-5 max-w-xl text-sm leading-8 text-white/40">
-                    Tell us about your idea, your goals, and the challenge you
-                    want to solve. We can discuss the right next step for your
-                    business.
+                    {t("softwareBuildIntro")}
                   </p>
                 </div>
 
@@ -555,7 +544,7 @@ export default function SoftwareDevelopmentPage() {
                   href="/contact"
                   className="software-primary-button inline-flex w-fit shrink-0 items-center rounded-full px-7 py-4 text-sm font-semibold"
                 >
-                  Contact VEXORA
+                  {t("softwareContact")}
                   <span
                     className="ml-3 transition-transform duration-300"
                     aria-hidden="true"
