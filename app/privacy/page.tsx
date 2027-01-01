@@ -140,12 +140,13 @@ function ServiceIcon({
   }
 }
 
-const serviceLocaleKeys: Record<Exclude<IconName, "technology">, { title: string; description: string; subtitle: string }> = {
+const serviceLocaleKeys: Record<IconName, { title: string; description: string; subtitle: string }> = {
   software: { title: "aboutCapTitle1", description: "aboutCapDesc1", subtitle: "workspaceSubtitle1" },
   security: { title: "aboutCapTitle2", description: "aboutCapDesc2", subtitle: "workspaceSubtitle2" },
   network: { title: "aboutCapTitle3", description: "aboutCapDesc3", subtitle: "workspaceSubtitle3" },
   analytics: { title: "aboutCapTitle4", description: "aboutCapDesc4", subtitle: "workspaceSubtitle4" },
   marketing: { title: "aboutCapTitle5", description: "aboutCapDesc5", subtitle: "workspaceSubtitle5" },
+  technology: { title: "workspaceTechnologyTitle", description: "workspaceTechnologyDesc", subtitle: "workspaceTechnologySubtitle" },
 };
 
 const services: Service[] = [
@@ -499,9 +500,9 @@ export default function PrivacyPage() {
                     key={service.id}
                     type="button"
                     onClick={() => setActiveId(service.id)}
-                    aria-label={`${t("serviceWorkspaceMore")}: ${t(serviceLocaleKeys[service.id as Exclude<IconName, "technology">].title)}`}
+                    aria-label={`${t("serviceWorkspaceMore")}: ${t(serviceLocaleKeys[service.id].title)}`}
                     aria-pressed={active}
-                    title={t(serviceLocaleKeys[service.id as Exclude<IconName, "technology">].title)}
+                    title={t(serviceLocaleKeys[service.id].title)}
                     className={`group relative flex h-16 min-w-16 shrink-0 items-center justify-center rounded-xl border transition duration-300 lg:h-[70px] lg:min-w-0 ${
                       active
                         ? `${service.accent.border} ${service.accent.bg} ${service.accent.text} shadow-[0_0_28px_rgba(22,135,255,0.08)]`
@@ -514,7 +515,7 @@ export default function PrivacyPage() {
 
                     <ServiceIcon name={service.id} size={25} />
 
-                    <span className="sr-only">{t(serviceLocaleKeys[service.id as Exclude<IconName, "technology">].title)}</span>
+                    <span className="sr-only">{t(serviceLocaleKeys[service.id].title)}</span>
                   </button>
                 );
               })}
@@ -557,15 +558,15 @@ export default function PrivacyPage() {
                     </div>
 
                     <h2 className="text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
-                      {t(serviceLocaleKeys[activeService.id as Exclude<IconName, "technology">].title)}
+                      {t(serviceLocaleKeys[activeService.id].title)}
                     </h2>
 
                     <p className="mt-3 text-base font-medium text-slate-300">
-                      {t(serviceLocaleKeys[activeService.id as Exclude<IconName, "technology">].subtitle)}
+                      {t(serviceLocaleKeys[activeService.id].subtitle)}
                     </p>
 
                     <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-400 sm:text-base">
-                      {t(serviceLocaleKeys[activeService.id as Exclude<IconName, "technology">].description)}
+                      {t(serviceLocaleKeys[activeService.id].description)}
                     </p>
                   </div>
 
