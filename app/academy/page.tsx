@@ -181,6 +181,20 @@ const initialCourses: Course[] = [
   },
 ];
 
+
+const sampleCourseCopy: Record<string, { title: string; description: string }> = {
+  "offline-cybersecurity-foundations": { title: "academySampleTitle1", description: "academySampleDesc1" },
+  "offline-soc-blue-team": { title: "academySampleTitle2", description: "academySampleDesc2" },
+  "offline-web-development": { title: "academySampleTitle3", description: "academySampleDesc3" },
+  "offline-full-stack-development": { title: "academySampleTitle4", description: "academySampleDesc4" },
+  "offline-networking-fundamentals": { title: "academySampleTitle5", description: "academySampleDesc5" },
+  "offline-network-infrastructure": { title: "academySampleTitle6", description: "academySampleDesc6" },
+  "offline-data-analytics": { title: "academySampleTitle7", description: "academySampleDesc7" },
+  "offline-business-intelligence": { title: "academySampleTitle8", description: "academySampleDesc8" },
+  "offline-digital-marketing": { title: "academySampleTitle9", description: "academySampleDesc9" },
+  "offline-performance-marketing": { title: "academySampleTitle10", description: "academySampleDesc10" },
+};
+
 const backgroundCode = [
   "const secure = true;",
   "await verifyIdentity();",
@@ -336,6 +350,15 @@ function Icon({
 
 export default function AcademyPage() {
   const { t, dir } = useLanguage();
+  const categoryLabel = (value: string) => {
+    const keys: Record<string, string> = { All: "academyCategoryAll", Cybersecurity: "adminCourseCategoryCybersecurity", "Software Development": "adminCourseCategorySoftware", "Networks & Infrastructure": "adminCourseCategoryNetworks", "Data Analytics": "adminCourseCategoryAnalytics", "Digital Marketing": "adminCourseCategoryMarketing" };
+    return keys[value] ? t(keys[value]) : value;
+  };
+  const levelLabel = (value: string) => {
+    const key = value.toLowerCase();
+    return ["beginner", "intermediate", "advanced"].includes(key) ? t(`adminCourseDifficulty_${key}`) : value;
+  };
+  const modeLabel = (value: TrainingMode) => t(value === "online" ? "academyFormatOnline" : value === "inperson" ? "academyFormatPerson" : "academyFormatHybrid");
   const router = useRouter();
   const [userReady, setUserReady] = useState(false);
   const [usingSampleCourses, setUsingSampleCourses] = useState(false);
@@ -577,7 +600,7 @@ export default function AcademyPage() {
 
   if (!userReady) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#05080e] px-5 text-white">
+      <main dir={dir} className="flex min-h-screen items-center justify-center bg-[#05080e] px-5 text-white">
         <div className="text-center">
           <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-blue-400/20 border-t-blue-400" />
           <p className="mt-4 text-sm text-slate-400">{t("academyVerifying")}</p>
@@ -1075,9 +1098,9 @@ export default function AcademyPage() {
                   <Icon name={item.icon} size={21} />
                 </span>
                 <div>
-                  <h3 className="font-semibold">{item.title}</h3>
+                  <h3 className="font-semibold">{t(item.title === "Live online" ? "academyFormatOnline" : item.title === "In person" ? "academyFormatPerson" : item.title === "Hybrid learning" ? "academyFormatHybrid" : "academyFormatProjects")}</h3>
                   <p className="mt-1 text-sm leading-6 text-gray-500">
-                    {item.description}
+                    {t(item.title === "Live online" ? "academyFormatOnlineDesc" : item.title === "In person" ? "academyFormatPersonDesc" : item.title === "Hybrid learning" ? "academyFormatHybridDesc" : "academyFormatProjectsDesc")}
                   </p>
                 </div>
               </div>
@@ -1168,7 +1191,7 @@ export default function AcademyPage() {
                         item === "Digital Marketing" ? "arrow" : "check"
                       }
                     />
-                    {item}
+                    {categoryLabel(item)}
                   </span>
                 </button>
               );
@@ -1190,7 +1213,7 @@ export default function AcademyPage() {
                       : "border-transparent text-gray-500 hover:border-white/10 hover:bg-white/[0.03] hover:text-gray-300"
                   }`}
                 >
-                  {item.label}
+                  {t(item.id === "all" ? "academyCategoryAll" : item.id === "online" ? "academyFormatOnline" : item.id === "inperson" ? "academyFormatPerson" : "academyFormatHybrid")}
                 </button>
               );
             })}
@@ -1230,7 +1253,7 @@ export default function AcademyPage() {
                   <div className="relative h-52 overflow-hidden bg-[#101722]">
                     <div
                       role="img"
-                      aria-label={`${course.category} learning`}
+                      aria-label={`${categoryLabel(course.category)} learning`}
                       className="academy-card-image absolute inset-0 bg-cover bg-center"
                       style={{
                         backgroundImage: `url("${course.image}")`,
@@ -1254,23 +1277,23 @@ export default function AcademyPage() {
                     )}
                     <span className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-md border border-white/15 bg-black/55 px-3 py-1.5 text-xs text-gray-200">
                       <Icon name="clock" size={13} />
-                      {course.duration}
+                      {course.duration.replace(/ hours?$/, ` ${t("hours")}`)}
                     </span>
                   </div>
 
                   <div className="p-5">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
-                      <span>{course.level}</span>
+                      <span>{levelLabel(course.level)}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{course.isOffline ? "Offline · classroom training" : `${course.modes.length} learning formats`}</span>
+                      <span>{course.isOffline ? t("academyOfflineMode") : `${course.modes.length} ${t("academyLearningFormatsCount")}`}</span>
                     </div>
 
                     <h3 className="mt-3 text-xl font-bold leading-snug transition group-hover:text-blue-200">
-                      {course.title}
+                      {sampleCourseCopy[course.slug] ? t(sampleCourseCopy[course.slug].title) : course.title}
                     </h3>
 
                     <p className="mt-3 min-h-[72px] text-sm leading-6 text-gray-400">
-                      {course.description}
+                      {sampleCourseCopy[course.slug] ? t(sampleCourseCopy[course.slug].description) : course.description}
                     </p>
 
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -1279,7 +1302,7 @@ export default function AcademyPage() {
                           key={courseMode}
                           className="rounded-md border border-white/[0.08] bg-white/[0.025] px-2.5 py-1.5 text-[11px] text-gray-400"
                         >
-                          {modeLabels[courseMode]}
+                          {modeLabel(courseMode)}
                         </span>
                       ))}
                       {course.modes.length > 2 && (
@@ -1314,7 +1337,7 @@ export default function AcademyPage() {
                 No matching programs
               </h3>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
-                Try another keyword or reset your filters to see all programs.
+                {t("academyNoMatchesDesc")}
               </p>
               <button
                 type="button"
