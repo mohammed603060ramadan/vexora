@@ -418,11 +418,11 @@ export default function AcademyPage() {
         title: row.title,
         promoVideoUrl: row.promo_video_url || null,
         category: row.category || "Cybersecurity",
-        level: row.difficulty ? row.difficulty.charAt(0).toUpperCase() + row.difficulty.slice(1) : "All levels",
-        duration: row.estimated_hours ? `${row.estimated_hours} hours` : "Flexible schedule",
+        level: row.difficulty ? row.difficulty.charAt(0).toUpperCase() + row.difficulty.slice(1) : t("academyAllLevels"),
+        duration: row.estimated_hours ? `${row.estimated_hours} hours` : t("academyFlexibleSchedule"),
         modes: row.course_type === "in_person" ? ["inperson"] : row.course_type === "hybrid" ? ["hybrid", "online", "inperson"] : ["online"],
         image: row.cover_image_url || imageByCategory[row.category] || imageByCategory.Cybersecurity,
-        description: row.description || "Course details will be announced soon.",
+        description: row.description || t("academyCourseSoon"),
         topics: [],
       })) as Course[];
       // Keep the ten fixed, classroom-based tracks separate from the
@@ -526,10 +526,10 @@ export default function AcademyPage() {
         router.push("/login?next=" + encodeURIComponent(window.location.pathname));
         return;
       }
-      if (!response.ok) throw new Error(payload.error || "Free enrollment could not be completed.");
-      setFreeEnrollmentSuccess(payload.message || "You are enrolled. Open your student area to start learning.");
+      if (!response.ok) throw new Error(payload.error || t("academyFreeEnrollFailed"));
+      setFreeEnrollmentSuccess(payload.message || t("academyEnrolledSuccess"));
     } catch (error) {
-      setFreeEnrollmentError(error instanceof Error ? error.message : "Free enrollment could not be completed.");
+      setFreeEnrollmentError(error instanceof Error ? error.message : t("academyFreeEnrollFailed"));
     } finally {
       setFreeEnrollmentLoading(false);
     }
@@ -562,7 +562,7 @@ export default function AcademyPage() {
     setRegistrationError("");
 
     if (!selectedCourse || learnerName.trim().length < 2 || !learnerEmail.trim() || !preferredFormat) {
-      setRegistrationError("Complete all required fields before submitting.");
+      setRegistrationError(t("academyRequiredFields"));
       return;
     }
 
@@ -583,12 +583,12 @@ export default function AcademyPage() {
       });
       const result = (await response.json()) as { error?: string; message?: string };
       if (!response.ok) {
-        setRegistrationError(result.error || "Registration could not be submitted. Please try again.");
+        setRegistrationError(result.error || t("academyRegistrationFailed"));
         return;
       }
       setSubmitted(true);
     } catch {
-      setRegistrationError("A network error occurred. Please try again.");
+      setRegistrationError(t("academyNetworkError"));
     } finally {
       setRegistrationLoading(false);
     }
@@ -946,9 +946,9 @@ export default function AcademyPage() {
           <div className="academy-glass border-t border-white/10 px-5 py-4 md:hidden">
             <div className="mx-auto flex max-w-7xl flex-col gap-2">
               {[
-                ["Programs", "programs"],
-                ["Learning", "experience"],
-                ["Certificates", "certificate"],
+                ["academyProgramsNav", "programs"],
+                ["academyLearningNav", "experience"],
+                ["academyCertificatesNav", "certificate"],
               ].map(([label, id]) => (
                 <button
                   key={id}
@@ -956,7 +956,7 @@ export default function AcademyPage() {
                   onClick={() => scrollToSection(id)}
                   className="academy-focus rounded-lg px-3 py-3 text-left text-sm text-gray-300 hover:bg-white/5 hover:text-white"
                 >
-                  {label}
+                  {t(label)}
                 </button>
               ))}
             </div>
@@ -1117,7 +1117,7 @@ export default function AcademyPage() {
               <p className="mt-4 max-w-xl leading-7 text-gray-400">
                 {t("academyCatalogIntro")}
               </p>
-              {usingSampleCourses && <p className="mt-4 max-w-xl rounded-lg border border-amber-300/20 bg-amber-300/[0.05] px-4 py-3 text-xs leading-6 text-amber-100/80">Offline classroom programs are always available here. Courses published by the VEXORA team appear alongside them; administrator-managed course uploads remain unchanged.</p>}
+              {usingSampleCourses && <p className="mt-4 max-w-xl rounded-lg border border-amber-300/20 bg-amber-300/[0.05] px-4 py-3 text-xs leading-6 text-amber-100/80">{t("academySampleCoursesNotice")}</p>}
               <div className="mt-5 flex flex-wrap gap-3"><Link href="/academy/categories" className="inline-flex items-center gap-2 rounded-xl border border-blue-300/25 bg-blue-400/[0.06] px-4 py-3 text-sm font-semibold text-blue-100 transition hover:border-blue-300/50 hover:bg-blue-400/10">{t("exploreTracks")} <span aria-hidden="true">↗</span></Link><Link href="/academy/courses" className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-white/25 hover:text-white">{t("courseDirectory")} <span aria-hidden="true">↗</span></Link></div>
             </div>
 
