@@ -2710,6 +2710,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientTechnologyIntro": "مصادر تقنية منتقاة لتحديثات الذكاء الاصطناعي والأمن السيبراني والبنية التحتية ومنظومة المطورين.",
     "clientTechnologyResourceSearch": "ابحث عن مصادر تقنية...",
     "clientNoTechnologyResources": "لا توجد مصادر تقنية متاحة حاليًا.",
+    "clientCoursesDesc": "تابع طلبات التسجيل في الدورات المرسلة باستخدام هذا البريد الإلكتروني. تتم مزامنة تسجيلاتك مع مساحة إدارة أكاديمية VEXORA.",
   },
   "en": {
     "language": "Language",
@@ -5417,6 +5418,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientTechnologyIntro": "Curated technology sources for AI, cybersecurity, infrastructure and developer ecosystem updates.",
     "clientTechnologyResourceSearch": "Search technology resources...",
     "clientNoTechnologyResources": "No technology resources are available right now.",
+    "clientCoursesDesc": "Track course applications submitted with this email address. Your registrations sync with the VEXORA Academy administration workspace.",
   },
   "fr": {
     "language": "Langue",
@@ -8124,6 +8126,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientTechnologyIntro": "Sources sélectionnées pour l’IA, la cybersécurité, l’infrastructure et les développeurs.",
     "clientTechnologyResourceSearch": "Rechercher des ressources technologiques...",
     "clientNoTechnologyResources": "Aucune ressource technologique disponible pour le moment.",
+    "clientCoursesDesc": "Suivez les demandes d’inscription envoyées avec cette adresse e-mail. Vos inscriptions sont synchronisées avec l’espace d’administration VEXORA Academy.",
   },
   "de": {
     "language": "Sprache",
@@ -10831,6 +10834,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientTechnologyIntro": "Ausgewählte Quellen für KI, Cybersicherheit, Infrastruktur und Entwickler-Ökosystem.",
     "clientTechnologyResourceSearch": "Technologieressourcen suchen...",
     "clientNoTechnologyResources": "Derzeit sind keine Technologie-Ressourcen verfügbar.",
+    "clientCoursesDesc": "Verfolgen Sie Kursanmeldungen, die mit dieser E-Mail-Adresse gesendet wurden. Ihre Anmeldungen werden mit dem VEXORA-Academy-Verwaltungsbereich synchronisiert.",
   },
   "es": {
     "language": "Idioma",
@@ -13537,6 +13541,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientTechnologyIntro": "Fuentes seleccionadas sobre IA, ciberseguridad, infraestructura y ecosistema de desarrolladores.",
     "clientTechnologyResourceSearch": "Buscar recursos tecnológicos...",
     "clientNoTechnologyResources": "No hay recursos tecnológicos disponibles ahora.",
+    "clientCoursesDesc": "Sigue las solicitudes de cursos enviadas con esta dirección de correo. Tus inscripciones se sincronizan con el espacio de administración de VEXORA Academy.",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
