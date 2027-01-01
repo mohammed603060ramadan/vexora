@@ -123,7 +123,7 @@ function NetworkBackground() {
   );
 }
 
-function NetworkVisual() {
+function NetworkVisual({ t }: { t: (key: string) => string }) {
   return (
     <div className="relative mx-auto w-full max-w-[620px]">
       <div className="network-visual-glow" />
@@ -153,7 +153,7 @@ function NetworkVisual() {
 
             <div className="network-core">
               <div className="network-core-inner">
-                <span>CORE</span>
+                <span>{t("networkVisualCore")}</span>
                 <strong>VXR</strong>
               </div>
             </div>
@@ -186,7 +186,7 @@ function NetworkVisual() {
 
           <div className="network-stats">
             <div className="network-stat">
-              <span>Network</span>
+              <span>{t("networkVisualNetwork")}</span>
               <strong>98.7%</strong>
               <div className="network-stat-bar">
                 <i style={{ width: "98.7%" }} />
@@ -194,7 +194,7 @@ function NetworkVisual() {
             </div>
 
             <div className="network-stat">
-              <span>Security</span>
+              <span>{t("networkVisualSecurity")}</span>
               <strong>99.2%</strong>
               <div className="network-stat-bar">
                 <i style={{ width: "99.2%" }} />
@@ -202,7 +202,7 @@ function NetworkVisual() {
             </div>
 
             <div className="network-stat">
-              <span>Availability</span>
+              <span>{t("networkVisualAvailability")}</span>
               <strong>99.9%</strong>
               <div className="network-stat-bar">
                 <i style={{ width: "99.9%" }} />
@@ -212,7 +212,7 @@ function NetworkVisual() {
         </div>
 
         <div className="network-dashboard-footer">
-          <span>TRAFFIC MONITORING</span>
+          <span>{t("networkVisualTraffic")}</span>
 
           <div className="network-traffic">
             {Array.from({ length: 24 }).map((_, index) => (
@@ -226,7 +226,7 @@ function NetworkVisual() {
             ))}
           </div>
 
-          <span className="text-[#45a5ff]">LIVE</span>
+          <span className="text-[#45a5ff]">{t("networkVisualLive")}</span>
         </div>
       </div>
 
@@ -234,7 +234,7 @@ function NetworkVisual() {
         <div className="network-floating-icon">⌁</div>
 
         <div>
-          <p>LATENCY</p>
+          <p>{t("networkVisualLatency")}</p>
           <strong>12ms</strong>
         </div>
       </div>
@@ -245,8 +245,8 @@ function NetworkVisual() {
         </div>
 
         <div>
-          <p>FIREWALL</p>
-          <strong>ACTIVE</strong>
+          <p>{t("networkVisualFirewall")}</p>
+          <strong>{t("networkVisualActive")}</strong>
         </div>
       </div>
     </div>
@@ -371,7 +371,7 @@ export default function NetworksInfrastructurePage() {
                 </div>
               </div>
 
-              <NetworkVisual />
+              <NetworkVisual t={t} />
             </div>
           </div>
         </section>
@@ -555,7 +555,7 @@ export default function NetworksInfrastructurePage() {
               href="/services"
               className="transition hover:text-[#45a5ff]"
             >
-              Back to Services →
+              {t("networkBackServices")} →
             </Link>
           </div>
         </footer>
