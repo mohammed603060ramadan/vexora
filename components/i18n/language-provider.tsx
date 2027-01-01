@@ -2572,6 +2572,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentTechnologyFallback": "التقنية",
     "studentArticleFallback": "اقرأ المقال الكامل لمزيد من التفاصيل.",
     "studentMainWebsite": "الموقع الرئيسي",
+    "studentPriorityHigh": "عالية",
+    "studentPriorityMedium": "متوسطة",
+    "studentPriorityLow": "منخفضة",
   },
   "en": {
     "language": "Language",
@@ -5141,6 +5144,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentTechnologyFallback": "Technology",
     "studentArticleFallback": "Read the full article for more details.",
     "studentMainWebsite": "Main Website",
+    "studentPriorityHigh": "High",
+    "studentPriorityMedium": "Medium",
+    "studentPriorityLow": "Low",
   },
   "fr": {
     "language": "Langue",
@@ -7710,6 +7716,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentTechnologyFallback": "Technologie",
     "studentArticleFallback": "Lisez l’article complet pour plus de détails.",
     "studentMainWebsite": "Site principal",
+    "studentPriorityHigh": "Élevée",
+    "studentPriorityMedium": "Moyenne",
+    "studentPriorityLow": "Faible",
   },
   "de": {
     "language": "Sprache",
@@ -10279,6 +10288,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentTechnologyFallback": "Technologie",
     "studentArticleFallback": "Lesen Sie den vollständigen Artikel für weitere Details.",
     "studentMainWebsite": "Hauptwebsite",
+    "studentPriorityHigh": "Hoch",
+    "studentPriorityMedium": "Mittel",
+    "studentPriorityLow": "Niedrig",
   },
   "es": {
     "language": "Idioma",
@@ -12847,6 +12859,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "studentTechnologyFallback": "Tecnología",
     "studentArticleFallback": "Lee el artículo completo para obtener más detalles.",
     "studentMainWebsite": "Sitio principal",
+    "studentPriorityHigh": "Alta",
+    "studentPriorityMedium": "Media",
+    "studentPriorityLow": "Baja",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
