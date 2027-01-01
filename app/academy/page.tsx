@@ -335,7 +335,7 @@ function Icon({
 }
 
 export default function AcademyPage() {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const router = useRouter();
   const [userReady, setUserReady] = useState(false);
   const [usingSampleCourses, setUsingSampleCourses] = useState(false);
@@ -587,7 +587,7 @@ export default function AcademyPage() {
   }
 
   return (
-    <main
+    <main dir={dir}
       id="top"
       className="academy-page relative min-h-screen overflow-x-clip bg-[#070a10] text-white selection:bg-blue-500/30"
     >
