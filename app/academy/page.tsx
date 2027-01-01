@@ -971,20 +971,15 @@ export default function AcademyPage() {
             <div className="academy-reveal">
               <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-blue-300/20 bg-blue-400/[0.06] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-200 sm:text-xs">
                 <span className="h-1.5 w-1.5 rounded-full bg-blue-300" />
-                Learn. Build. Move forward.
+                {t("academyLearn")}
               </div>
 
               <h1 className="max-w-3xl text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-                Turn your
-                <span className="block bg-gradient-to-r from-[#a9cfff] via-[#65b4ff] to-[#e1e9f4] bg-clip-text pb-2 text-transparent">
-                  curiosity into
-                </span>
-                real-world skills.
+                {t("academyHeroTitle")}
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-gray-400 sm:text-lg">
-                Learn technology through structured courses, guided practice,
-                and hands-on workshops designed for your next step.
+                {t("academyHeroDesc")}
               </p>
 
               <div className="mt-9 flex flex-wrap gap-3">
@@ -993,7 +988,7 @@ export default function AcademyPage() {
                   onClick={() => scrollToSection("programs")}
                   className="academy-button academy-focus inline-flex items-center gap-3 rounded-lg bg-[#176fbd] px-6 py-3.5 font-semibold text-white hover:bg-[#2084dc]"
                 >
-                  Explore learning paths
+                  {t("academyExplorePaths")}
                   <Icon name="arrow" size={18} />
                 </button>
 
@@ -1003,7 +998,7 @@ export default function AcademyPage() {
                   className="academy-button academy-focus inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.02] px-6 py-3.5 font-semibold text-gray-200 hover:border-blue-300/40 hover:bg-white/[0.045]"
                 >
                   <Icon name="play" size={17} />
-                  How it works
+                  {t("academyHowWorks")}
                 </button>
               </div>
 
@@ -1013,13 +1008,13 @@ export default function AcademyPage() {
                     05<span className="text-blue-300">+</span>
                   </p>
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Technology fields
+                    {t("academyTechnologyFields")}
                   </p>
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-white">04</p>
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Learning formats
+                    {t("academyLearningFormats")}
                   </p>
                 </div>
                 <div>
@@ -1027,14 +1022,13 @@ export default function AcademyPage() {
                     01<span className="text-blue-300">→</span>
                   </p>
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Step at a time
+                    {t("academyStepAtTime")}
                   </p>
                 </div>
               </div>
 
               <p className="mt-4 text-xs leading-5 text-gray-600">
-                Sample programs for demonstration. Availability and enrollment
-                must be confirmed.
+                {t("academySampleNotice")}
               </p>
             </div>
 
@@ -1051,19 +1045,18 @@ export default function AcademyPage() {
                 >
                   <div className="absolute left-5 top-5 flex items-center gap-2 rounded-lg border border-white/15 bg-black/55 px-3 py-2 text-xs text-white backdrop-blur-md">
                     <Icon name="sparkles" size={15} className="text-blue-200" />
-                    Practical learning
+                    {t("academyPracticalLearning")}
                   </div>
 
                   <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/15 bg-[#080d16]/95 p-5 sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-200">
-                      Your next chapter starts here
+                      {t("academyNextChapter")}
                     </p>
                     <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
-                      Skills built by doing.
+                      {t("academySkillsDoing")}
                     </h2>
                     <p className="mt-2 text-sm leading-6 text-gray-300">
-                      Explore concepts, practice with purpose, and build
-                      projects that demonstrate what you have learned.
+                      {t("academyExploreConcepts")}
                     </p>
                   </div>
                 </div>
@@ -1116,14 +1109,13 @@ export default function AcademyPage() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-300">
-                The learning catalog
+                {t("academyCatalogEyebrow")}
               </p>
               <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
-                Find your next skill.
+                {t("academyFindSkill")}
               </h2>
               <p className="mt-4 max-w-xl leading-7 text-gray-400">
-                Explore sample learning paths across technology and business.
-                Filter the catalog to find a subject and format that fit you.
+                {t("academyCatalogIntro")}
               </p>
               {usingSampleCourses && <p className="mt-4 max-w-xl rounded-lg border border-amber-300/20 bg-amber-300/[0.05] px-4 py-3 text-xs leading-6 text-amber-100/80">Offline classroom programs are always available here. Courses published by the VEXORA team appear alongside them; administrator-managed course uploads remain unchanged.</p>}
               <div className="mt-5 flex flex-wrap gap-3"><Link href="/academy/categories" className="inline-flex items-center gap-2 rounded-xl border border-blue-300/25 bg-blue-400/[0.06] px-4 py-3 text-sm font-semibold text-blue-100 transition hover:border-blue-300/50 hover:bg-blue-400/10">{t("exploreTracks")} <span aria-hidden="true">↗</span></Link><Link href="/academy/courses" className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-white/25 hover:text-white">{t("courseDirectory")} <span aria-hidden="true">↗</span></Link></div>
@@ -1145,13 +1137,13 @@ export default function AcademyPage() {
                   type="search"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Try Python, security, routing..."
+                  placeholder={t("academyTrySearch")}
                   className="academy-focus w-full rounded-lg border border-white/10 bg-[#0b1018] py-3.5 pl-11 pr-12 text-sm text-white outline-none placeholder:text-gray-600 focus:border-blue-300/50"
                 />
                 {search && (
                   <button
                     type="button"
-                    aria-label="Clear search"
+                    aria-label={t("academyClearSearch")}
                     onClick={() => setSearch("")}
                     className="academy-focus absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-400 hover:bg-white/10 hover:text-white"
                   >
@@ -1164,7 +1156,7 @@ export default function AcademyPage() {
 
           <div
             className="mt-9 flex gap-2 overflow-x-auto pb-3"
-            aria-label="Filter courses by category"
+            aria-label={t("academyFilterCategory")}
           >
             {categories.map((item) => {
               const active = category === item;
@@ -1221,7 +1213,7 @@ export default function AcademyPage() {
 
           <div className="mb-5 mt-7 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500">
             <p aria-live="polite">
-              Showing{" "}
+              {t("academyShowing")}{" "}
               <span className="font-semibold text-white">
                 {filteredCourses.length}
               </span>{" "}
@@ -1235,7 +1227,7 @@ export default function AcademyPage() {
                 className="academy-focus inline-flex items-center gap-2 rounded-lg px-2 py-1 text-blue-200 hover:bg-blue-400/[0.06] hover:text-white"
               >
                 <Icon name="close" size={15} />
-                Clear filters
+                {t("academyClearFilters")}
               </button>
             )}
           </div>
@@ -1384,27 +1376,23 @@ export default function AcademyPage() {
 
               <div className="academy-glass absolute bottom-5 left-1/2 -translate-x-1/2 rounded-lg border border-white/10 px-5 py-3">
                 <p className="whitespace-nowrap text-sm font-semibold">
-                  Learn by doing
+                  {t("academyLearnByDoing")}
                 </p>
                 <p className="mt-1 whitespace-nowrap text-center text-xs text-gray-500">
-                  Practice · Feedback · Improve
+                  {t("academyPracticeFeedback")}
                 </p>
               </div>
             </div>
 
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-300">
-                The VEXORA approach
+                {t("academyApproach")}
               </p>
               <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-5xl">
-                More than lessons.
-                <span className="block bg-gradient-to-r from-[#a9cfff] to-[#65b4ff] bg-clip-text text-transparent">
-                  A path to practice.
-                </span>
+                {t("academyMoreLessons")}
               </h2>
               <p className="mt-5 leading-8 text-gray-400">
-                Our planned approach combines clear explanations, practical
-                exercises, and projects that help learners apply new concepts.
+                {t("academyApproachDesc")}
               </p>
 
               <div className="mt-8 space-y-5">
@@ -1414,9 +1402,9 @@ export default function AcademyPage() {
                       {step.number}
                     </span>
                     <div>
-                      <h3 className="font-semibold">{step.title}</h3>
+                      <h3 className="font-semibold">{t(step.number === "01" ? "academyStepTitle1" : step.number === "02" ? "academyStepTitle2" : "academyStepTitle3")}</h3>
                       <p className="mt-1 text-sm leading-6 text-gray-500">
-                        {step.description}
+                        {t(step.number === "01" ? "academyStepDesc1" : step.number === "02" ? "academyStepDesc2" : "academyStepDesc3")}
                       </p>
                     </div>
                   </div>
@@ -1428,7 +1416,7 @@ export default function AcademyPage() {
                 onClick={() => scrollToSection("programs")}
                 className="academy-button academy-focus mt-8 inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-gray-200 hover:border-blue-300/40 hover:bg-white/[0.035]"
               >
-                Find a learning path
+                {t("academyFindPath")}
                 <Icon name="arrow" size={17} />
               </button>
             </div>
@@ -1449,15 +1437,13 @@ export default function AcademyPage() {
             <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_0.8fr]">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-200">
-                  Recognition of your progress
+                  {t("academyProgress")}
                 </p>
                 <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-                  Every completed step counts.
+                  {t("academyEveryStep")}
                 </h2>
                 <p className="mt-5 max-w-xl leading-8 text-gray-400">
-                  VEXORA plans to offer certificates of completion for eligible
-                  programs. Requirements and availability will be explained
-                  before enrollment.
+                  {t("academyCertificateDesc")}
                 </p>
 
                 <div className="mt-6 flex items-start gap-3 text-sm leading-6 text-gray-400">
@@ -1467,8 +1453,7 @@ export default function AcademyPage() {
                     className="mt-0.5 shrink-0 text-blue-200"
                   />
                   <p>
-                    This is a sample design, not an issued credential and not a
-                    claim of government or third-party accreditation.
+                    {t("academyCertificateDisclaimer")}
                   </p>
                 </div>
 
@@ -1478,7 +1463,7 @@ export default function AcademyPage() {
                   className="academy-button academy-focus mt-8 inline-flex items-center gap-2 rounded-lg border border-blue-300/30 bg-blue-400/[0.08] px-5 py-3.5 text-sm font-semibold text-blue-100 hover:bg-blue-400/[0.14]"
                 >
                   <Icon name="award" size={18} />
-                  Preview certificate
+                  {t("academyCertificatePreview")}
                   <Icon name="arrow" size={16} />
                 </button>
               </div>
@@ -1510,7 +1495,7 @@ export default function AcademyPage() {
                     </p>
                     <div className="mx-auto my-5 h-px w-20 bg-[#a6b7ca]" />
                     <p className="text-xs leading-5 text-[#526b89]">
-                      A sample design for a future learning program.
+                      {t("academyCertificateSample")}
                     </p>
                     <div className="mt-7 flex justify-between border-t border-[#b1bfd0] pt-3 text-[8px] uppercase tracking-wider text-[#526b89]">
                       <span>VEXORA Academy</span>
@@ -1519,7 +1504,7 @@ export default function AcademyPage() {
                   </div>
                 </button>
                 <p className="mt-4 text-center text-xs text-gray-500">
-                  Select the certificate to open the full preview.
+                  {t("academyCertificateOpen")}
                 </p>
               </div>
             </div>
@@ -1531,22 +1516,20 @@ export default function AcademyPage() {
           <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b1019]/95 px-6 py-12 text-center sm:px-12 sm:py-16">
             <div className="relative">
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-200">
-                Your next step
+                {t("academyYourNextStep")}
               </p>
               <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold sm:text-5xl">
-                Ready to start learning?
+                {t("academyReadyLearn")}
               </h2>
               <p className="mx-auto mt-5 max-w-xl leading-7 text-gray-400">
-                Explore the sample programs and find a subject you want to
-                develop. Open a course to preview its topics and enrollment
-                interface.
+                {t("academyReadyDesc")}
               </p>
               <button
                 type="button"
                 onClick={() => scrollToSection("programs")}
                 className="academy-button academy-focus mt-8 inline-flex items-center gap-2 rounded-lg bg-[#176fbd] px-6 py-3.5 font-semibold hover:bg-[#2084dc]"
               >
-                Find a program
+                {t("academyFindProgram")}
                 <Icon name="arrow" size={18} />
               </button>
             </div>
@@ -1558,7 +1541,7 @@ export default function AcademyPage() {
           <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <a
               href="#top"
-              aria-label="Back to VEXORA Academy home"
+              aria-label={t("academyBackHome")}
               className="academy-focus inline-flex w-fit items-center gap-3 rounded-lg"
             >
               <Image
@@ -1573,7 +1556,7 @@ export default function AcademyPage() {
               </span>
             </a>
             <p className="text-sm text-gray-500">
-              Learn with purpose. Build with confidence.
+              {t("academyFooterLine")}
             </p>
             <p className="text-xs text-gray-600">
               © 2026 VEXORA. All rights reserved.
