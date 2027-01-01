@@ -1438,7 +1438,7 @@ export default function ClientPage() {
               <span>
                 {navItems.find(
                   (item) => item.id === activeView
-                )? .label.toUpperCase()}
+                 ) ? navLabel(navItems.find((item) => item.id === activeView)!).toUpperCase() : ""}
               </span>
             </p>
 
@@ -2179,7 +2179,7 @@ export default function ClientPage() {
                           <p className="mt-2 break-all text-xs text-slate-400">{registration.email}</p>
                           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
                             {registration.education_level && <span>{registration.education_level}</span>}
-                            <span>Submitted {new Intl.DateTimeFormat("en", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(registration.created_at))}</span>
+                            <span>Submitted {new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }).format(new Date(registration.created_at))}</span>
                           </div>
                         </div>
                       </div>
@@ -2230,7 +2230,7 @@ export default function ClientPage() {
 
                 <AnalyticsCard
                   label="Recorded budget"
-                  value={formatMoney(totalBudget)}
+                  value={formatMoney(totalBudget, locale)}
                   description="Total budget recorded across loaded projects."
                   icon="database"
                   accent="amber"
@@ -2690,7 +2690,7 @@ export default function ClientPage() {
                         <StatusBadge value={item.status} />
                       </div>
                       {item.message && <p className="mt-3 text-sm leading-6 text-slate-400">{item.message}</p>}
-                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[.07] pt-4 text-xs text-slate-500"><span>Submitted {formatDate(item.created_at)}</span><span className="font-mono">REQ-{item.id.slice(0, 8).toUpperCase()}</span></div>
+                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[.07] pt-4 text-xs text-slate-500"><span>Submitted {formatDate(item.created_at, locale)}</span><span className="font-mono">REQ-{item.id.slice(0, 8).toUpperCase()}</span></div>
                     </article>
                   ))}
                 </div>
