@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { TranslatedText } from "@/components/i18n/translated-text";
 
 export const instant = false;
 export const metadata: Metadata = {
-  title: "News & Announcements | VEXORA",
-  description: "Company news, technology insights and announcements from VEXORA.",
+  title: "VEXORA | News",
+  description: "VEXORA company news and technology updates.",
 };
 
 export default async function NewsIndexPage() {
@@ -23,16 +24,16 @@ export default async function NewsIndexPage() {
     <main className="min-h-screen bg-[#070b12] px-5 py-12 text-white sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header className="flex items-center justify-between border-b border-white/10 pb-6">
-          <Link href="/" className="text-sm font-semibold tracking-[0.22em]">VEXORA <span className="text-blue-400">/ NEWS</span></Link>
-          <nav className="flex gap-4 text-sm text-slate-400"><Link href="/" className="hover:text-white">Home</Link><Link href="/contact" className="hover:text-white">Contact</Link></nav>
+          <Link href="/" className="text-sm font-semibold tracking-[0.22em]">VEXORA <span className="text-blue-400">/ <TranslatedText k="news" /></span></Link>
+          <nav className="flex gap-4 text-sm text-slate-400"><Link href="/" className="hover:text-white"><TranslatedText k="home" /></Link><Link href="/contact" className="hover:text-white"><TranslatedText k="navContact" /></Link></nav>
         </header>
         <section className="py-16 sm:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-300">The VEXORA newsroom</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">News & Announcements</h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400">Company updates, technology insights and announcements from the VEXORA team.</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-300"><TranslatedText k="news" /></p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl"><TranslatedText k="news" /></h1>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400"><TranslatedText k="serviceIntro" /></p>
         </section>
         {data.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-16 text-center"><h2 className="text-xl font-semibold">No news published yet</h2><p className="mt-2 text-sm text-slate-400">New updates from VEXORA will appear here.</p></div>
+          <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-16 text-center"><h2 className="text-xl font-semibold"><TranslatedText k="noCourses" /></h2><p className="mt-2 text-sm text-slate-400"><TranslatedText k="courseDetailsSoon" /></p></div>
         ) : (
           <section className="grid gap-5 pb-20 md:grid-cols-2 lg:grid-cols-3">
             {data.map((article) => (
