@@ -14,7 +14,7 @@ const categories = [
 export default function AcademyCategoriesPage() {
   const { t, dir } = useLanguage();
   return (
-    <main dir={dir} className="min-h-screen bg-[#070a10} px-5 py-12 text-white sm:px-8 lg:py-16">
+    <main dir={dir} className="min-h-screen bg-[#070a10] px-5 py-12 text-white sm:px-8 lg:py-16">
       <div className="mx-auto max-w-7xl">
         <Link href="/academy" className="text-sm text-blue-300 transition hover:text-white">← {t("academyCategoriesBack")}</Link>
         <header className="mt-8 max-w-3xl">
