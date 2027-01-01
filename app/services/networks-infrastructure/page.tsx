@@ -513,15 +513,11 @@ export default function NetworksInfrastructurePage() {
                   </div>
 
                   <h2 className="mt-5 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
-                    Ready to strengthen
-                    <span className="block text-[#45a5ff]">
-                      your infrastructure?
-                    </span>
+                    {t("networkReadyTitle")}
                   </h2>
 
                   <p className="mt-6 max-w-2xl text-sm leading-8 text-white/40">
-                    Tell us about your network and IT requirements. Let&apos;s
-                    explore a practical solution for your business.
+                    {t("networkReadyIntro")}
                   </p>
                 </div>
 
