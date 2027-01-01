@@ -633,15 +633,15 @@ export default function ContactPage() {
                   >
                     <option value="">{t("contactServiceOptional")}</option>
                     <option value="Software Development">
-                      Software Development
+                      {t("contactSoftware")}
                     </option>
-                    <option value="Cybersecurity">Cybersecurity</option>
+                    <option value="Cybersecurity">{t("contactCybersecurity")}</option>
                     <option value="Networks & Infrastructure">
-                      Networks &amp; Infrastructure
+                      {t("contactNetworks")}
                     </option>
-                    <option value="Data Analytics">Data Analytics</option>
+                    <option value="Data Analytics">{t("contactAnalytics")}</option>
                     <option value="Digital Marketing">
-                      Digital Marketing
+                      {t("contactMarketing")}
                     </option>
                     <option value="Other">{t("contactOther")}</option>
                   </select>
