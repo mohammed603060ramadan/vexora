@@ -2117,9 +2117,9 @@ export default function ClientPage() {
           {activeView === "academy" && (
             <div className="view-enter space-y-6">
               <SectionTitle
-                eyebrow="VEXORA ACADEMY"
-                title="My Courses"
-                description="Track course applications submitted with this email address. Your registrations sync with the VEXORA Academy administration workspace."
+                eyebrow={t("clientAcademyNav")}
+                title={t("studentMyCourses")}
+                description={t("clientCoursesDesc")}
               />
               {academyError && (
                 <div role="alert" className="rounded-2xl border border-rose-400/20 bg-rose-400/[0.06] p-4 text-sm text-rose-200">
@@ -2183,7 +2183,7 @@ export default function ClientPage() {
           {activeView === "projects" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="DELIVERY & PROGRESS"
+                eyebrow={t("clientDeliveryProgress")}
                 title={t("myProjects")}
                 description={t("clientProjectsDesc")}
               />
@@ -2216,7 +2216,7 @@ export default function ClientPage() {
                 <AnalyticsCard
                   label={t("clientRecordedBudget")}
                   value={formatMoney(totalBudget, locale)}
-                  description="Total budget recorded across loaded projects."
+                  description={t("clientBudgetDesc")}
                   icon="database"
                   accent="amber"
                 />
@@ -2328,7 +2328,7 @@ export default function ClientPage() {
           {activeView === "tasks" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="WORK & {t("clientDeadline")}S"
+                eyebrow={t("clientWorkDeadlines")}
                 title={t("clientTasksControl")}
                 description={t("clientTasksSectionDesc")}
               />
@@ -2487,7 +2487,7 @@ export default function ClientPage() {
           {activeView === "profile" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="{t("clientAccountDetails")}"
+                eyebrow={t("clientAccountDetails")}
                 title={t("clientMyProfile")}
                 description={t("clientProfileDesc")}
               />
@@ -2644,9 +2644,9 @@ export default function ClientPage() {
           {activeView === "requests" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="{t("clientRequestTracker")}"
-                title="My Project Requests"
-                description="Requests submitted from the public VEXORA portfolio. Status and timestamps are loaded from your account's request records."
+                eyebrow={t("clientRequestTracker")}
+                title={t("clientMyRequests")}
+                description={t("clientRequestsDesc")}
               />
               {requestsError && <div role="alert" className="mb-5 rounded-xl border border-rose-300/20 bg-rose-300/[.06] p-4 text-sm text-rose-200">{requestsError}</div>}
               {requestsLoading ? (
@@ -2682,7 +2682,7 @@ export default function ClientPage() {
           {activeView === "technology" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="{t("clientTechnologyRadar")}"
+                eyebrow={t("clientTechnologyRadar")}
                 title={t("clientExploreTech")}
                 description={t("clientTechDesc")}
               />
