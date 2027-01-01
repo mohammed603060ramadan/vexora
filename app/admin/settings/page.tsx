@@ -264,7 +264,7 @@ export default function AdminSettingsPage() {
           const details = diagnostic
             ? [diagnostic.code, diagnostic.message, diagnostic.hint].filter(Boolean).join(" · ")
             : "";
-          throw new Error([result.error || "Could not load shared settings.", details].filter(Boolean).join(" — "));
+          throw new Error([result.error || t("settingsLoadFailed"), details].filter(Boolean).join(" — "));
         }
         if (!active) return;
         const saved = result.settings && typeof result.settings === "object" ? result.settings as Record<string, unknown> : {};
@@ -335,7 +335,7 @@ export default function AdminSettingsPage() {
     const name = newModuleName.trim();
     if (!name) return;
     if (modules.some((module) => module.name.toLowerCase() === name.toLowerCase())) {
-      setNotice("A module with this name already exists.");
+      setNotice(t("settingsModuleExists"));
       return;
     }
     setModules((current) => [...current, {
@@ -353,7 +353,7 @@ export default function AdminSettingsPage() {
   function deleteModule(module: ModuleItem) {
     if (!window.confirm(`${t("settingsConfirmRemoveModule")} "${module.name}"?`)) return;
     setModules((current) => current.filter((item) => item.id !== module.id));
-    setNotice("Module removed. Save settings to share this change.");
+    setNotice(t("settingsModuleRemovedNotice"));
   }
 
   function exportSettings() {
@@ -375,7 +375,7 @@ export default function AdminSettingsPage() {
     anchor.download = "vexora-settings.json";
     anchor.click();
     URL.revokeObjectURL(url);
-    setNotice("Settings configuration exported as a JSON file.");
+    setNotice(t("settingsExportedNotice"));
   }
 
   async function saveSettings() {
@@ -388,9 +388,9 @@ export default function AdminSettingsPage() {
         body: JSON.stringify({ settings: { company, website, branding, modules, preferences, security, integrations, advanced } }),
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || "Could not save shared settings.");
+      if (!response.ok || !result.success) throw new Error(result.error || t("settingsSaveFailed"));
       setSettingsLoadError("");
-      setNotice("Settings saved successfully to the shared VEXORA configuration.");
+      setNotice(t("settingsSavedNotice"));
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not save shared settings.");
     } finally {
@@ -434,7 +434,7 @@ export default function AdminSettingsPage() {
     });
     setSearch("");
     setModuleFilter("All");
-    setNotice("Form values reset to defaults. Save settings to persist the reset.");
+    setNotice(t("settingsResetNotice"));
   }
 
 
@@ -496,6 +496,7 @@ export default function AdminSettingsPage() {
     return pair ? { title: t(pair[0]), description: t(pair[1]) } : { title: item.title, description: item.description };
   };
 
+  const filterLabel = (value: string) => value === "All" ? t("settingsAllFilter") : value === "Enabled" ? t("settingsEnabled") : value === "Disabled" ? t("settingsDisabled") : categoryKeys[value] ? t(categoryKeys[value]) : value;
   const currentTab = tabs.find((tab) => tab.id === activeTab);
 
   return (
@@ -634,9 +635,9 @@ export default function AdminSettingsPage() {
                   <div className="space-y-4">
                     {[
                       { label: "companyProfile", value: company.name, color: "bg-blue-400" },
-                      { label: "Website domain", value: website.domain || "Not configured", color: "bg-cyan-400" },
-                      { label: "Primary locale", value: `${company.language.toUpperCase()} · ${company.timezone}`, color: "bg-violet-400" },
-                      { label: "Maintenance preference", value: website.maintenance ? "Enabled" : "Disabled", color: website.maintenance ? "bg-amber-400" : "bg-emerald-400" },
+                      { label: t("settingsWebsiteDomain"), value: website.domain || t("settingsNotConfigured"), color: "bg-cyan-400" },
+                      { label: t("settingsPrimaryLocale"), value: `${company.language.toUpperCase()} · ${company.timezone}`, color: "bg-violet-400" },
+                      { label: t("settingsMaintenanceLabel"), value: website.maintenance ? t("settingsEnabled") : t("settingsDisabled"), color: website.maintenance ? "bg-amber-400" : "bg-emerald-400" },
                     ].map((row) => (
                       <div key={row.label} className="flex items-center gap-3 border-b border-white/[0.05] pb-4 last:border-0 last:pb-0">
                         <span className={`h-2 w-2 rounded-full ${row.color}`} />
@@ -715,10 +716,10 @@ export default function AdminSettingsPage() {
               <>
                 <Panel title={t("settingsBrandIdentity")} description={t("settingsBrandIdentityDesc")}>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label={t("settingsPrimaryBrandColor")} value={branding.primary} onChange={(v) => updateBranding("primary", v)} hint="Hex color, for example #1687ff." />
+                    <Field label={t("settingsPrimaryBrandColor")} value={branding.primary} onChange={(v) => updateBranding("primary", v)} hint={t("settingsHexHint")} />
                     <Field label={t("settingsSecondaryBrandColor")} value={branding.secondary} onChange={(v) => updateBranding("secondary", v)} />
                     <Field label={t("settingsAccentColor")} value={branding.accent} onChange={(v) => updateBranding("accent", v)} />
-                    <Field label={t("settingsLogoPath")} value={branding.logoPath} onChange={(v) => updateBranding("logoPath", v)} hint="Current project uses /vexora-logo.png." />
+                    <Field label={t("settingsLogoPath")} value={branding.logoPath} onChange={(v) => updateBranding("logoPath", v)} hint={t("settingsCurrentLogoHint")} />
                     <Field label={t("settingsFaviconPath")} value={branding.faviconPath} onChange={(v) => updateBranding("faviconPath", v)} />
                   </div>
                   <div className="rounded-2xl border border-white/[0.08] bg-[#080c14] p-5">
@@ -756,7 +757,7 @@ export default function AdminSettingsPage() {
                       <Field label={t("settingsModuleName")} value={newModuleName} onChange={setNewModuleName} placeholder={t("moduleNameExample")} />
                       <label className="block text-sm text-slate-300">{t("settingsCategoryLabel")}
                         <select value={newModuleCategory} onChange={(event) => setNewModuleCategory(event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
-                          {["Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((category) => <option key={category} value={category}>{category}</option>)}
+                          {["Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((category) => <option key={category} value={category}>{filterLabel(category)}</option>)}
                         </select>
                       </label>
                       <button type="submit" className="rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-400">{t("add")}</button>
@@ -765,7 +766,7 @@ export default function AdminSettingsPage() {
                   <div className="grid gap-3 sm:grid-cols-3">
                     <label className="sm:col-span-2"><span className="sr-only">{t("settingsSearchModules")}</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchDepartmentsModules")} className="w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" /></label>
                     <select value={moduleFilter} onChange={(event) => setModuleFilter(event.target.value)} aria-label={t("filterModules")} className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
-                      {["All", "Enabled", "Disabled", "Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((item) => <option key={item} value={item}>{item}</option>)}
+                      {["All", "Enabled", "Disabled", "Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((item) => <option key={item} value={item}>{filterLabel(item)}</option>)}
                     </select>
                   </div>
                   <div className="space-y-2">
