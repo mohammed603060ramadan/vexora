@@ -1,47 +1,42 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const capabilities = [
   {
     number: "01",
-    title: "Network Design & Setup",
-    description:
-      "Network solutions designed around your business requirements, devices, and connectivity needs.",
+    titleKey: "networkCapabilityTitle1",
+    descriptionKey: "networkCapabilityDesc1",
     code: "NET//01",
   },
   {
     number: "02",
-    title: "Network Infrastructure",
-    description:
-      "Reliable infrastructure planning to support communication, connectivity, and daily operations.",
+    titleKey: "networkCapabilityTitle2",
+    descriptionKey: "networkCapabilityDesc2",
     code: "INFRA//02",
   },
   {
     number: "03",
-    title: "Network Security",
-    description:
-      "Security-focused network configurations that help reduce risks and protect business resources.",
+    titleKey: "networkCapabilityTitle3",
+    descriptionKey: "networkCapabilityDesc3",
     code: "SEC//03",
   },
   {
     number: "04",
-    title: "Server & System Setup",
-    description:
-      "Server and system environments configured to support your applications, users, and services.",
+    titleKey: "networkCapabilityTitle4",
+    descriptionKey: "networkCapabilityDesc4",
     code: "SRV//04",
   },
   {
     number: "05",
-    title: "Infrastructure Optimization",
-    description:
-      "Review and improve infrastructure performance, reliability, and resource utilization.",
+    titleKey: "networkCapabilityTitle5",
+    descriptionKey: "networkCapabilityDesc5",
     code: "OPT//05",
   },
   {
     number: "06",
-    title: "IT Consulting & Support",
-    description:
-      "Practical technical guidance to help you plan, maintain, and improve your IT environment.",
+    titleKey: "networkCapabilityTitle6",
+    descriptionKey: "networkCapabilityDesc6",
     code: "IT//06",
   },
 ];
@@ -49,27 +44,23 @@ const capabilities = [
 const process = [
   {
     number: "01",
-    title: "Discover",
-    description:
-      "Understand your business, current infrastructure, and connectivity requirements.",
+    titleKey: "networkProcessTitle1",
+    descriptionKey: "networkProcessDesc1",
   },
   {
     number: "02",
-    title: "Design",
-    description:
-      "Plan a solution that fits your operational needs and available resources.",
+    titleKey: "networkProcessTitle2",
+    descriptionKey: "networkProcessDesc2",
   },
   {
     number: "03",
-    title: "Implement",
-    description:
-      "Configure and implement the agreed infrastructure solution.",
+    titleKey: "networkProcessTitle3",
+    descriptionKey: "networkProcessDesc3",
   },
   {
     number: "04",
-    title: "Optimize",
-    description:
-      "Review the result and identify opportunities for improvement.",
+    titleKey: "networkProcessTitle4",
+    descriptionKey: "networkProcessDesc4",
   },
 ];
 
@@ -261,8 +252,9 @@ function NetworkVisual() {
 }
 
 export default function NetworksInfrastructurePage() {
+  const { t, dir } = useLanguage();
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
       <NetworkBackground />
 
       <div className="relative z-10">
@@ -503,11 +495,11 @@ export default function NetworksInfrastructurePage() {
                     </span>
 
                     <h3 className="mt-5 text-xl font-semibold">
-                      {step.title}
+                      {t(step.titleKey)}
                     </h3>
 
                     <p className="mt-4 text-sm leading-7 text-white/40">
-                      {step.description}
+                      {t(step.descriptionKey)}
                     </p>
 
                     <div className="mt-7 flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-white/20">
