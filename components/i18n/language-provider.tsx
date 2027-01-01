@@ -10373,6 +10373,20 @@ const messages: Record<Locale, Record<string, string>> = {
     "projectsHome": "Inicio",
     "enrollmentPending": "Pendiente",
     "enrollmentCancelled": "Cancelado",
+    "manageUsersDesc": "Gestiona cuentas, roles y acceso a la plataforma.",
+    "totalUsers": "Usuarios totales",
+    "liveAuth": "Autenticación en vivo",
+    "activeAccounts": "Cuentas activas",
+    "confirmedActive": "Cuentas activas confirmadas",
+    "pendingReview": "Revisión pendiente",
+    "awaitingReview": "Esperando revisión",
+    "internalTeam": "Equipo interno",
+    "adminsManagersStaff": "Administradores, gestores y personal",
+    "userDirectory": "Directorio de usuarios",
+    "usersDisplayed": "usuarios mostrados",
+    "searchUsers": "Buscar usuarios",
+    "allRoles": "Todos los roles",
+    "suspended": "Suspendido",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
