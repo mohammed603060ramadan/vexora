@@ -2155,6 +2155,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceVisualGrowth": "النمو",
     "serviceExploreTitle": "استكشف",
     "serviceExploreService": "استكشف الخدمة",
+    "serviceVisualMetric01": "منتجات رقمية",
+    "serviceVisualMetric02": "طبقة الحماية",
+    "serviceVisualMetric03": "البنية التحتية",
+    "serviceVisualMetric04": "الذكاء",
+    "serviceVisualMetric05": "النمو الرقمي",
   },
   "en": {
     "language": "Language",
@@ -4307,6 +4312,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceVisualGrowth": "GROWTH",
     "serviceExploreTitle": "Explore",
     "serviceExploreService": "Explore service",
+    "serviceVisualMetric01": "DIGITAL PRODUCTS",
+    "serviceVisualMetric02": "SECURITY LAYER",
+    "serviceVisualMetric03": "INFRASTRUCTURE",
+    "serviceVisualMetric04": "INTELLIGENCE",
+    "serviceVisualMetric05": "DIGITAL GROWTH",
   },
   "fr": {
     "language": "Langue",
@@ -6459,6 +6469,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceVisualGrowth": "CROISSANCE",
     "serviceExploreTitle": "Découvrir",
     "serviceExploreService": "Découvrir le service",
+    "serviceVisualMetric01": "PRODUITS NUMÉRIQUES",
+    "serviceVisualMetric02": "COUCHE DE SÉCURITÉ",
+    "serviceVisualMetric03": "INFRASTRUCTURE",
+    "serviceVisualMetric04": "INTELLIGENCE",
+    "serviceVisualMetric05": "CROISSANCE NUMÉRIQUE",
   },
   "de": {
     "language": "Sprache",
@@ -8611,6 +8626,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceVisualGrowth": "WACHSTUM",
     "serviceExploreTitle": "Entdecken",
     "serviceExploreService": "Leistung entdecken",
+    "serviceVisualMetric01": "DIGITALE PRODUKTE",
+    "serviceVisualMetric02": "SICHERHEITSSCHICHT",
+    "serviceVisualMetric03": "INFRASTRUKTUR",
+    "serviceVisualMetric04": "INTELLIGENZ",
+    "serviceVisualMetric05": "DIGITALES WACHSTUM",
   },
   "es": {
     "language": "Idioma",
@@ -10762,6 +10782,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceVisualGrowth": "CRECIMIENTO",
     "serviceExploreTitle": "Explorar",
     "serviceExploreService": "Explorar servicio",
+    "serviceVisualMetric01": "PRODUCTOS DIGITALES",
+    "serviceVisualMetric02": "CAPA DE SEGURIDAD",
+    "serviceVisualMetric03": "INFRAESTRUCTURA",
+    "serviceVisualMetric04": "INTELIGENCIA",
+    "serviceVisualMetric05": "CRECIMIENTO DIGITAL",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
