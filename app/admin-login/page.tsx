@@ -5,9 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const { t, dir } = useLanguage();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -31,7 +33,7 @@ export default function AdminLoginPage() {
       if (data.user?.app_metadata?.role !== "admin") {
         await supabase.auth.signOut();
         throw new Error(
-          "This account does not have administrator access."
+          t("adminLoginUnauthorized")
         );
       }
 
@@ -41,7 +43,7 @@ export default function AdminLoginPage() {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Unable to sign in. Please try again."
+          : t("adminLoginFailed")
       );
     } finally {
       setLoading(false);
@@ -49,7 +51,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-12 text-white">
+    <main dir={dir} className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-12 text-white">
       <section className="w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.04] p-8 shadow-2xl">
         <Link href="/" className="flex justify-center">
           <Image
@@ -64,11 +66,11 @@ export default function AdminLoginPage() {
 
         <div className="mt-8 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-400">
-            Secure Access
+            {t("adminLoginSecure")}
           </p>
-          <h1 className="mt-3 text-3xl font-bold">Admin Portal</h1>
+          <h1 className="mt-3 text-3xl font-bold">{t("adminLoginTitle")}</h1>
           <p className="mt-3 text-sm leading-6 text-slate-400">
-            Sign in with your authorized administrator account.
+            {t("adminLoginIntro")}
           </p>
         </div>
 
@@ -78,7 +80,7 @@ export default function AdminLoginPage() {
               htmlFor="admin-email"
               className="mb-2 block text-sm text-slate-300"
             >
-              Administrator email
+              {t("adminLoginEmail")}
             </label>
             <input
               id="admin-email"
@@ -107,7 +109,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="w-full rounded-lg border border-white/10 bg-slate-900 px-4 py-3 outline-none focus:border-cyan-400"
-              placeholder="Enter your password"
+              placeholder={t("adminLoginPasswordPlaceholder")}
             />
           </div>
 
@@ -125,7 +127,7 @@ export default function AdminLoginPage() {
             disabled={loading}
             className="w-full rounded-lg bg-cyan-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loading ? "Verifying access..." : "Sign in to Admin"}
+            {loading ? t("adminLoginVerifying") : t("adminLoginSubmit")}
           </button>
         </form>
 
@@ -133,7 +135,7 @@ export default function AdminLoginPage() {
           href="/"
           className="mt-6 block text-center text-sm text-slate-500 hover:text-white"
         >
-          Back to VEXORA website
+          {t("adminLoginBack")}
         </Link>
       </section>
     </main>
