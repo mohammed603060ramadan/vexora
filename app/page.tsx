@@ -369,7 +369,7 @@ function SocialIcon({ name }: { name: string }) {
 }
 
 export default function Home() {
-  const { t, dir } = useLanguage();
+  const { t, dir, locale } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [publishedEvents, setPublishedEvents] = useState<HomepageEvent[]>([]);
@@ -1263,7 +1263,7 @@ export default function Home() {
               <article key={project.id} className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition hover:border-blue-400/30">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">{project.status.replaceAll("_", " ")}</p>
                 <h3 className="mt-3 text-xl font-semibold text-white">{project.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-400">{project.description || "{t("homeDetailsSoon")}"}</p>
+                <p className="mt-3 text-sm leading-6 text-slate-400">{project.description || t("homeDetailsSoon")}</p>
               </article>
             ))}
           </div>
@@ -1297,12 +1297,12 @@ export default function Home() {
                   </span>
                 </div>
                 <h3 className="relative mt-5 text-xl font-semibold leading-snug text-white transition group-hover:text-blue-100">{event.title}</h3>
-                <p className="relative mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{event.description || "{t("homeEventDetailsSoon")}"}</p>
+                <p className="relative mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{event.description || t("homeEventDetailsSoon")}</p>
                 <div className="relative mt-5 space-y-3 border-t border-white/[0.08] pt-4 text-xs text-slate-400">
                   {event.event_date && (
                     <p className="flex items-center gap-2.5">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4 shrink-0 text-blue-300" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" /></svg>
-                      {new Intl.DateTimeFormat("en", { day: "2-digit", month: "long", year: "numeric" }).format(new Date(event.event_date + "T12:00:00"))}
+                      {new Intl.DateTimeFormat(locale, { day: "2-digit", month: "long", year: "numeric" }).format(new Date(event.event_date + "T12:00:00"))}
                     </p>
                   )}
                   {event.start_time && (
