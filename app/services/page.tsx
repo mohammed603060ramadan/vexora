@@ -104,7 +104,7 @@ const networkNodes = [
   { left: "88%", top: "58%", delay: "1.8s" },
 ];
 
-function ServiceVisual({ service }: { service: Service }) {
+function ServiceVisual({ service, t }: { service: Service; t: (key: string) => string }) {
   const visualClass =
     service.number === "01"
       ? "service-visual-software"
@@ -526,14 +526,14 @@ function ServiceVisual({ service }: { service: Service }) {
 }
 
 export default function ServicesPage() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [activeService, setActiveService] = useState(services[0]);
   const [time, setTime] = useState("");
 
   useEffect(() => {
     const updateTime = () => {
       setTime(
-        new Intl.DateTimeFormat("en-US", {
+        new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : locale === "es" ? "es-ES" : "en-US", {
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
@@ -663,7 +663,7 @@ ${code}`}
             <span className="h-px w-8 bg-blue-400/30" />
 
             <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-slate-600">
-              VXR / TECHNOLOGY PLATFORM
+              {t("serviceVexoraPlatform")}
             </span>
 
             <span className="h-px w-8 bg-blue-400/30" />
@@ -714,7 +714,7 @@ ${code}`}
             </div>
 
             <p className="mb-5 font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-blue-400">
-              VEXORA / WHAT WE DO
+              {t("serviceWhatWeDo")}
             </p>
 
             <h1 className="max-w-5xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:text-5xl lg:text-7xl">
@@ -898,7 +898,7 @@ ${code}`}
                 </span>
 
                 <span className="text-xs font-medium">
-                  {service.title}
+                  {t(`servicesOverviewTitle${service.number}`)}
                 </span>
 
                 {isActive && (
@@ -928,15 +928,15 @@ ${code}`}
                 </div>
 
                 <h3 className="text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
-                  {activeService.title}
+                  {t(`servicesOverviewTitle${activeService.number}`)}
                 </h3>
 
                 <p className="mt-5 text-sm leading-7 text-slate-400">
-                  {activeService.description}
+                  {t(`servicesOverviewDesc${activeService.number}`)}
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-2">
-                  {activeService.tags.map((tag) => (
+                  {t(`servicesOverviewTags${activeService.number}`).split("|").map((tag) => (
                     <span
                       key={tag}
                       className="rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2 text-[10px] text-slate-400 transition duration-300 hover:border-blue-400/20 hover:bg-blue-500/[0.04] hover:text-slate-300"
@@ -950,7 +950,7 @@ ${code}`}
                   href={activeService.href}
                   className="group mt-8 inline-flex items-center rounded-xl border border-blue-400/25 bg-blue-500/[0.06] px-5 py-3 text-xs font-semibold text-blue-300 transition duration-300 hover:border-blue-300/40 hover:bg-blue-500/[0.1] hover:shadow-[0_0_30px_rgba(22,135,255,0.08)]"
                 >
-                  Explore {activeService.title}
+                  {t("serviceExploreTitle")} {t(`servicesOverviewTitle${activeService.number}`)}
 
                   <span className="ml-3 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
                     ↗
@@ -960,7 +960,7 @@ ${code}`}
             </div>
 
             <div className="p-5 sm:p-7 lg:p-8">
-              <ServiceVisual service={activeService} />
+              <ServiceVisual service={activeService} t={t} />
             </div>
           </div>
         </div>
@@ -1012,11 +1012,11 @@ ${code}`}
                   </h3>
 
                   <p className="mt-4 min-h-[105px] text-sm leading-7 text-slate-500 transition-colors duration-300 group-hover:text-slate-400">
-                    {service.description}
+                    {t(`servicesOverviewDesc${service.number}`)}
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {service.tags.map((tag) => (
+                    {t(`servicesOverviewTags${service.number}`).split("|").map((tag) => (
                       <span
                         key={tag}
                         className="rounded-md border border-white/[0.06] bg-black/10 px-2.5 py-1.5 text-[9px] text-slate-500 transition duration-300 group-hover:border-blue-400/[0.12]"
