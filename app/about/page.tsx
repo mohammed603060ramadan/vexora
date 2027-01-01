@@ -1927,7 +1927,7 @@ export default function AboutPage() {
 
                   <Link
                     href={item.href}
-                    aria-label={`Explore ${item.title}`}
+                    aria-label={`${t("aboutExploreServices")}: ${t(item.titleKey)}`}
                     className="rounded-full border border-white/10 p-2.5 text-gray-400 transition hover:border-[#1687ff]/50 hover:bg-[#1687ff]/[0.06] hover:text-[#45a5ff] group-hover:border-[#1687ff]/40 group-hover:text-[#45a5ff]"
                   >
                     <ArrowUpRight />
