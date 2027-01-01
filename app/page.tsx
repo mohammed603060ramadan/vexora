@@ -712,7 +712,7 @@ export default function Home() {
               </Link>
 
               <Link href="/contact" className="button button-outline">
-                {t("homeStartConversation")}
+                {t("aboutStartConversation")}
               </Link>
             </div>
 
