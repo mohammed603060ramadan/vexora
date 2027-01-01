@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type IconName =
   | "software"
@@ -359,6 +360,7 @@ const services: Service[] = [
 ];
 
 export default function PrivacyPage() {
+  const { t, dir } = useLanguage();
   const [activeId, setActiveId] = useState<IconName>("software");
 
   const activeService = useMemo(
@@ -367,7 +369,7 @@ export default function PrivacyPage() {
   );
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05080d] text-[#f5f7fa]">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#05080d] text-[#f5f7fa]">
       {/* =========================
           Animated technical background
       ========================== */}
@@ -458,20 +460,15 @@ export default function PrivacyPage() {
 
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-400/15 bg-blue-500/[0.06] px-4 py-2 text-[10px] font-medium uppercase tracking-[0.25em] text-blue-300">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-400" />
-            VEXORA Technology Core
+            VEXORA / TECHNOLOGY
           </div>
 
           <h1 className="text-balance text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
-            Technology that moves
-            <span className="block bg-gradient-to-r from-blue-300 via-white to-cyan-300 bg-clip-text text-transparent">
-              your business forward.
-            </span>
+            {t("serviceWorkspaceTitle")}
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-            Explore the technology areas where VEXORA can help. Choose
-            an area from the sidebar to learn about the services and solutions we can
-            provide.
+            {t("serviceWorkspaceIntro")}
           </p>
         </div>
 
@@ -483,7 +480,7 @@ export default function PrivacyPage() {
           {/* Sidebar */}
           <aside className="lg:sticky lg:top-6 lg:h-fit">
             <nav
-              aria-label="VEXORA technology services"
+              aria-label={t("serviceWorkspaceNav")}
               className="flex gap-2 overflow-x-auto rounded-2xl border border-white/[0.07] bg-[#080d15]/80 p-2 backdrop-blur-xl lg:flex-col lg:overflow-visible"
             >
               {services.map((service) => {
@@ -541,7 +538,7 @@ export default function PrivacyPage() {
 
                       <div>
                         <div className="text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">
-                          VEXORA / SERVICE
+                          {t("serviceWorkspaceBadge")}
                         </div>
                         <div
                           className={`mt-1 text-xs font-semibold ${activeService.accent.text}`}
