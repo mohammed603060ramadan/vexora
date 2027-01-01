@@ -1,48 +1,43 @@
 ﻿/* eslint-disable react/jsx-no-comment-textnodes */
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const capabilities = [
   {
     number: "01",
-    title: "Web Development",
-    description:
-      "Responsive, modern websites designed to present your business professionally and turn visitors into potential customers.",
+    titleKey: "softwareCapabilityTitle1",
+    descriptionKey: "softwareCapabilityDesc1",
     code: "WEB//01",
   },
   {
     number: "02",
-    title: "Web Applications",
-    description:
-      "Interactive web applications that help your team manage workflows, serve customers, and simplify daily operations.",
+    titleKey: "softwareCapabilityTitle2",
+    descriptionKey: "softwareCapabilityDesc2",
     code: "APP//02",
   },
   {
     number: "03",
-    title: "Custom Software",
-    description:
-      "Software solutions tailored to your business processes, requirements, and long-term growth.",
+    titleKey: "softwareCapabilityTitle3",
+    descriptionKey: "softwareCapabilityDesc3",
     code: "SYS//03",
   },
   {
     number: "04",
-    title: "System Integration",
-    description:
-      "Connect your tools and platforms to improve information flow and reduce repetitive work.",
+    titleKey: "softwareCapabilityTitle4",
+    descriptionKey: "softwareCapabilityDesc4",
     code: "INT//04",
   },
   {
     number: "05",
-    title: "Maintenance & Support",
-    description:
-      "Ongoing technical support and improvements to help your digital products remain reliable and up to date.",
+    titleKey: "softwareCapabilityTitle5",
+    descriptionKey: "softwareCapabilityDesc5",
     code: "OPS//05",
   },
   {
     number: "06",
-    title: "UI/UX Implementation",
-    description:
-      "User-focused interfaces that make your digital products clear, accessible, and easy to use.",
+    titleKey: "softwareCapabilityTitle6",
+    descriptionKey: "softwareCapabilityDesc6",
     code: "UX//06",
   },
 ];
@@ -50,27 +45,23 @@ const capabilities = [
 const processSteps = [
   {
     number: "01",
-    title: "Discover",
-    description:
-      "We learn about your business, goals, users, and technical requirements.",
+    titleKey: "softwareProcessTitle1",
+    descriptionKey: "softwareProcessDesc1",
   },
   {
     number: "02",
-    title: "Plan",
-    description:
-      "We define the scope, priorities, solution architecture, and delivery plan.",
+    titleKey: "softwareProcessTitle2",
+    descriptionKey: "softwareProcessDesc2",
   },
   {
     number: "03",
-    title: "Build",
-    description:
-      "We develop and test your solution with a focus on quality and usability.",
+    titleKey: "softwareProcessTitle3",
+    descriptionKey: "softwareProcessDesc3",
   },
   {
     number: "04",
-    title: "Deliver",
-    description:
-      "We prepare your solution for launch and help you plan the next improvements.",
+    titleKey: "softwareProcessTitle4",
+    descriptionKey: "softwareProcessDesc4",
   },
 ];
 
@@ -221,8 +212,9 @@ function CodeVisual() {
 }
 
 export default function SoftwareDevelopmentPage() {
+  const { t, dir } = useLanguage();
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
       <TechBackground />
 
       <div className="relative z-10">
@@ -463,11 +455,11 @@ export default function SoftwareDevelopmentPage() {
                     </p>
 
                     <h3 className="mt-4 text-xl font-semibold">
-                      {capability.title}
+                      {t(capability.titleKey)}
                     </h3>
 
                     <p className="mt-4 text-sm leading-7 text-white/45">
-                      {capability.description}
+                      {t(capability.descriptionKey)}
                     </p>
                   </div>
 
@@ -519,11 +511,11 @@ export default function SoftwareDevelopmentPage() {
                     </p>
 
                     <h3 className="mt-4 text-xl font-semibold">
-                      {step.title}
+                      {t(step.titleKey)}
                     </h3>
 
                     <p className="mt-3 text-sm leading-7 text-white/40">
-                      {step.description}
+                      {t(step.descriptionKey)}
                     </p>
 
                     <div className="mt-7 flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-white/20">
