@@ -2733,6 +2733,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc4": "أدوات المطورين وتحديثات المنصة وإعلانات المنظومة.",
     "clientNotScheduled": "غير محدد الموعد",
     "clientNotSpecified": "غير محدد",
+    "studentDateUnavailable": "التاريخ غير متاح",
   },
   "en": {
     "language": "Language",
@@ -5463,6 +5464,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc4": "Developer tools, platform updates and ecosystem announcements.",
     "clientNotScheduled": "Not scheduled",
     "clientNotSpecified": "Not specified",
+    "studentDateUnavailable": "Date unavailable",
   },
   "fr": {
     "language": "Langue",
@@ -8193,6 +8195,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc4": "Outils développeur, mises à jour de plateforme et annonces de l’écosystème.",
     "clientNotScheduled": "Non planifié",
     "clientNotSpecified": "Non précisé",
+    "studentDateUnavailable": "Date indisponible",
   },
   "de": {
     "language": "Sprache",
@@ -10923,6 +10926,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc4": "Entwicklertools, Plattformupdates und Ökosystem-Ankündigungen.",
     "clientNotScheduled": "Nicht geplant",
     "clientNotSpecified": "Nicht angegeben",
+    "studentDateUnavailable": "Datum nicht verfügbar",
   },
   "es": {
     "language": "Idioma",
@@ -13652,6 +13656,7 @@ const messages: Record<Locale, Record<string, string>> = {
     "clientResourceDesc4": "Herramientas para desarrolladores, actualizaciones de plataforma y novedades del ecosistema.",
     "clientNotScheduled": "Sin programar",
     "clientNotSpecified": "No especificado",
+    "studentDateUnavailable": "Fecha no disponible",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
