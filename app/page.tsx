@@ -701,9 +701,7 @@ export default function Home() {
             </h1>
 
             <p className="hero-description reveal">
-              VEXORA brings software engineering, cybersecurity, networks,
-              data analytics, and digital marketing together to help
-              businesses build with clarity and move forward with confidence.
+              {t("homeHeroIntro")}
             </p>
 
             <div className="hero-actions reveal">
@@ -801,7 +799,7 @@ export default function Home() {
           </div>
 
           <p className="section-intro">
-            From your first idea to your next stage of growth, explore
+            {t("homeServicesIntro")}
             services designed to solve real problems and create practical
             value.
           </p>
@@ -855,7 +853,7 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-cyan-400/[0.07] blur-[110px]" />
         <div className="page-width relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-3xl">
-            <p className="section-kicker">VEXORA ADVISORY / COMPLIMENTARY SESSION</p>
+            <p className="section-kicker">{t("homeConsultKicker")}</p>
             <h2 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-5xl">{t("homeFreeConsultation")}</h2>
             <p className="mt-5 max-w-2xl text-sm leading-8 text-slate-300 sm:text-base">{t("homeConsultIntro")}</p>
           </div>
@@ -900,14 +898,14 @@ export default function Home() {
             </h2>
 
             <p>
-              We combine technical thinking with a clear understanding of
+              {t("aboutWho1")}
               business needs. Our goal is to recommend and build solutions
               that are useful, secure, and made to support the people who use
               them.
             </p>
 
             <p>
-              Our work connects software, security, infrastructure, data, and
+              {t("aboutWho2")}
               digital strategy—so technology can work as one coherent system.
             </p>
 
@@ -932,7 +930,7 @@ export default function Home() {
           </div>
 
           <p className="section-intro">
-            Training paths for learners who want to understand technology,
+            {t("homeAcademyIntro")}
             practise useful skills, and keep developing.
           </p>
         </div>
@@ -1024,7 +1022,7 @@ export default function Home() {
               <h3>{t("homeProjectTitle")}</h3>
 
               <p>
-                Tell us about your business, project goals, and the challenges
+                {t("homeBusinessIntro")}
                 you want to solve. Share the details through our client inquiry
                 form.
               </p>
@@ -1048,7 +1046,7 @@ export default function Home() {
               <h3>{t("homeLearnTitle")}</h3>
 
               <p>
-                Explore technology training and send your registration through
+                {t("homeStudentIntro")}
                 the student form. Course availability and details are provided
                 through the Academy.
               </p>
@@ -1148,7 +1146,7 @@ export default function Home() {
               </span>
 
               <span>
-                <small>EMAIL</small>
+                <small>{t("homeEmailLabel")}</small>
                 <strong>{EMAIL}</strong>
               </span>
 
@@ -1168,8 +1166,8 @@ export default function Home() {
               </span>
 
               <span>
-                <small>WHATSAPP</small>
-                <strong>Chat with VEXORA</strong>
+                <small>{t("homeWhatsappLabel")}</small>
+                <strong>{t("homeChatVexora")}</strong>
               </span>
 
               <span className="contact-arrow" aria-hidden="true">
@@ -1183,7 +1181,7 @@ export default function Home() {
               </span>
 
               <span>
-                <small>CONTACT PAGE</small>
+                <small>{t("homeContactMore")}</small>
                 <strong>More ways to reach us</strong>
               </span>
 
@@ -1215,7 +1213,7 @@ export default function Home() {
             </h2>
 
             <p>
-              Follow VEXORA across our social channels and stay close to new
+              {t("homeSocialIntro")}
               technology, projects, insights, and updates.
             </p>
           </div>
@@ -1239,7 +1237,7 @@ export default function Home() {
 
                 <span className="social-link-copy">
                   <strong>{social.name}</strong>
-                  <small>OPEN PROFILE</small>
+                  <small>{t("homeOpenProfile")}</small>
                 </span>
 
                 <span className="social-arrow" aria-hidden="true">
@@ -1344,12 +1342,12 @@ export default function Home() {
             />
           </Link>
 
-          <p>Technology that moves your business forward.</p>
+          <p>{t("homeFooterLine")}</p>
 
           <div className="footer-links">
             <Link href="/services">{t("navServices")}</Link>
             <Link href="/about">{t("navAbout")}</Link>
-            <Link href="/academy">Academy</Link>
+            <Link href="/academy">{t("homeAcademyLink")}</Link>
             <Link href="/events">{t("navEvents")}</Link>
             <Link href="/projects">{t("navProjects")}</Link>
             <Link href="/contact">{t("navContact")}</Link>
