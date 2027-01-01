@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type PublicProjectMedia = {
   id: string;
@@ -637,6 +638,7 @@ function whatsappLink(title: string) {
 }
 
 export default function ProjectsPage() {
+  const { t, dir } = useLanguage();
   const [publishedProjects, setPublishedProjects] = useState<PublicProject[]>([]);
 
   useEffect(() => {
@@ -656,7 +658,7 @@ export default function ProjectsPage() {
     return () => { active = false; };
   }, []);
   return (
-    <main className="projects-page min-h-screen overflow-hidden bg-[#04070b] text-white">
+    <main dir={dir} className="projects-page min-h-screen overflow-hidden bg-[#04070b] text-white">
       <style>{`
         .projects-page {
           --blue: #1687ff;
@@ -2178,7 +2180,7 @@ export default function ProjectsPage() {
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[#7e8ea1]">
               Every module below represents a real area of technology that
               VEXORA can provide. Click the service icon or{" "}
-              <span className="text-[#45a5ff]">View details</span> to open the
+              <span className="text-[#45a5ff]">{t("projectsViewDetails")}</span> to open the
               full service scope.
             </p>
           </div>
@@ -2386,8 +2388,8 @@ export default function ProjectsPage() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <span className="section-label">03 / FEATURED WORK</span>
-                <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#e6f1fb] sm:text-4xl">Selected VEXORA projects</h2>
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-[#7e8ea1]">Real work selected by the VEXORA team — with project media, progress, and details.</p>
+                <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#e6f1fb] sm:text-4xl">{t("projectsPageTitle")}</h2>
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-[#7e8ea1]">{t("projectsPageIntro")}</p>
               </div>
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/[0.06] px-4 py-2 font-mono text-[10px] tracking-[.12em] text-blue-200">
                 <i className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />
@@ -2430,7 +2432,7 @@ export default function ProjectsPage() {
                       <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-400">{project.description || "Project details will be shared soon."}</p>
                       <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4 text-xs text-slate-500">
                         <span>{project.deadline ? `Target: ${project.deadline}` : "VEXORA selected work"}</span>
-                        <span className="inline-flex items-center gap-2 font-semibold text-blue-200 transition group-hover:gap-3">Project overview <ArrowUpRight /></span>
+                        <span className="inline-flex items-center gap-2 font-semibold text-blue-200 transition group-hover:gap-3">{t("projectsOverview")} <ArrowUpRight /></span>
                       </div>
                     </div>
                   </article>
