@@ -1767,6 +1767,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningReady": "هل أنت مستعد لبدء التعلم مع VEXORA؟",
     "homeFreeLearning": "التعلم متاح مجانًا",
     "homeFooterLine": "تقنية تدفع أعمالك إلى الأمام.",
+    "closeMenu": "إغلاق القائمة",
+    "openMenu": "فتح القائمة",
+    "mainNavigation": "التنقل الرئيسي",
   },
   "en": {
     "language": "Language",
@@ -3531,6 +3534,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningReady": "Ready to start learning with VEXORA?",
     "homeFreeLearning": "Learning is free",
     "homeFooterLine": "Technology that moves your business forward.",
+    "closeMenu": "Close navigation menu",
+    "openMenu": "Open navigation menu",
+    "mainNavigation": "Main navigation",
   },
   "fr": {
     "language": "Langue",
@@ -5295,6 +5301,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningReady": "Prêt à commencer à apprendre avec VEXORA ?",
     "homeFreeLearning": "L’apprentissage est gratuit",
     "homeFooterLine": "La technologie qui fait avancer votre entreprise.",
+    "closeMenu": "Fermer le menu",
+    "openMenu": "Ouvrir le menu",
+    "mainNavigation": "Navigation principale",
   },
   "de": {
     "language": "Sprache",
@@ -7059,6 +7068,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningReady": "Bereit, mit VEXORA zu lernen?",
     "homeFreeLearning": "Lernen ist kostenlos",
     "homeFooterLine": "Technologie, die Ihr Unternehmen voranbringt.",
+    "closeMenu": "Menü schließen",
+    "openMenu": "Menü öffnen",
+    "mainNavigation": "Hauptnavigation",
   },
   "es": {
     "language": "Idioma",
@@ -8807,6 +8819,9 @@ const messages: Record<Locale, Record<string, string>> = {
     "homeLearningReady": "¿Listo para empezar a aprender con VEXORA?",
     "homeFreeLearning": "El aprendizaje es gratuito",
     "homeFooterLine": "Tecnología que impulsa tu negocio.",
+    "closeMenu": "Cerrar menú",
+    "openMenu": "Abrir menú",
+    "mainNavigation": "Navegación principal",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
