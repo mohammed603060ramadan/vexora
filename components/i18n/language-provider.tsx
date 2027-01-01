@@ -1802,6 +1802,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceWorkspaceMore": "اعرف المزيد",
     "serviceWorkspaceBadge": "VEXORA / الخدمة",
     "serviceWorkspaceDiscuss": "ناقش احتياجاتك التقنية",
+    "workspaceSubtitle1": "نحوّل الأفكار إلى منتجات رقمية قابلة للتوسع",
+    "workspaceSubtitle2": "نقلل المخاطر الرقمية عبر تقييمات وحلول حماية عملية",
+    "workspaceSubtitle3": "نبني بنية موثوقة تحافظ على اتصال الفرق والأنظمة",
+    "workspaceSubtitle4": "نحوّل البيانات إلى رؤى تدعم القرارات",
+    "workspaceSubtitle5": "نصمم حملات رقمية للوصول إلى الجمهور المناسب",
   },
   "en": {
     "language": "Language",
@@ -3601,6 +3606,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceWorkspaceMore": "Learn more",
     "serviceWorkspaceBadge": "VEXORA / SERVICE",
     "serviceWorkspaceDiscuss": "Discuss your technology needs",
+    "workspaceSubtitle1": "We turn ideas into scalable digital products",
+    "workspaceSubtitle2": "We reduce digital risk through practical assessments and protection",
+    "workspaceSubtitle3": "We build reliable foundations that keep teams and systems connected",
+    "workspaceSubtitle4": "We turn data into insights that support decisions",
+    "workspaceSubtitle5": "We design digital campaigns that reach the right audience",
   },
   "fr": {
     "language": "Langue",
@@ -5400,6 +5410,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceWorkspaceMore": "En savoir plus",
     "serviceWorkspaceBadge": "VEXORA / SERVICE",
     "serviceWorkspaceDiscuss": "Parler de vos besoins technologiques",
+    "workspaceSubtitle1": "Nous transformons les idées en produits numériques évolutifs",
+    "workspaceSubtitle2": "Nous réduisons les risques numériques grâce à des évaluations et protections concrètes",
+    "workspaceSubtitle3": "Nous créons des bases fiables pour connecter équipes et systèmes",
+    "workspaceSubtitle4": "Nous transformons les données en informations utiles à la décision",
+    "workspaceSubtitle5": "Nous concevons des campagnes numériques pour toucher le bon public",
   },
   "de": {
     "language": "Sprache",
@@ -7199,6 +7214,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceWorkspaceMore": "Mehr erfahren",
     "serviceWorkspaceBadge": "VEXORA / LEISTUNG",
     "serviceWorkspaceDiscuss": "Technologiebedarf besprechen",
+    "workspaceSubtitle1": "Wir verwandeln Ideen in skalierbare digitale Produkte",
+    "workspaceSubtitle2": "Wir reduzieren digitale Risiken durch praktische Prüfungen und Schutzmaßnahmen",
+    "workspaceSubtitle3": "Wir schaffen zuverlässige Grundlagen für vernetzte Teams und Systeme",
+    "workspaceSubtitle4": "Wir verwandeln Daten in entscheidungsrelevante Erkenntnisse",
+    "workspaceSubtitle5": "Wir entwickeln digitale Kampagnen für die passende Zielgruppe",
   },
   "es": {
     "language": "Idioma",
@@ -8982,6 +9002,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceWorkspaceMore": "Saber más",
     "serviceWorkspaceBadge": "VEXORA / SERVICIO",
     "serviceWorkspaceDiscuss": "Hablar de tus necesidades tecnológicas",
+    "workspaceSubtitle1": "Convertimos ideas en productos digitales escalables",
+    "workspaceSubtitle2": "Reducimos riesgos digitales con evaluaciones y protección práctica",
+    "workspaceSubtitle3": "Creamos bases fiables que conectan equipos y sistemas",
+    "workspaceSubtitle4": "Convertimos datos en información útil para decidir",
+    "workspaceSubtitle5": "Diseñamos campañas digitales para llegar al público adecuado",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
