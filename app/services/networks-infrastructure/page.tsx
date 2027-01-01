@@ -287,37 +287,29 @@ export default function NetworksInfrastructurePage() {
               <Link
                 href="/"
                 className="transition duration-300 hover:text-[#45a5ff]"
-              >
-                Home
-              </Link>
+              >{t("serviceNavHome")}</Link>
 
               <Link
                 href="/services"
                 className="text-[#45a5ff] transition duration-300"
-              >
-                Services
-              </Link>
+              >{t("serviceNavServices")}</Link>
 
               <Link
                 href="/#about"
                 className="transition duration-300 hover:text-[#45a5ff]"
-              >
-                About
-              </Link>
+              >{t("serviceNavAbout")}</Link>
 
               <Link
                 href="/contact"
                 className="transition duration-300 hover:text-[#45a5ff]"
-              >
-                Contact
-              </Link>
+              >{t("serviceNavContact")}</Link>
             </nav>
 
             <Link
               href="/contact"
               className="network-primary-button rounded-full px-5 py-3 text-sm font-semibold"
             >
-              Let&apos;s Talk <span aria-hidden="true">↗</span>
+              {t("serviceTalk")} <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </header>
@@ -333,9 +325,7 @@ export default function NetworksInfrastructurePage() {
                 >
                   <span className="transition-transform duration-300 group-hover:-translate-x-1">
                     ←
-                  </span>
-                  Back to Services
-                </Link>
+                  </span>{t("serviceBackToServices")}</Link>
 
                 <div className="mt-10 flex items-center gap-3">
                   <span className="h-px w-10 bg-[#1687ff]" />
@@ -372,9 +362,7 @@ export default function NetworksInfrastructurePage() {
                   <a
                     href="#capabilities"
                     className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.02] px-7 py-4 font-semibold text-white/70 backdrop-blur-md transition duration-300 hover:border-[#45a5ff]/50 hover:text-[#45a5ff]"
-                  >
-                    Explore Capabilities
-                  </a>
+                  >{t("serviceExploreCapabilities")}</a>
                 </div>
 
                 <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/[0.08] pt-7 text-[10px] tracking-[0.16em] text-white/30 sm:text-xs">
@@ -401,9 +389,7 @@ export default function NetworksInfrastructurePage() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-10 bg-[#1687ff]" />
 
-                  <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">
-                    OUR EXPERTISE
-                  </p>
+                  <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">{t("serviceOurExpertise")}</p>
                 </div>
 
                 <h2 className="mt-5 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
@@ -451,9 +437,7 @@ export default function NetworksInfrastructurePage() {
                   </div>
 
                   <div className="mt-8 flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-white/20 transition group-hover:text-[#45a5ff]/70">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#1687ff] shadow-[0_0_12px_rgba(22,135,255,.8)]" />
-                    Infrastructure Module
-                  </div>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#1687ff] shadow-[0_0_12px_rgba(22,135,255,.8)]" />{t("serviceInfrastructureModule")}</div>
                 </article>
               ))}
             </div>
@@ -469,9 +453,7 @@ export default function NetworksInfrastructurePage() {
               <div className="flex items-center gap-3">
                 <span className="h-px w-10 bg-[#1687ff]" />
 
-                <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">
-                  HOW WE WORK
-                </p>
+                <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">{t("serviceHowWeWork")}</p>
               </div>
 
               <h2 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
@@ -530,9 +512,7 @@ export default function NetworksInfrastructurePage() {
                   <div className="flex items-center gap-3">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-[#6ee7b7] shadow-[0_0_14px_rgba(110,231,183,.9)]" />
 
-                    <p className="text-xs font-semibold tracking-[0.25em] text-[#45a5ff]">
-                      LET&apos;S CONNECT
-                    </p>
+                    <p className="text-xs font-semibold tracking-[0.25em] text-[#45a5ff]">{t("serviceLetsConnect")}</p>
                   </div>
 
                   <h2 className="mt-5 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
