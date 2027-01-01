@@ -1,6 +1,9 @@
+"use client";
+
 /* eslint-disable react/jsx-no-comment-textnodes */
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const values = [
   {
@@ -502,8 +505,9 @@ function CapabilityVisual({ type }: { type: string }) {
 }
 
 export default function AboutPage() {
+  const { t, dir } = useLanguage();
   return (
-    <main className="about-page min-h-screen overflow-hidden bg-[#06090e] text-white">
+    <main dir={dir} className="about-page min-h-screen overflow-hidden bg-[#06090e] text-white">
       <style>{`
         .about-page {
           --about-blue: #1687ff;
@@ -1717,21 +1721,18 @@ export default function AboutPage() {
 
             <p className="eyebrow mb-6 flex items-center gap-3 text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
               <span className="h-px w-8 bg-[#45a5ff] shadow-[0_0_8px_#1687ff]" />
-              About VEXORA
+               {t("aboutEyebrow")} 
             </p>
 
             <h1 className="max-w-4xl text-4xl font-bold leading-[1.04] tracking-[-.035em] sm:text-5xl lg:text-7xl">
-              Technology with purpose.
+              {t("aboutTitle")}
               <span className="text-gradient mt-3 block">
-                Solutions built for what’s next.
+                {t("aboutTitleSecond")}
               </span>
             </h1>
 
             <p className="mt-7 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
-              We bring software engineering, cybersecurity, network
-              infrastructure, data analytics, and digital marketing together
-              to help businesses build with clarity and move forward with
-              confidence.
+              {t("aboutIntro")}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -1739,7 +1740,7 @@ export default function AboutPage() {
                 href="/services"
                 className="group inline-flex items-center gap-3 rounded-lg bg-[#1687ff] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_35px_rgba(22,135,255,.2)] transition hover:-translate-y-0.5 hover:bg-[#0875e5] hover:shadow-[0_0_45px_rgba(22,135,255,.3)]"
               >
-                Explore our services
+                {t("aboutExploreServices")}
                 <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight />
                 </span>
@@ -1749,7 +1750,7 @@ export default function AboutPage() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 rounded-lg border border-white/12 bg-white/[0.025] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-[#45a5ff]/60 hover:bg-[#1687ff]/[0.045] hover:text-[#8fcaff]"
               >
-                Start a conversation
+                {t("aboutStartConversation")}
                 <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight />
                 </span>
@@ -1860,11 +1861,11 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10 lg:py-28">
           <div>
             <p className="eyebrow mb-5 text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
-              Who We Are
+              {t("aboutWho")}
             </p>
 
             <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              A technology partner for a changing world.
+              {t("aboutPartner")}
             </h2>
 
             <div className="mt-7 flex items-center gap-3">
@@ -1875,20 +1876,15 @@ export default function AboutPage() {
 
           <div className="space-y-5 text-base leading-8 text-gray-400">
             <p>
-              Technology should solve real problems, create opportunities, and
-              make businesses more capable of achieving their goals.
+              {t("aboutWho1")}
             </p>
 
             <p>
-              That belief drives our approach at VEXORA. We bring together
-              digital expertise across multiple disciplines to help
-              organizations build, protect, and improve their technology.
+              {t("aboutWho2")}
             </p>
 
             <p>
-              From developing software to strengthening digital security and
-              turning data into insights, our focus is on useful solutions,
-              thoughtful execution, and long-term value.
+              {t("aboutWho3")}
             </p>
           </div>
         </div>
@@ -1900,22 +1896,21 @@ export default function AboutPage() {
           <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="eyebrow mb-5 text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
-                What We Do
+                {t("aboutWhat")}
               </p>
 
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Connected expertise. Practical outcomes.
+                {t("aboutConnected")}
               </h2>
 
               <p className="mt-5 leading-7 text-gray-400">
-                Explore the disciplines we bring together to help businesses
-                move forward with confidence.
+                {t("aboutExploreDisciplines")}
               </p>
             </div>
 
             <div className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[.14em] text-gray-600 lg:flex">
               <span className="h-px w-8 bg-white/10" />
-              VEXORA CAPABILITIES
+              {t("aboutCapabilities")}
             </div>
           </div>
 
@@ -1972,21 +1967,20 @@ export default function AboutPage() {
         <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <div>
             <p className="eyebrow mb-5 text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
-              What Guides Us
+              {t("aboutValues")}
             </p>
 
             <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-              The principles behind our work.
+              {t("aboutPrinciples")}
             </h2>
 
             <p className="mt-5 max-w-md leading-7 text-gray-400">
-              Good technology starts with clear thinking, responsible
-              execution, and a real understanding of the people who use it.
+              {t("aboutPrinciplesIntro")}
             </p>
 
             <div className="mt-8 hidden items-center gap-3 font-mono text-[9px] uppercase tracking-[.15em] text-gray-600 sm:flex">
               <span className="h-px w-10 bg-white/10" />
-              Core operating principles
+              {t("aboutCorePrinciples")}
             </div>
           </div>
 
@@ -2036,16 +2030,15 @@ export default function AboutPage() {
             </div>
 
             <p className="eyebrow text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
-              Let’s Build Something Better
+              {t("aboutCta")}
             </p>
 
             <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Have a challenge in mind? Let’s work on it together.
+              {t("aboutChallenge")}
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl leading-7 text-gray-400">
-              Tell us what you’re working toward. We’ll help you explore a
-              practical path from challenge to solution.
+              {t("aboutCtaIntro")}
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -2053,7 +2046,7 @@ export default function AboutPage() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 rounded-lg bg-[#1687ff] px-6 py-3.5 text-sm font-semibold shadow-[0_0_30px_rgba(22,135,255,.18)] transition hover:-translate-y-0.5 hover:bg-[#0875e5]"
               >
-                Discuss your project
+                {t("aboutDiscuss")}
                 <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight />
                 </span>
@@ -2063,7 +2056,7 @@ export default function AboutPage() {
                 href="/services"
                 className="group inline-flex items-center gap-3 rounded-lg border border-white/15 bg-white/[0.02] px-6 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-[#45a5ff]/60 hover:bg-[#1687ff]/[0.04] hover:text-[#45a5ff]"
               >
-                View all services
+                {t("aboutAllServices")}
                 <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight />
                 </span>
