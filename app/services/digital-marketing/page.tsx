@@ -293,7 +293,7 @@ export default function DigitalMarketingPage() {
               href="/"
               className="relative transition duration-300 hover:text-white"
             >
-              Home
+              {t("serviceNavHome")}
               <span className="absolute -bottom-2 left-0 h-px w-0 bg-sky-300 transition-all duration-300 hover:w-full" />
             </Link>
 
@@ -313,7 +313,7 @@ export default function DigitalMarketingPage() {
               href="#performance"
               className="transition duration-300 hover:text-sky-300"
             >
-              Performance
+              {t("marketingPerformanceLabel")}
             </a>
           </nav>
 
@@ -779,7 +779,7 @@ export default function DigitalMarketingPage() {
 
                 <div className="marketing-result-card mt-7 rounded-xl border border-sky-300/15 bg-sky-300/[0.04] p-4">
                   <p className="text-xs text-gray-400">
-                    Illustrative cost per click
+                    {t("marketingIllustrativeCpc")}
                   </p>
 
                   <p className="mt-2 text-3xl font-semibold text-sky-200">
@@ -886,7 +886,7 @@ export default function DigitalMarketingPage() {
           <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-                Creative Studio
+                {t("marketingCreativeStudio")}
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
