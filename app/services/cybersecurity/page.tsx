@@ -72,7 +72,7 @@ const processSteps = [
   },
 ];
 
-function CyberVisual() {
+function CyberVisual({ t }: { t: (key: string) => string }) {
   return (
     <div className="relative h-[430px] w-full overflow-hidden rounded-[2rem] border border-cyan-300/20 bg-[#06101b] shadow-[0_0_100px_rgba(0,153,255,0.12)] sm:h-[520px]">
       {/* Background grid */}
@@ -105,10 +105,10 @@ function CyberVisual() {
       <div className="absolute left-7 right-7 top-6 flex items-center justify-between">
         <div>
           <p className="font-mono text-[9px] tracking-[0.35em] text-cyan-300/60">
-            VEXORA / SECURITY
+            {t("cyberVisualSecurity")}
           </p>
           <p className="mt-1 font-mono text-[8px] text-gray-600">
-            SECURITY OPERATIONS INTERFACE
+            {t("cyberVisualInterface")}
           </p>
         </div>
 
@@ -189,7 +189,7 @@ function CyberVisual() {
           <p className="font-mono text-[7px] tracking-widest text-gray-600">
             THREATS
           </p>
-          <p className="mt-1 text-[10px] text-emerald-300">MONITORED</p>
+          <p className="mt-1 text-[10px] text-emerald-300">{t("cyberVisualMonitored")}</p>
         </div>
 
         <div className="rounded-xl border border-white/5 bg-black/30 p-3 backdrop-blur-md">
@@ -518,7 +518,7 @@ export default function CybersecurityPage() {
           </div>
 
           <div className="relative">
-            <CyberVisual />
+            <CyberVisual t={t} />
           </div>
         </div>
       </section>
@@ -652,7 +652,7 @@ export default function CybersecurityPage() {
                   <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
 
                   <span className="font-mono text-[9px] tracking-[0.2em] text-emerald-300">
-                    PROCESS STATUS: ACTIVE
+                    {t("cyberVisualStatus")}
                   </span>
                 </div>
 
@@ -678,7 +678,7 @@ export default function CybersecurityPage() {
 
                     <div className="pt-1">
                       <p className="font-mono text-[8px] tracking-[0.25em] text-gray-600">
-                        SECURITY PROCESS
+                        {t("cyberVisualSecurityProcess")}
                       </p>
 
                       <h3 className="mt-2 text-xl font-semibold">
@@ -777,14 +777,14 @@ export default function CybersecurityPage() {
           <p>© 2026 VEXORA. All rights reserved.</p>
 
           <p className="font-mono text-[9px] tracking-[0.18em]">
-            SOFTWARE · SECURITY · DATA · NETWORKS · DIGITAL
+            {t("cyberVisualFooter")}
           </p>
 
           <Link
             href="/"
             className="transition duration-300 hover:text-cyan-300"
           >
-            Back to Home ↑
+            {t("cyberVisualBackHome")} ↑
           </Link>
         </div>
       </footer>
