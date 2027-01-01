@@ -53,33 +53,29 @@ function AnimatedNumber({
 const services = [
   {
     number: "01",
-    title: "Business Intelligence",
-    description:
-      "Transform business information into clear insights that help you understand performance and make informed decisions.",
+    titleKey: "dataServiceTitle1",
+    descriptionKey: "dataServiceDesc1",
     tags: ["KPIs", "Dashboards", "Reporting"],
     icon: "◫",
   },
   {
     number: "02",
-    title: "Data Analysis",
-    description:
-      "Discover patterns, trends, and opportunities hidden in your data through structured analytical methods.",
+    titleKey: "dataServiceTitle2",
+    descriptionKey: "dataServiceDesc2",
     tags: ["Data Cleaning", "Exploration", "Insights"],
     icon: "⌁",
   },
   {
     number: "03",
-    title: "Data Visualization",
-    description:
-      "Present complex information through clear visualizations that make important findings easier to understand.",
+    titleKey: "dataServiceTitle3",
+    descriptionKey: "dataServiceDesc3",
     tags: ["Charts", "Visual Reports", "Analytics"],
     icon: "▥",
   },
   {
     number: "04",
-    title: "Data Management",
-    description:
-      "Improve data consistency, accessibility, organization, and reliability across your business workflows.",
+    titleKey: "dataServiceTitle4",
+    descriptionKey: "dataServiceDesc4",
     tags: ["Data Quality", "Organization", "Integration"],
     icon: "⌘",
   },
@@ -88,27 +84,23 @@ const services = [
 const process = [
   {
     number: "01",
-    title: "Discover",
-    description:
-      "Understand your business goals, data sources, and key challenges.",
+    titleKey: "dataProcessTitle1",
+    descriptionKey: "dataProcessDesc1",
   },
   {
     number: "02",
-    title: "Analyze",
-    description:
-      "Prepare the data and identify meaningful patterns and findings.",
+    titleKey: "dataProcessTitle2",
+    descriptionKey: "dataProcessDesc2",
   },
   {
     number: "03",
-    title: "Visualize",
-    description:
-      "Turn results into clear reports and useful visual insights.",
+    titleKey: "dataProcessTitle3",
+    descriptionKey: "dataProcessDesc3",
   },
   {
     number: "04",
-    title: "Improve",
-    description:
-      "Use your findings to support better decisions and next steps.",
+    titleKey: "dataProcessTitle4",
+    descriptionKey: "dataProcessDesc4",
   },
 ];
 
@@ -606,11 +598,11 @@ export default function DataAnalyticsPage() {
                 </div>
 
                 <h3 className="relative mt-7 text-lg font-semibold transition-colors group-hover:text-sky-200">
-                  {service.title}
+                  {t(service.titleKey)}
                 </h3>
 
                 <p className="relative mt-3 min-h-[112px] text-sm leading-7 text-gray-400">
-                  {service.description}
+                  {t(service.descriptionKey)}
                 </p>
 
                 <div className="relative mt-5 flex flex-wrap gap-2">
@@ -690,11 +682,11 @@ export default function DataAnalyticsPage() {
                   </div>
 
                   <h3 className="relative mt-4 text-lg font-semibold">
-                    {step.title}
+                    {t(step.titleKey)}
                   </h3>
 
                   <p className="relative mt-2 text-sm leading-7 text-gray-400">
-                    {step.description}
+                    {t(step.descriptionKey)}
                   </p>
                 </div>
               ))}
