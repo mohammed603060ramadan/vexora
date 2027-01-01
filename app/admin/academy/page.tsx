@@ -404,7 +404,7 @@ export default function AcademyPage() {
 
             <div className="mb-5">
               <label htmlFor="course-category" className="mb-2 block text-sm font-medium text-gray-300">
-                Course department
+                {t("adminCourseDepartment")}
               </label>
               <select
                 id="course-category"
@@ -428,7 +428,7 @@ export default function AcademyPage() {
                   htmlFor="course-difficulty"
                   className="mb-2 block text-sm font-medium text-gray-300"
                 >
-                  Difficulty
+                  {t("adminCourseDifficulty")}
                 </label>
                 <select
                   id="course-difficulty"
@@ -453,7 +453,7 @@ export default function AcademyPage() {
                   htmlFor="course-type"
                   className="mb-2 block text-sm font-medium text-gray-300"
                 >
-                  Course format
+                  {t("adminCourseFormat")}
                 </label>
                 <select
                   id="course-type"
@@ -478,7 +478,7 @@ export default function AcademyPage() {
                   htmlFor="course-hours"
                   className="mb-2 block text-sm font-medium text-gray-300"
                 >
-                  Estimated hours
+                  {t("adminCourseEstimatedHours")}
                 </label>
                 <input
                   id="course-hours"
@@ -499,7 +499,7 @@ export default function AcademyPage() {
                   htmlFor="course-status"
                   className="mb-2 block text-sm font-medium text-gray-300"
                 >
-                  Course status
+                  {t("adminCourseStatusLabel")}
                 </label>
                 <select
                   id="course-status"
