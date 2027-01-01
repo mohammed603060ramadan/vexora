@@ -1,4 +1,6 @@
-﻿/* eslint-disable react/jsx-no-comment-textnodes */
+"use client";
+
+/* eslint-disable react/jsx-no-comment-textnodes */
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/components/i18n/language-provider";
