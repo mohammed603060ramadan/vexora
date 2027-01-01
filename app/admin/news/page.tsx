@@ -39,7 +39,7 @@ function formatDate(value: string | null, locale: string, notPublished: string) 
 }
 
 export default function AdminNewsPage() {
-  const { t, locale } = useLanguage();
+  const { t, locale, dir } = useLanguage();
   const [news, setNews] = useState<NewsItem[]>([]);
   const [form, setForm] = useState<ArticleForm>(emptyForm);
   const [search, setSearch] = useState("");
@@ -149,7 +149,7 @@ export default function AdminNewsPage() {
   const archived = news.filter((item) => item.status === "archived").length;
 
   return (
-    <main className="min-h-screen bg-[#080b10] px-4 py-6 text-white sm:px-7 sm:py-8">
+    <main dir={dir} className="min-h-screen bg-[#080b10] px-4 py-6 text-white sm:px-7 sm:py-8">
       <div className="mx-auto max-w-7xl">
         <Link href="/admin" className="text-sm text-blue-400 transition hover:text-blue-300">{t("newsBackDashboard")}</Link>
         <header className="mt-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
