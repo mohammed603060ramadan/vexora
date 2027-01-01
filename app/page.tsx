@@ -825,18 +825,18 @@ export default function Home() {
 
               <ServiceVisual type={service.number} />
 
-              <h3>{service.title}</h3>
+              <h3>{t(`aboutCapTitle${service.number}`)}</h3>
 
-              <p>{service.description}</p>
+              <p>{t(`aboutCapDesc${service.number}`)}</p>
 
               <div className="tag-list">
-                {service.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
+                {service.tags.map((tag, tagIndex) => (
+                  <span key={tag}>{t(`aboutCapTag${service.number}${["a", "b", "c"][tagIndex]}`)}</span>
                 ))}
               </div>
 
               <div className="card-link">
-                Explore service <span aria-hidden="true">↗</span>
+                {t("homeExploreService")} <span aria-hidden="true">↗</span>
               </div>
             </Link>
           ))}
@@ -844,7 +844,7 @@ export default function Home() {
 
         <div className="section-bottom-link reveal">
           <Link href="/services" className="text-link">
-            View all services <span aria-hidden="true">→</span>
+            {t("homeAllServices")} <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
