@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/i18n/language-provider";
 
 export default function AdminPortfolioPage() {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const departments = [
     { name: t("portfolioCybersecurity"), icon: "⌘", description: t("portfolioCybersecurityDesc") },
     { name: t("portfolioSoftware"), icon: "</>", description: t("portfolioSoftwareDesc") },
@@ -13,7 +13,7 @@ export default function AdminPortfolioPage() {
     { name: t("portfolioMarketing"), icon: "↗", description: t("portfolioMarketingDesc") },
   ];
   return (
-    <main className="min-h-screen text-white">
+    <main dir={dir} className="min-h-screen text-white">
       <header className="rounded-2xl border border-blue-400/15 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,.15),transparent_55%),#0b111b] p-6 sm:p-9">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-300">VEXORA / {t("portfolioContentManagement")}</p>
         <h1 className="mt-4 text-3xl font-bold sm:text-4xl">{t("portfolioStudio")}</h1>
