@@ -510,10 +510,10 @@ export default function AdminSettingsPage() {
               <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-blue-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
                 VEXORA / Command Center
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 tracking-normal text-slate-400">Settings v1.1</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 tracking-normal text-slate-400">{t("settingsVersion")}</span>
               </div>
               <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-                Control Center<span className="text-blue-400">.</span>
+                {t("controlCenter")}<span className="text-blue-400">.</span>
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
                 {t("controlCenterDesc")}
@@ -786,7 +786,7 @@ export default function AdminSettingsPage() {
                     ))}
                     {filteredModules.length === 0 && <p className="rounded-xl border border-white/[0.07] p-8 text-center text-sm text-slate-500">{t("noModulesMatch")}</p>}
                   </div>
-                  <p className="rounded-lg border border-amber-300/10 bg-amber-300/[0.035] p-3 text-xs leading-5 text-amber-100/70">Important: toggling or removing an item changes this settings preview only. It does not create routes, change the sidebar, or enforce permissions in the application.</p>
+                  <p className="rounded-lg border border-amber-300/10 bg-amber-300/[0.035] p-3 text-xs leading-5 text-amber-100/70">{t("settingsImportantPreview")}</p>
                 </Panel>
               </>
             )}
