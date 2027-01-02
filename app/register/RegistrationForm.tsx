@@ -88,12 +88,12 @@ export default function RegistrationForm({ kind }: { kind: FormKind }) {
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block text-sm text-slate-300">{t("educationLabel")}
                   <select className={fieldClass} value={form.educationLevel} onChange={(e) => update("educationLevel", e.target.value)}>
-                    <option value="">{t("selectOptional")}</option><option>Secondary school</option><option>{t("university")}</option><option>{t("graduate")}</option><option>{t("working")}</option><option>Other</option>
+                    <option value="">{t("selectOptional")}</option><option value="Secondary school">{t("registrationSecondarySchool")}</option><option>{t("university")}</option><option>{t("graduate")}</option><option>{t("working")}</option><option value="Other">{t("registrationOther")}</option>
                   </select>
                 </label>
                 <label className="block text-sm text-slate-300">{t("trackLabel")}
                   <select className={fieldClass} required value={form.track} onChange={(e) => update("track", e.target.value)}>
-                    <option value="">{t("chooseTrack")}</option><option>Software Development</option><option>Cybersecurity</option><option>Networks & Infrastructure</option><option>Data Analytics</option><option>Digital Marketing</option><option>General Technology</option>
+                    <option value="">{t("chooseTrack")}</option><option value="Software Development">{t("serviceSoftwareDevelopment")}</option><option value="Cybersecurity">{t("serviceCybersecurity")}</option><option value="Networks & Infrastructure">{t("serviceNetworks")}</option><option value="Data Analytics">{t("serviceDataAnalytics")}</option><option value="Digital Marketing">{t("serviceDigitalMarketing")}</option><option value="General Technology">{t("registrationGeneralTechnology")}</option>
                   </select>
                 </label>
               </div>
@@ -109,12 +109,12 @@ export default function RegistrationForm({ kind }: { kind: FormKind }) {
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block text-sm text-slate-300">{t("serviceLabel")}
                   <select className={fieldClass} value={form.service} onChange={(e) => update("service", e.target.value)}>
-                    <option value="">{t("chooseService")}</option><option>Software Development</option><option>Cybersecurity</option><option>Networks & Infrastructure</option><option>Data Analytics</option><option>Digital Marketing</option><option>Other / Not sure yet</option>
+                    <option value="">{t("chooseService")}</option><option value="Software Development">{t("serviceSoftwareDevelopment")}</option><option value="Cybersecurity">{t("serviceCybersecurity")}</option><option value="Networks & Infrastructure">{t("serviceNetworks")}</option><option value="Data Analytics">{t("serviceDataAnalytics")}</option><option value="Digital Marketing">{t("serviceDigitalMarketing")}</option><option value="Other / Not sure yet">{t("registrationOtherNotSure")}</option>
                   </select>
                 </label>
                 <label className="block text-sm text-slate-300">{t("budgetLabel")}
                   <select className={fieldClass} value={form.budget} onChange={(e) => update("budget", e.target.value)}>
-                    <option value="">{t("discuss")}</option><option>Under $500</option><option>$500–$2,000</option><option>$2,000–$5,000</option><option>$5,000+</option>
+                    <option value="">{t("discuss")}</option><option value="Under $500">{t("registrationUnder500")}</option><option value="$500–$2,000">{t("registration500to2000")}</option><option value="$2,000–$5,000">{t("registration2000to5000")}</option><option value="$5,000+">{t("registration5000plus")}</option>
                   </select>
                 </label>
               </div>
