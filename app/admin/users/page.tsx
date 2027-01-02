@@ -40,6 +40,8 @@ function initials(name: string) {
 
 export default function AdminUsersPage() {
   const { t } = useLanguage();
+  const roleLabel = (role: UserRole) => t(`usersRole${role}`);
+  const statusLabel = (status: UserStatus) => t(`usersStatus${status}`);
   const [users, setUsers] = useState<UserItem[]>(initialUsers);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -282,8 +284,8 @@ export default function AdminUsersPage() {
                             </span>
                           </button>
                         </td>
-                        <td className={`px-5 py-4 text-xs font-medium ${roleStyle[user.role]}`}>{user.role}</td>
-                        <td className="px-5 py-4"><span className={`rounded-full border px-2.5 py-1 text-[11px] ${statusStyle[user.status]}`}>{user.status}</span></td>
+                        <td className={`px-5 py-4 text-xs font-medium ${roleStyle[user.role]}`}>{roleLabel(user.role)}</td>
+                        <td className="px-5 py-4"><span className={`rounded-full border px-2.5 py-1 text-[11px] ${statusStyle[user.status]}`}>{statusLabel(user.status)}</span></td>
                         <td className="px-5 py-4 text-xs text-slate-400">{user.lastActive}</td>
                         <td className="px-5 py-4 text-xs text-slate-400">{user.joined}</td>
                         <td className="px-5 py-4">
@@ -308,10 +310,10 @@ export default function AdminUsersPage() {
                         <p className="mt-1 break-all text-xs text-slate-500">{user.email}</p>
                         <p className="mt-1 text-xs text-slate-600">{user.company}</p>
                       </div>
-                      <span className={`rounded-full border px-2 py-1 text-[10px] ${statusStyle[user.status]}`}>{user.status}</span>
+                      <span className={`rounded-full border px-2 py-1 text-[10px] ${statusStyle[user.status]}`}>{statusLabel(user.status)}</span>
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-white/[0.07] pt-3">
-                      <span className={`text-xs ${roleStyle[user.role]}`}>{user.role}</span>
+                      <span className={`text-xs ${roleStyle[user.role]}`}>{roleLabel(user.role)}</span>
                       <div className="flex gap-2">
                         <button type="button" onClick={() => setSelectedId(user.id)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300">{t("usersView")}</button>
                         <button type="button" onClick={() => void suspendUser(user)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400">{user.status === "Suspended" ? t("usersRestore") : t("usersSuspend")}</button>
@@ -362,7 +364,7 @@ export default function AdminUsersPage() {
                   <span className={`mt-2 inline-block rounded-full border px-2.5 py-1 text-xs ${statusStyle[selectedUser.status]}`}>{t(`usersStatus${selectedUser.status}`)}</span>
                 </div>
                 <div className="rounded-xl border border-white/[0.07] p-4">
-                  <p className="text-xs text-slate-500">Joined</p>
+                  <p className="text-xs text-slate-500">{t("usersJoined")}</p>
                   <p className="mt-2 text-sm text-slate-200">{selectedUser.joined}</p>
                 </div>
               </div>
