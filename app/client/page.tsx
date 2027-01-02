@@ -1259,7 +1259,7 @@ export default function ClientPage() {
             <div className="welcome-meta">
               <span>
                 <i />
-                {t("client{t("clientAuthenticatedTag")}")}
+                {t("clientAuthenticatedTag")}
               </span>
 
               <span>
