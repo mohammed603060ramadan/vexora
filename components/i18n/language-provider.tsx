@@ -2885,6 +2885,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceNetworks": "الشبكات والبنية التحتية",
     "serviceDataAnalytics": "تحليل البيانات",
     "serviceDigitalMarketing": "التسويق الرقمي",
+    "marketingPillarStrategy": "الاستراتيجية",
+    "marketingPillarCreative": "الإبداع",
+    "marketingPillarAnalytics": "التحليلات",
+    "marketingDiscussCampaign": "ناقش حملتك",
   },
   "en": {
     "language": "Language",
@@ -5767,6 +5771,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceNetworks": "Networks & Infrastructure",
     "serviceDataAnalytics": "Data Analytics",
     "serviceDigitalMarketing": "Digital Marketing",
+    "marketingPillarStrategy": "Strategy",
+    "marketingPillarCreative": "Creative",
+    "marketingPillarAnalytics": "Analytics",
+    "marketingDiscussCampaign": "Discuss Your Campaign",
   },
   "fr": {
     "language": "Langue",
@@ -8649,6 +8657,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceNetworks": "Réseaux et infrastructure",
     "serviceDataAnalytics": "Analyse de données",
     "serviceDigitalMarketing": "Marketing numérique",
+    "marketingPillarStrategy": "Stratégie",
+    "marketingPillarCreative": "Création",
+    "marketingPillarAnalytics": "Analyse",
+    "marketingDiscussCampaign": "Parler de votre campagne",
   },
   "de": {
     "language": "Sprache",
@@ -11531,6 +11543,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceNetworks": "Netzwerke und Infrastruktur",
     "serviceDataAnalytics": "Datenanalyse",
     "serviceDigitalMarketing": "Digitales Marketing",
+    "marketingPillarStrategy": "Strategie",
+    "marketingPillarCreative": "Kreativität",
+    "marketingPillarAnalytics": "Analysen",
+    "marketingDiscussCampaign": "Kampagne besprechen",
   },
   "es": {
     "language": "Idioma",
@@ -14412,6 +14428,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "serviceNetworks": "Redes e infraestructura",
     "serviceDataAnalytics": "Análisis de datos",
     "serviceDigitalMarketing": "Marketing digital",
+    "marketingPillarStrategy": "Estrategia",
+    "marketingPillarCreative": "Creatividad",
+    "marketingPillarAnalytics": "Analítica",
+    "marketingDiscussCampaign": "Hablar de tu campaña",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
