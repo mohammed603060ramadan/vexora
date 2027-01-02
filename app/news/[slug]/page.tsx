@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { TranslatedText } from "@/components/i18n/translated-text";
 
 export const instant = false;
 type Props = { params: Promise<{ slug: string }> };
@@ -41,14 +42,14 @@ export default async function NewsArticlePage({ params }: Props) {
     <main className="min-h-screen bg-[#070b12] px-5 py-10 text-white sm:px-8">
       <article className="mx-auto max-w-4xl">
         <header className="border-b border-white/10 pb-8">
-          <Link href="/news" className="text-sm text-blue-300 hover:text-white">← Back to newsroom</Link>
+          <Link href="/news" className="text-sm text-blue-300 hover:text-white"><TranslatedText k="newsPageBack" /></Link>
           <p className="mt-10 text-xs font-semibold uppercase tracking-[0.22em] text-blue-300">{article.category}</p>
           <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">{article.title}</h1>
           <p className="mt-6 text-lg leading-8 text-slate-300">{article.excerpt}</p>
           <div className="mt-6 flex flex-wrap gap-4 text-xs text-slate-500"><span>{article.author}</span>{article.published_at && <time dateTime={article.published_at}>{new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(new Date(article.published_at))}</time>}</div>
         </header>
         <div className="space-y-6 py-10 text-base leading-8 text-slate-300">{paragraphs.map((paragraph: string, index: number) => <p key={index} className="whitespace-pre-wrap">{paragraph}</p>)}</div>
-        <footer className="border-t border-white/10 pt-6"><Link href="/news" className="text-sm font-semibold text-blue-300 hover:text-white">← More VEXORA news</Link></footer>
+        <footer className="border-t border-white/10 pt-6"><Link href="/news" className="text-sm font-semibold text-blue-300 hover:text-white"><TranslatedText k="newsPageBack" /></Link></footer>
       </article>
     </main>
   );

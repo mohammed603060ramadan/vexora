@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 function AnimatedNumber({
   value,
@@ -52,34 +53,30 @@ function AnimatedNumber({
 const services = [
   {
     number: "01",
-    title: "Business Intelligence",
-    description:
-      "Transform business information into clear insights that help you understand performance and make informed decisions.",
-    tags: ["KPIs", "Dashboards", "Reporting"],
+    titleKey: "dataServiceTitle1",
+    descriptionKey: "dataServiceDesc1",
+    tagKeys: ["dataServiceTag1a", "dataServiceTag1b", "dataServiceTag1c"],
     icon: "◫",
   },
   {
     number: "02",
-    title: "Data Analysis",
-    description:
-      "Discover patterns, trends, and opportunities hidden in your data through structured analytical methods.",
-    tags: ["Data Cleaning", "Exploration", "Insights"],
+    titleKey: "dataServiceTitle2",
+    descriptionKey: "dataServiceDesc2",
+    tagKeys: ["dataServiceTag2a", "dataServiceTag2b", "dataServiceTag2c"],
     icon: "⌁",
   },
   {
     number: "03",
-    title: "Data Visualization",
-    description:
-      "Present complex information through clear visualizations that make important findings easier to understand.",
-    tags: ["Charts", "Visual Reports", "Analytics"],
+    titleKey: "dataServiceTitle3",
+    descriptionKey: "dataServiceDesc3",
+    tagKeys: ["dataServiceTag3a", "dataServiceTag3b", "dataServiceTag3c"],
     icon: "▥",
   },
   {
     number: "04",
-    title: "Data Management",
-    description:
-      "Improve data consistency, accessibility, organization, and reliability across your business workflows.",
-    tags: ["Data Quality", "Organization", "Integration"],
+    titleKey: "dataServiceTitle4",
+    descriptionKey: "dataServiceDesc4",
+    tagKeys: ["dataServiceTag4a", "dataServiceTag4b", "dataServiceTag4c"],
     icon: "⌘",
   },
 ];
@@ -87,27 +84,23 @@ const services = [
 const process = [
   {
     number: "01",
-    title: "Discover",
-    description:
-      "Understand your business goals, data sources, and key challenges.",
+    titleKey: "dataProcessTitle1",
+    descriptionKey: "dataProcessDesc1",
   },
   {
     number: "02",
-    title: "Analyze",
-    description:
-      "Prepare the data and identify meaningful patterns and findings.",
+    titleKey: "dataProcessTitle2",
+    descriptionKey: "dataProcessDesc2",
   },
   {
     number: "03",
-    title: "Visualize",
-    description:
-      "Turn results into clear reports and useful visual insights.",
+    titleKey: "dataProcessTitle3",
+    descriptionKey: "dataProcessDesc3",
   },
   {
     number: "04",
-    title: "Improve",
-    description:
-      "Use your findings to support better decisions and next steps.",
+    titleKey: "dataProcessTitle4",
+    descriptionKey: "dataProcessDesc4",
   },
 ];
 
@@ -133,10 +126,11 @@ const telemetry = [
 ];
 
 export default function DataAnalyticsPage() {
+  const { t, dir, locale } = useLanguage();
   const [activeTab, setActiveTab] = useState("Overview");
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
       {/* =========================================================
           TECHNOLOGY BACKGROUND
       ========================================================= */}
@@ -232,14 +226,14 @@ export default function DataAnalyticsPage() {
               href="/"
               className="relative transition duration-300 hover:text-sky-300"
             >
-              Home
+              {t("dataAnalyticsNavHome")}
             </Link>
 
             <Link
               href="/services"
               className="relative text-sky-300 transition duration-300"
             >
-              Services
+              {t("dataAnalyticsNavServices")}
               <span className="absolute -bottom-5 left-1/2 h-px w-5 -translate-x-1/2 bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]" />
             </Link>
 
@@ -247,14 +241,14 @@ export default function DataAnalyticsPage() {
               href="/projects"
               className="transition duration-300 hover:text-sky-300"
             >
-              Projects
+              {t("dataAnalyticsNavProjects")}
             </Link>
 
             <Link
               href="/about"
               className="transition duration-300 hover:text-sky-300"
             >
-              About
+              {t("dataAnalyticsNavAbout")}
             </Link>
           </nav>
 
@@ -263,7 +257,7 @@ export default function DataAnalyticsPage() {
             className="group relative overflow-hidden rounded-full border border-sky-400/30 bg-sky-400/[0.07] px-4 py-2.5 text-xs font-semibold text-sky-200 transition duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-400/15 hover:shadow-[0_0_25px_rgba(56,189,248,0.12)] sm:px-5 sm:text-sm"
           >
             <span className="relative z-10">
-              Let&apos;s Talk <span aria-hidden="true">↗</span>
+              {t("dataAnalyticsTalk")} <span aria-hidden="true">↗</span>
             </span>
 
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
@@ -281,21 +275,19 @@ export default function DataAnalyticsPage() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-300 shadow-[0_0_10px_rgba(56,189,248,0.9)]" />
             </span>
-            Data Analytics & Intelligence
+            {t("dataAnalyticsEyebrow")}
           </div>
 
           <h1 className="max-w-2xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
-            Make your data
+            {t("dataAnalyticsTitleFirst")}
             <span className="relative mt-3 block bg-gradient-to-r from-sky-300 via-blue-400 to-slate-200 bg-clip-text pb-2 text-transparent">
-              work for you.
+              {t("dataAnalyticsTitleSecond")}
               <span className="absolute -bottom-1 left-0 h-px w-28 bg-gradient-to-r from-sky-400 to-transparent opacity-70" />
             </span>
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-8 text-gray-400 sm:text-lg">
-            Transform complex information into meaningful insights. Discover
-            patterns, understand performance, and make smarter business
-            decisions with data-driven solutions.
+            {t("dataAnalyticsIntro")}
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -304,7 +296,7 @@ export default function DataAnalyticsPage() {
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3.5 text-sm font-semibold shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/30"
             >
               <span className="relative z-10">
-                Discuss Your Project
+                {t("dataAnalyticsDiscuss")}
                 <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
@@ -317,35 +309,35 @@ export default function DataAnalyticsPage() {
               href="#services"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-6 py-3.5 text-sm font-medium text-gray-300 transition duration-300 hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-sky-400/[0.04] hover:text-white"
             >
-              Explore Services <span>↓</span>
+              {t("dataAnalyticsExplore")} <span>↓</span>
             </a>
           </div>
 
           <div className="mt-12 grid max-w-lg grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:gap-5">
             <div className="group">
               <p className="text-lg font-semibold transition-colors group-hover:text-sky-300 sm:text-xl">
-                Insights
+                {t("dataAnalyticsInsightLabel")}
               </p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Understand trends
+                {t("dataAnalyticsInsightDesc")}
               </p>
             </div>
 
             <div className="group">
               <p className="text-lg font-semibold transition-colors group-hover:text-sky-300 sm:text-xl">
-                Clarity
+                {t("dataAnalyticsClarityLabel")}
               </p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Visualize results
+                {t("dataAnalyticsClarityDesc")}
               </p>
             </div>
 
             <div className="group">
               <p className="text-lg font-semibold transition-colors group-hover:text-sky-300 sm:text-xl">
-                Decisions
+                {t("dataAnalyticsDecisionsLabel")}
               </p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Act confidently
+                {t("dataAnalyticsDecisionsDesc")}
               </p>
             </div>
           </div>
@@ -368,28 +360,28 @@ export default function DataAnalyticsPage() {
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]" />
                   <p className="text-sm font-semibold tracking-wide">
-                    Analytics Dashboard
+                    {t("dataAnalyticsDashboard")}
                   </p>
                 </div>
 
                 <p className="mt-1 text-xs text-gray-500">
-                  Intelligence monitoring interface
+                  {t("dataAnalyticsMonitoring")}
                 </p>
               </div>
 
               <div className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1.5">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
                 <span className="text-[10px] text-emerald-300">
-                  System online
+                  {t("dataAnalyticsSystemOnline")}
                 </span>
               </div>
             </div>
 
             {/* Telemetry */}
             <div className="relative mt-4 grid grid-cols-3 gap-2">
-              {telemetry.map((item) => (
+              {telemetry.map((item, index) => (
                 <div
-                  key={item.label}
+                  key={t(["dataTelemetryFlow", "dataTelemetryPipeline", "dataTelemetryQuality"][index])}
                   className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2"
                 >
                   <p className="text-[8px] tracking-[0.16em] text-gray-600">
@@ -405,7 +397,7 @@ export default function DataAnalyticsPage() {
             <div className="relative mt-4 grid grid-cols-2 gap-3">
               <div className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition duration-300 hover:border-sky-400/40 hover:bg-sky-400/[0.04]">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs text-gray-400">Records analyzed</p>
+                  <p className="text-xs text-gray-400">{t("dataAnalyticsRecords")}</p>
                   <span className="text-sky-300">◫</span>
                 </div>
 
@@ -424,7 +416,7 @@ export default function DataAnalyticsPage() {
 
               <div className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition duration-300 hover:border-sky-400/40 hover:bg-sky-400/[0.04]">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs text-gray-400">Quality score</p>
+                  <p className="text-xs text-gray-400">{t("dataAnalyticsQuality")}</p>
                   <span className="text-sky-300">✦</span>
                 </div>
 
@@ -446,10 +438,10 @@ export default function DataAnalyticsPage() {
             <div className="relative mt-4 rounded-2xl border border-white/[0.08] bg-[#070d16]/90 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-semibold">Data performance</p>
+                  <p className="text-sm font-semibold">{t("dataAnalyticsPerformance")}</p>
 
                   <p className="mt-1 text-[10px] text-gray-500">
-                    Illustrative values · Not live metrics
+                    {t("dataAnalyticsIllustrative")}
                   </p>
                 </div>
 
@@ -465,7 +457,7 @@ export default function DataAnalyticsPage() {
                           : "text-gray-500 hover:text-white"
                       }`}
                     >
-                      {tab}
+                      {t(tab === "Overview" ? "dataTabOverview" : tab === "Trends" ? "dataTabTrends" : "dataTabReports")}
                     </button>
                   ))}
                 </div>
@@ -505,10 +497,10 @@ export default function DataAnalyticsPage() {
               </div>
 
               <div className="mt-3 flex justify-between text-[9px] text-gray-600">
-                <span>Period 01</span>
-                <span>Period 04</span>
-                <span>Period 08</span>
-                <span>Period 12</span>
+                <span>{t("dataPeriod1")}</span>
+                <span>{t("dataPeriod4")}</span>
+                <span>{t("dataPeriod8")}</span>
+                <span>{t("dataPeriod12")}</span>
               </div>
             </div>
 
@@ -523,14 +515,14 @@ export default function DataAnalyticsPage() {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">
                   {activeTab === "Overview"
-                    ? "From data to direction"
+                    ? t("dataFromDirection")
                     : activeTab === "Trends"
-                      ? "Discover meaningful patterns"
-                      : "Turn findings into reports"}
+                      ? t("dataDiscoverPatterns")
+                      : t("dataTurnReports")}
                 </p>
 
                 <p className="mt-1 text-xs leading-5 text-gray-500">
-                  Explore the dashboard preview using the tabs above.
+                  {t("dataDashboardPreviewHint")}
                 </p>
               </div>
 
@@ -540,7 +532,7 @@ export default function DataAnalyticsPage() {
 
           {/* Floating status */}
           <div className="pointer-events-none absolute -right-3 top-20 hidden animate-[float_4s_ease-in-out_infinite] rounded-2xl border border-sky-300/20 bg-[#101b2b]/95 px-4 py-3 shadow-xl shadow-blue-950/30 backdrop-blur-md sm:block">
-            <p className="text-[10px] text-gray-400">Analytics Engine</p>
+            <p className="text-[10px] text-gray-400">{t("dataAnalyticsEngine")}</p>
 
             <p className="mt-1 text-sm font-semibold text-sky-200">
               Data → Insights
@@ -566,12 +558,12 @@ export default function DataAnalyticsPage() {
           <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-                What We Do
+                {t("dataAnalyticsWhatWeDo")}
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Data that drives
-                <span className="text-gray-500"> better decisions.</span>
+                {t("dataAnalyticsSectionTitle")}
+                <span className="text-gray-500"> {t("dataAnalyticsBetterDecisions")}</span>
               </h2>
             </div>
 
@@ -606,20 +598,20 @@ export default function DataAnalyticsPage() {
                 </div>
 
                 <h3 className="relative mt-7 text-lg font-semibold transition-colors group-hover:text-sky-200">
-                  {service.title}
+                  {t(service.titleKey)}
                 </h3>
 
                 <p className="relative mt-3 min-h-[112px] text-sm leading-7 text-gray-400">
-                  {service.description}
+                  {t(service.descriptionKey)}
                 </p>
 
                 <div className="relative mt-5 flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
+                  {service.tagKeys.map((tagKey) => (
                     <span
-                      key={tag}
+                      key={tagKey}
                       className="rounded-full border border-white/[0.08] bg-white/[0.015] px-2.5 py-1 text-[10px] text-gray-400 transition group-hover:border-sky-400/20 group-hover:text-sky-200"
                     >
-                      {tag}
+                      {t(tagKey)}
                     </span>
                   ))}
                 </div>
@@ -629,8 +621,8 @@ export default function DataAnalyticsPage() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-between text-[9px] uppercase tracking-[0.18em] text-gray-600">
-                  <span>Analytics Module</span>
-                  <span className="text-sky-400/70">Ready</span>
+                  <span>{t("dataModuleLabel")}</span>
+                  <span className="text-sky-400/70">{t("dataReadyLabel")}</span>
                 </div>
               </article>
             ))}
@@ -646,24 +638,22 @@ export default function DataAnalyticsPage() {
           <div className="grid gap-14 md:grid-cols-[0.8fr_1.2fr]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-                How We Work
+                {t("dataAnalyticsHowWeWork")}
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
-                A clear path from
-                <span className="text-gray-500"> data to insight.</span>
+                {t("dataProcessTitle")}
               </h2>
 
               <p className="mt-5 max-w-md text-sm leading-7 text-gray-400">
-                Every project starts with your business goals. We build the
-                analytical approach around the questions you need answered.
+                {t("dataProcessIntro")}
               </p>
 
               <Link
                 href="/contact"
                 className="group mt-8 inline-flex items-center gap-3 text-sm font-medium text-sky-300 transition hover:text-white"
               >
-                Talk to our team
+                {t("dataAnalyticsTalkTeam")}
                 <span className="transition-transform group-hover:translate-x-1">
                   →
                 </span>
@@ -690,11 +680,11 @@ export default function DataAnalyticsPage() {
                   </div>
 
                   <h3 className="relative mt-4 text-lg font-semibold">
-                    {step.title}
+                    {t(step.titleKey)}
                   </h3>
 
                   <p className="relative mt-2 text-sm leading-7 text-gray-400">
-                    {step.description}
+                    {t(step.descriptionKey)}
                   </p>
                 </div>
               ))}
@@ -718,16 +708,15 @@ export default function DataAnalyticsPage() {
           <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-300">
-                Let&apos;s Work Together
+                {t("dataCtaEyebrow")}
               </p>
 
               <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">
-                Ready to discover what your data can tell you?
+                {t("dataCtaTitle")}
               </h2>
 
               <p className="mt-4 max-w-xl text-sm leading-7 text-gray-400">
-                Tell us about your goals, and let&apos;s explore the right
-                analytical solution for your business.
+                {t("dataCtaIntro")}
               </p>
             </div>
 
@@ -736,7 +725,7 @@ export default function DataAnalyticsPage() {
               className="group relative inline-flex shrink-0 items-center justify-center gap-3 overflow-hidden rounded-full bg-sky-400 px-7 py-4 text-sm font-semibold text-[#07101d] transition duration-300 hover:-translate-y-1 hover:bg-sky-300 hover:shadow-lg hover:shadow-sky-400/20"
             >
               <span className="relative z-10">
-                Contact VEXORA
+                {t("dataAnalyticsContact")}
                 <span className="ml-2 transition-transform group-hover:translate-x-1">
                   →
                 </span>
@@ -775,7 +764,7 @@ export default function DataAnalyticsPage() {
             href="/services"
             className="text-xs text-gray-400 transition hover:text-sky-300"
           >
-            All Services →
+            {t("dataAnalyticsAllServices")} →
           </Link>
         </div>
       </footer>

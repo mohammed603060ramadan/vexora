@@ -13,6 +13,7 @@ import {
 } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const BUCKET = "project-media";
 const IMAGE_MAX_SIZE = 15 * 1024 * 1024;
@@ -373,9 +374,11 @@ async function createMediaView(
 function NoticeBanner({
   notice,
   onClose,
+  closeLabel,
 }: {
   notice: Notice;
   onClose: () => void;
+  closeLabel: string;
 }) {
   const color =
     notice.type === "success"
@@ -404,7 +407,7 @@ function NoticeBanner({
       <button
         type="button"
         onClick={onClose}
-        aria-label="Close notification"
+        aria-label={closeLabel}
         className="rounded-lg p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
       >
         <Icon name="close" size={17} />
@@ -436,9 +439,11 @@ function StatusBadge({ status }: { status: string }) {
 function MediaPreview({
   media,
   compact = false,
+  noCoverLabel,
 }: {
   media?: MediaView;
   compact?: boolean;
+  noCoverLabel: string;
 }) {
   if (!media) {
     return (
@@ -446,7 +451,7 @@ function MediaPreview({
         <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
           <Icon name="image" size={28} />
         </div>
-        <span className="text-xs">No project cover</span>
+        <span className="text-xs">{noCoverLabel}</span>
       </div>
     );
   }
@@ -511,6 +516,7 @@ function MediaPreview({
 }
 
 export default function AdminProjectsPage() {
+  const { t } = useLanguage();
   const [projects, setProjects] = useState<Project[]>([]);
   const [clients, setClients] = useState<Client[]>([]);
   const [mediaByProject, setMediaByProject] = useState<
@@ -1284,13 +1290,13 @@ export default function AdminProjectsPage() {
 
             <div className="border-l border-white/10 pl-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-blue-400">
-                Workspace
+                {t("workspace")}
               </p>
               <h1 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
-                Project management
+                {t("projectManagement")}
               </h1>
               <p className="mt-1 text-xs text-slate-500">
-                Manage projects, clients, deadlines and media.
+                {t("projectManagementDesc")}
               </p>
             </div>
           </div>
@@ -1307,7 +1313,7 @@ export default function AdminProjectsPage() {
                 size={17}
                 className={refreshing ? "animate-spin" : ""}
               />
-              <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
+              <span>{refreshing ? t("refreshing") : t("refresh")}</span>
             </button>
 
             <button
@@ -1316,7 +1322,7 @@ export default function AdminProjectsPage() {
               className="project-button inline-flex items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-blue-600 to-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/20 hover:from-blue-500 hover:to-sky-500"
             >
               <Icon name="plus" size={18} />
-              New project
+              {t("newProject")}
             </button>
           </div>
         </header>
@@ -1324,6 +1330,7 @@ export default function AdminProjectsPage() {
         {notice && (
           <NoticeBanner
             notice={notice}
+            closeLabel={t("closeNotification")}
             onClose={() => setNotice(null)}
           />
         )}
@@ -1333,44 +1340,44 @@ export default function AdminProjectsPage() {
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                Overview
+                {t("overview")}
               </p>
               <h2 className="mt-2 text-lg font-semibold text-slate-100">
-                Project performance
+                {t("projectPerformance")}
               </h2>
             </div>
             <p className="text-xs text-slate-500">
-              Live data from your workspace
+              {t("liveWorkspaceData")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {[
               {
-                label: "Total projects",
+                label: t("totalProjects"),
                 value: stats.total.toLocaleString("en-US"),
-                detail: "All registered projects",
+                detail: t("allRegisteredProjects"),
                 icon: "briefcase",
                 color: "#60a5fa",
               },
               {
-                label: "In progress",
+                label: t("inProgress"),
                 value: stats.active.toLocaleString("en-US"),
-                detail: "Currently being worked on",
+                detail: t("currentlyWorking"),
                 icon: "clock",
                 color: "#a78bfa",
               },
               {
-                label: "Completed",
+                label: t("completed"),
                 value: stats.completed.toLocaleString("en-US"),
-                detail: "Successfully delivered",
+                detail: t("successfullyDelivered"),
                 icon: "check",
                 color: "#4ade80",
               },
               {
-                label: "Total budget",
+                label: t("totalBudget"),
                 value: formatMoney(stats.totalBudget),
-                detail: "Combined project budgets",
+                detail: t("combinedProjectBudgets"),
                 icon: "dollar",
                 color: "#38bdf8",
               },
@@ -1417,16 +1424,16 @@ export default function AdminProjectsPage() {
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="text-base font-semibold">
-                  All projects
+                  {t("allProjects")}
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
-                  {filteredProjects.length} of {projects.length} projects
+                  {filteredProjects.length} {t("of")} {projects.length} {t("projects")}
                 </p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <label className="relative block min-w-0 sm:w-[280px]">
-                  <span className="sr-only">Search projects</span>
+                  <span className="sr-only">{t("searchProjects")}</span>
                   <Icon
                     name="search"
                     size={18}
@@ -1436,19 +1443,19 @@ export default function AdminProjectsPage() {
                     type="search"
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
-                    placeholder="Search projects or clients..."
+                    placeholder={t("searchProjectsClients")}
                     className="w-full rounded-xl border border-white/10 bg-[#080d16] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-blue-400/60"
                   />
                 </label>
 
                 <label className="block sm:w-[190px]">
-                  <span className="sr-only">Filter by status</span>
+                  <span className="sr-only">{t("filterByStatus")}</span>
                   <select
                     value={statusFilter}
                     onChange={(event) => setStatusFilter(event.target.value)}
                     className="project-field w-full rounded-xl border border-white/10 bg-[#080d16] px-4 py-3 text-sm text-slate-200 outline-none focus:border-blue-400/60"
                   >
-                    <option value="all">All statuses</option>
+                    <option value="all">{t("allStatuses")}</option>
                     {STATUS_OPTIONS.map((option) => (
                       <option
                         key={option.value}
@@ -1468,7 +1475,7 @@ export default function AdminProjectsPage() {
         {loading ? (
           <section
             className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
-            aria-label="Loading projects"
+            aria-label={t("loadingProjects")}
           >
             {Array.from({ length: 6 }, (_, index) => (
               <div
@@ -1543,7 +1550,7 @@ export default function AdminProjectsPage() {
                   style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
                 >
                   <div className="relative h-48 overflow-hidden border-b border-white/[0.06] bg-[#080d16]">
-                    <MediaPreview media={cover} compact />
+                    <MediaPreview media={cover} compact noCoverLabel={t("noProjectCover")} />
 
                     <div className="absolute left-4 top-4">
                       <StatusBadge status={project.status} />
@@ -1737,7 +1744,7 @@ export default function AdminProjectsPage() {
                 type="button"
                 onClick={() => setModalOpen(false)}
                 disabled={saving || uploading}
-                aria-label="Close project form"
+                aria-label={t("closeProjectForm")}
                 className="project-button flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-slate-400 hover:bg-white/5 hover:text-white"
               >
                 <Icon name="close" size={18} />
@@ -1774,7 +1781,7 @@ export default function AdminProjectsPage() {
                         onChange={(event) =>
                           updateForm("title", event.target.value)
                         }
-                        placeholder="e.g. Corporate website redesign"
+                        placeholder={t("projectTitleExample")}
                         className={inputClass}
                       />
                     </label>
@@ -1788,7 +1795,7 @@ export default function AdminProjectsPage() {
                         }
                         className={`${inputClass} project-field`}
                       >
-                        <option value="">No client assigned</option>
+                        <option value="">{t("noClientAssigned")}</option>
                         {clients.map((client) => (
                           <option key={client.id} value={client.id}>
                             {client.name}
@@ -1807,7 +1814,7 @@ export default function AdminProjectsPage() {
                         onChange={(event) =>
                           updateForm("description", event.target.value)
                         }
-                        placeholder="Describe the goals, scope and deliverables..."
+                        placeholder={t("projectDescriptionPlaceholder")}
                         className={`${inputClass} resize-y leading-6`}
                       />
                       <span className="mt-2 block text-right text-[11px] font-normal normal-case tracking-normal text-slate-600">
@@ -1895,8 +1902,8 @@ export default function AdminProjectsPage() {
 
                 <div className="mb-7 border-t border-white/[0.07] pt-6">
                   <div className="mb-4">
-                    <h3 className="text-sm font-semibold text-white">Website placement</h3>
-                    <p className="mt-1 text-xs leading-5 text-slate-500">Choose where this project may be displayed publicly. Private by default; client information and project media remain protected.</p>
+                    <h3 className="text-sm font-semibold text-white">{t("websitePlacement")}</h3>
+                    <p className="mt-1 text-xs leading-5 text-slate-500">{t("websitePlacementDesc")}</p>
                   </div>
                   <div className="mb-4">
                     <label className={fieldLabel}>
@@ -1908,17 +1915,17 @@ export default function AdminProjectsPage() {
                         <option value="Data Analytics">Data Analytics</option>
                         <option value="Digital Marketing">Digital Marketing</option>
                       </select>
-                      <span className="mt-2 block text-xs font-normal normal-case tracking-normal text-slate-500">Select which of the five public portfolio sections should contain this work.</span>
+                      <span className="mt-2 block text-xs font-normal normal-case tracking-normal text-slate-500">{t("portfolioSectionsHint")}</span>
                     </label>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <label className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-slate-200">
                       <input type="checkbox" checked={form.show_on_homepage} onChange={(event) => updateForm("show_on_homepage", event.target.checked)} className="mt-1 h-4 w-4 accent-blue-500" />
-                      <span><span className="block font-medium">Homepage featured projects</span><span className="mt-1 block text-xs leading-5 text-slate-500">Allow this project to appear in a public homepage showcase.</span></span>
+                      <span><span className="block font-medium">{t("homepageFeaturedProjects")}</span><span className="mt-1 block text-xs leading-5 text-slate-500">{t("homepageShowcaseHint")}</span></span>
                     </label>
                     <label className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-slate-200">
                       <input type="checkbox" checked={form.show_on_projects_page} onChange={(event) => updateForm("show_on_projects_page", event.target.checked)} className="mt-1 h-4 w-4 accent-blue-500" />
-                      <span><span className="block font-medium">Public projects page</span><span className="mt-1 block text-xs leading-5 text-slate-500">Mark this project for the public projects directory.</span></span>
+                      <span><span className="block font-medium">{t("publicProjectsPage")}</span><span className="mt-1 block text-xs leading-5 text-slate-500">{t("publicProjectsHint")}</span></span>
                     </label>
                   </div>
                 </div>
@@ -1969,7 +1976,7 @@ export default function AdminProjectsPage() {
                               className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#080d16]"
                             >
                               <div className="h-40 overflow-hidden bg-black">
-                                <MediaPreview media={media} compact />
+                                <MediaPreview media={media} compact noCoverLabel={t("noProjectCover")} />
                               </div>
                               <div className="p-3">
                                 <p className="truncate text-xs font-medium text-slate-200">

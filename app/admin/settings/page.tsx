@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type TabId =
   | "overview"
@@ -57,16 +58,16 @@ const initialToggles: ToggleItem[] = [
 ];
 
 const tabs: { id: TabId; label: string; icon: string; group: string }[] = [
-  { id: "overview", label: "Control overview", icon: "◈", group: "Workspace" },
-  { id: "company", label: "Company profile", icon: "▤", group: "Workspace" },
-  { id: "website", label: "Website settings", icon: "⌘", group: "Workspace" },
-  { id: "branding", label: "Brand identity", icon: "✳", group: "Workspace" },
-  { id: "departments", label: "Departments & modules", icon: "▦", group: "Management" },
-  { id: "security", label: "Security & access", icon: "◇", group: "Management" },
-  { id: "notifications", label: "Notifications", icon: "♧", group: "Management" },
-  { id: "integrations", label: "Integrations", icon: "⛓", group: "Platform" },
-  { id: "maintenance", label: "Maintenance", icon: "⚙", group: "Platform" },
-  { id: "advanced", label: "Advanced settings", icon: "⋯", group: "Platform" },
+  { id: "overview", label: "controlOverview", icon: "◈", group: "workspace" },
+  { id: "company", label: "companyProfile", icon: "▤", group: "workspace" },
+  { id: "website", label: "websiteSettings", icon: "⌘", group: "workspace" },
+  { id: "branding", label: "brandIdentity", icon: "✳", group: "workspace" },
+  { id: "departments", label: "departmentsModules", icon: "▦", group: "management" },
+  { id: "security", label: "securityAccess", icon: "◇", group: "management" },
+  { id: "notifications", label: "notifications", icon: "♧", group: "management" },
+  { id: "integrations", label: "integrations", icon: "⛓", group: "platform" },
+  { id: "maintenance", label: "maintenance", icon: "⚙", group: "platform" },
+  { id: "advanced", label: "advancedSettings", icon: "⋯", group: "platform" },
 ];
 
 function Toggle({
@@ -176,6 +177,7 @@ function PreferenceRow({
 }
 
 export default function AdminSettingsPage() {
+  const { t, dir } = useLanguage();
   const [activeTab, setActiveTab] = useState<TabId>("overview");
   const [search, setSearch] = useState("");
   const [notice, setNotice] = useState("");
@@ -262,7 +264,7 @@ export default function AdminSettingsPage() {
           const details = diagnostic
             ? [diagnostic.code, diagnostic.message, diagnostic.hint].filter(Boolean).join(" · ")
             : "";
-          throw new Error([result.error || "Could not load shared settings.", details].filter(Boolean).join(" — "));
+          throw new Error([result.error || t("settingsLoadFailed"), details].filter(Boolean).join(" — "));
         }
         if (!active) return;
         const saved = result.settings && typeof result.settings === "object" ? result.settings as Record<string, unknown> : {};
@@ -333,7 +335,7 @@ export default function AdminSettingsPage() {
     const name = newModuleName.trim();
     if (!name) return;
     if (modules.some((module) => module.name.toLowerCase() === name.toLowerCase())) {
-      setNotice("A module with this name already exists.");
+      setNotice(t("settingsModuleExists"));
       return;
     }
     setModules((current) => [...current, {
@@ -349,9 +351,9 @@ export default function AdminSettingsPage() {
   }
 
   function deleteModule(module: ModuleItem) {
-    if (!window.confirm(`Remove "${module.name}" from the configured modules?`)) return;
+    if (!window.confirm(`${t("settingsConfirmRemoveModule")} "${module.name}"?`)) return;
     setModules((current) => current.filter((item) => item.id !== module.id));
-    setNotice("Module removed. Save settings to share this change.");
+    setNotice(t("settingsModuleRemovedNotice"));
   }
 
   function exportSettings() {
@@ -373,7 +375,7 @@ export default function AdminSettingsPage() {
     anchor.download = "vexora-settings.json";
     anchor.click();
     URL.revokeObjectURL(url);
-    setNotice("Settings configuration exported as a JSON file.");
+    setNotice(t("settingsExportedNotice"));
   }
 
   async function saveSettings() {
@@ -386,9 +388,9 @@ export default function AdminSettingsPage() {
         body: JSON.stringify({ settings: { company, website, branding, modules, preferences, security, integrations, advanced } }),
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || "Could not save shared settings.");
+      if (!response.ok || !result.success) throw new Error(result.error || t("settingsSaveFailed"));
       setSettingsLoadError("");
-      setNotice("Settings saved successfully to the shared VEXORA configuration.");
+      setNotice(t("settingsSavedNotice"));
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not save shared settings.");
     } finally {
@@ -397,7 +399,7 @@ export default function AdminSettingsPage() {
   }
 
   function resetPreview() {
-    if (!window.confirm("Reset all settings on this page to the initial preview values?")) return;
+    if (!window.confirm(t("settingsConfirmReset"))) return;
     setCompany({
       name: "VEXORA Technology", legalName: "VEXORA Technology", email: "contact@vexora.com",
       phone: "", website: "https://vexora.com", address: "", country: "Egypt", currency: "USD",
@@ -432,13 +434,73 @@ export default function AdminSettingsPage() {
     });
     setSearch("");
     setModuleFilter("All");
-    setNotice("Form values reset to defaults. Save settings to persist the reset.");
+    setNotice(t("settingsResetNotice"));
   }
 
+
+  const moduleName = (module: ModuleItem) => {
+    const keys: Record<string, string> = {
+      dashboard: "settingsModuleDashboard",
+      projects: "adminDashProjects",
+      tasks: "adminDashTasks",
+      clients: "adminDashClients",
+      services: "adminDashServices",
+      inquiries: "adminDashInquiries",
+      messages: "adminDashMessages",
+      users: "adminDashUsers",
+      team: "adminDashTeam",
+      contracts: "adminDashContracts",
+      reports: "adminDashAnalytics",
+      news: "adminDashNews",
+      events: "adminDashEvents",
+      academy: "adminDashAcademy",
+    };
+    return keys[module.id] ? t(keys[module.id]) : module.name;
+  };
+  const moduleDescription = (module: ModuleItem) => {
+    const keys: Record<string, string> = {
+      dashboard: "settingsModuleDashboardDesc",
+      projects: "adminDashProjectsDesc",
+      tasks: "adminDashTasksDesc",
+      clients: "adminDashClientsDesc",
+      services: "adminDashServicesDesc",
+      inquiries: "adminDashInquiriesDesc",
+      messages: "adminDashMessagesDesc",
+      users: "adminDashUsersDesc",
+      team: "adminDashTeamDesc",
+      contracts: "adminDashContractsDesc",
+      reports: "adminDashAnalyticsDesc",
+      news: "adminDashNewsDesc",
+      events: "adminDashEventsDesc",
+      academy: "adminDashAcademyDesc",
+    };
+    return keys[module.id] ? t(keys[module.id]) : module.description;
+  };
+  const categoryKeys: Record<string, string> = {
+    Core: "settingsCategoryCore", Operations: "settingsCategoryOperations",
+    Business: "settingsCategoryBusiness", Communication: "settingsCategoryCommunication",
+    Security: "settingsCategorySecurity", People: "settingsCategoryPeople",
+    Analytics: "settingsCategoryAnalytics", Content: "settingsCategoryContent",
+    Custom: "settingsCategoryCustom",
+  };
+  const preferenceText = (item: ToggleItem) => {
+    const keys: Record<string, [string, string]> = {
+      emailAlerts: ["settingsToggleEmailTitle", "settingsToggleEmailDesc"],
+      newInquiry: ["settingsToggleInquiryTitle", "settingsToggleInquiryDesc"],
+      projectAlerts: ["settingsToggleProjectsTitle", "settingsToggleProjectsDesc"],
+      securityAlerts: ["settingsToggleSecurityTitle", "settingsToggleSecurityDesc"],
+      weeklyReports: ["settingsToggleWeeklyTitle", "settingsToggleWeeklyDesc"],
+      marketingEmails: ["settingsToggleMarketingTitle", "settingsToggleMarketingDesc"],
+    };
+    const pair = keys[item.id];
+    return pair ? { title: t(pair[0]), description: t(pair[1]) } : { title: item.title, description: item.description };
+  };
+
+  const filterLabel = (value: string) => value === "All" ? t("settingsAllFilter") : value === "Enabled" ? t("settingsEnabled") : value === "Disabled" ? t("settingsDisabled") : categoryKeys[value] ? t(categoryKeys[value]) : value;
   const currentTab = tabs.find((tab) => tab.id === activeTab);
 
   return (
-    <main className="min-h-screen bg-[#080b12] px-4 py-5 text-white sm:px-6 lg:px-8 lg:py-8">
+    <main dir={dir} className="min-h-screen bg-[#080b12] px-4 py-5 text-white sm:px-6 lg:px-8 lg:py-8">
       <div className="mx-auto max-w-[1600px] space-y-6">
         <header className="relative overflow-hidden rounded-3xl border border-blue-400/15 bg-gradient-to-br from-[#111d32] via-[#0d1422] to-[#0b1019] p-5 sm:p-7 lg:p-9">
           <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full bg-blue-500/[0.10] blur-3xl" />
@@ -448,24 +510,24 @@ export default function AdminSettingsPage() {
               <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-blue-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
                 VEXORA / Command Center
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 tracking-normal text-slate-400">Settings v1.1</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 tracking-normal text-slate-400">{t("settingsVersion")}</span>
               </div>
               <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-                Control Center<span className="text-blue-400">.</span>
+                {t("controlCenter")}<span className="text-blue-400">.</span>
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
-                One workspace for company preferences, website configuration, modules, security, notifications and platform operations.
+                {t("controlCenterDesc")}
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <span className="rounded-lg border border-emerald-400/20 bg-emerald-400/[0.07] px-3 py-2 text-xs text-emerald-300">● Interface ready</span>
-                <span className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-slate-300">{modules.length} modules configured</span>
-                <span className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-slate-300">{enabledModules} enabled</span>
+                <span className="rounded-lg border border-emerald-400/20 bg-emerald-400/[0.07] px-3 py-2 text-xs text-emerald-300">● {t("interfaceReady")}</span>
+                <span className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-slate-300">{modules.length} {t("modulesConfigured")}</span>
+                <span className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-slate-300">{enabledModules} {t("enabled")}</span>
               </div>
             </div>
             <div className="relative flex flex-wrap gap-3 xl:max-w-[360px] xl:justify-end">
-              <Link href="/admin" className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.07]">← Dashboard</Link>
-              <button type="button" onClick={exportSettings} className="rounded-xl border border-blue-300/20 bg-blue-400/[0.08] px-4 py-3 text-sm font-medium text-blue-200 transition hover:bg-blue-400/[0.15]">Export configuration ↓</button>
-              <button type="button" onClick={saveSettings} disabled={saving || loadingSettings} className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-400 disabled:opacity-60">{loadingSettings ? "Loading..." : saving ? "Saving..." : "Save shared settings ✓"}</button>
+              <Link href="/admin" className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.07]">← {t("dashboard")}</Link>
+              <button type="button" onClick={exportSettings} className="rounded-xl border border-blue-300/20 bg-blue-400/[0.08] px-4 py-3 text-sm font-medium text-blue-200 transition hover:bg-blue-400/[0.15]">{t("exportConfiguration")} ↓</button>
+              <button type="button" onClick={saveSettings} disabled={saving || loadingSettings} className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-400 disabled:opacity-60">{loadingSettings ? t("loading") : saving ? t("saving") : t("saveSharedSettings") + " ✓"}</button>
             </div>
           </div>
         </header>
@@ -473,34 +535,34 @@ export default function AdminSettingsPage() {
         {notice && (
           <div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-blue-400/20 bg-blue-400/[0.07] px-4 py-3 text-sm leading-6 text-blue-200">
             <span>{notice}</span>
-            <button type="button" onClick={() => setNotice("")} aria-label="Dismiss notification" className="shrink-0 text-blue-200 hover:text-white">✕</button>
+            <button type="button" onClick={() => setNotice("")} aria-label={t("dismissNotification")} className="shrink-0 text-blue-200 hover:text-white">✕</button>
           </div>
         )}
 
         <section className="rounded-2xl border border-blue-400/15 bg-[#0c111b] p-5 sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">Public form inboxes</p>
-          <h2 className="mt-2 text-lg font-semibold text-white">Registration & inquiry submissions</h2>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-400">Open the database-backed inboxes to review submissions from the VEXORA website.</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">{t("publicFormInboxes")}</p>
+          <h2 className="mt-2 text-lg font-semibold text-white">{t("registrationInquirySubmissions")}</h2>
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-400">{t("reviewWebsiteSubmissions")}</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <Link href="/admin/inquiries" className="rounded-xl border border-white/10 bg-white/[0.02] p-4 transition hover:border-blue-400/40 hover:bg-blue-400/[0.05]">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300">Business</span>
-              <span className="mt-2 block font-medium text-white">Client inquiries ↗</span>
-              <span className="mt-1 block text-xs leading-5 text-slate-400">Review requests, contact details, priorities and follow-up status.</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300">{t("business")}</span>
+              <span className="mt-2 block font-medium text-white">{t("clientInquiries")} ↗</span>
+              <span className="mt-1 block text-xs leading-5 text-slate-400">{t("reviewInquiryDetails")}</span>
             </Link>
             <Link href="/admin/registrations" className="rounded-xl border border-white/10 bg-white/[0.02] p-4 transition hover:border-cyan-400/40 hover:bg-cyan-400/[0.05]">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">Academy</span>
-              <span className="mt-2 block font-medium text-white">Student registrations ↗</span>
-              <span className="mt-1 block text-xs leading-5 text-slate-400">Review student interest, learning track and registration status.</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">{t("academy")}</span>
+              <span className="mt-2 block font-medium text-white">{t("studentRegistrations")} ↗</span>
+              <span className="mt-1 block text-xs leading-5 text-slate-400">{t("reviewStudentRegistrations")}</span>
             </Link>
           </div>
         </section>
 
         <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           {[
-            { label: "Configured modules", value: modules.length, note: "Core and custom entries", icon: "▦" },
-            { label: "Enabled modules", value: enabledModules, note: "Enabled in this preview", icon: "◉" },
-            { label: "Preferences enabled", value: preferences.filter((item) => item.enabled).length, note: "Notification preferences", icon: "♧" },
-            { label: "Integration switches", value: Object.values(integrations).filter(Boolean).length, note: "Not a connection health check", icon: "⛓" },
+            { label: t("settingsConfiguredModules"), value: modules.length, note: t("settingsCoreCustomEntries"), icon: "▦" },
+            { label: t("settingsEnabledModules"), value: enabledModules, note: t("settingsEnabledPreview"), icon: "◉" },
+            { label: t("settingsPreferencesEnabled"), value: preferences.filter((item) => item.enabled).length, note: t("settingsNotificationPreferences"), icon: "♧" },
+            { label: t("settingsIntegrationSwitches"), value: Object.values(integrations).filter(Boolean).length, note: t("settingsNotConnectionHealth"), icon: "⛓" },
           ].map((item) => (
             <article key={item.label} className="rounded-2xl border border-white/[0.08] bg-[#0c111b] p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
@@ -515,10 +577,10 @@ export default function AdminSettingsPage() {
 
         <div className="grid items-start gap-6 xl:grid-cols-[270px_minmax(0,1fr)]">
           <aside className="rounded-2xl border border-white/[0.08] bg-[#0c111b] p-3 xl:sticky xl:top-5">
-            <p className="px-3 pb-3 pt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600">Control navigation</p>
-            {["Workspace", "Management", "Platform"].map((group) => (
+            <p className="px-3 pb-3 pt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600">{t("controlNavigation")}</p>
+            {["workspace", "management", "platform"].map((group) => (
               <div key={group} className="mb-4">
-                <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-600">{group}</p>
+                <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-600">{t(group)}</p>
                 <nav className="space-y-1" aria-label={`${group} settings`}>
                   {tabs.filter((tab) => tab.group === group).map((tab) => (
                     <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${activeTab === tab.id ? "border border-blue-400/15 bg-blue-500/10 font-medium text-blue-200" : "border border-transparent text-slate-400 hover:bg-white/[0.035] hover:text-slate-200"}`}>
@@ -531,32 +593,32 @@ export default function AdminSettingsPage() {
               </div>
             ))}
             <div className="mt-3 rounded-xl border border-amber-300/10 bg-amber-300/[0.035] p-3">
-              <p className="text-xs font-medium text-emerald-200">Shared configuration</p>
-              <p className="mt-1 text-[11px] leading-5 text-slate-400">{loadingSettings ? "Loading saved settings..." : settingsLoadError ? "Unable to load saved settings. Check the message above." : "Connected to the shared settings database."}</p>
+              <p className="text-xs font-medium text-emerald-200">{t("settingsSharedConfiguration")}</p>
+              <p className="mt-1 text-[11px] leading-5 text-slate-400">{loadingSettings ? t("settingsLiveSavedSettings") : settingsLoadError ? t("settingsUnableLoadSettings") : t("settingsConnectedDatabase")}</p>
             </div>
           </aside>
 
           <div className="min-w-0 space-y-5">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-blue-300">Configuration workspace</p>
-                <h2 className="mt-2 text-2xl font-semibold">{currentTab?.label}</h2>
-                <p className="mt-1 text-sm text-slate-500">Configure the selected area using the controls below.</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-blue-300">{t("configurationWorkspace")}</p>
+                <h2 className="mt-2 text-2xl font-semibold">{currentTab ? t(currentTab.label) : ""}</h2>
+                <p className="mt-1 text-sm text-slate-500">{t("configureSelectedArea")}</p>
               </div>
-              <span className="w-fit rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-500">Changes update this form instantly; save to share them</span>
+              <span className="w-fit rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-500">{t("settingsSaveHint")}</span>
             </div>
 
             {activeTab === "overview" && (
               <>
-                <Panel title="System configuration map" description="Jump directly to the area you want to manage.">
+                <Panel title={t("settingsConfigurationMap")} description={t("settingsJumpToArea")}>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {[
-                      { tab: "company" as TabId, title: "Company identity", description: "Legal details, contact information, currency and locale.", icon: "▤" },
-                      { tab: "website" as TabId, title: "Website configuration", description: "Website metadata, SEO, registration and public inquiries.", icon: "⌘" },
-                      { tab: "branding" as TabId, title: "Visual identity", description: "Brand colors, logo paths and appearance preferences.", icon: "✳" },
-                      { tab: "departments" as TabId, title: "Departments and modules", description: "Enable, disable, add and remove preview module entries.", icon: "▦" },
-                      { tab: "security" as TabId, title: "Security and access", description: "Review proposed authentication and session preferences.", icon: "◇" },
-                      { tab: "integrations" as TabId, title: "Connected services", description: "Track intended integrations and configuration status.", icon: "⛓" },
+                      { tab: "company" as TabId, title: t("companyIdentity"), description: t("companyIdentityDesc"), icon: "▤" },
+                      { tab: "website" as TabId, title: t("websiteConfiguration"), description: t("websiteConfigurationDesc"), icon: "⌘" },
+                      { tab: "branding" as TabId, title: t("visualIdentity"), description: t("visualIdentityDesc"), icon: "✳" },
+                      { tab: "departments" as TabId, title: t("departmentsModules"), description: t("modulePreviewDesc"), icon: "▦" },
+                      { tab: "security" as TabId, title: t("securityAccess"), description: t("securityPreferencesDesc"), icon: "◇" },
+                      { tab: "integrations" as TabId, title: t("connectedServices"), description: t("integrationStatusDesc"), icon: "⛓" },
                     ].map((item) => (
                       <button key={item.tab} type="button" onClick={() => setActiveTab(item.tab)} className="group flex gap-4 rounded-xl border border-white/[0.07] bg-[#080c14] p-4 text-left transition hover:border-blue-400/25 hover:bg-blue-400/[0.035]">
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-400/15 bg-blue-400/[0.07] text-xl text-blue-300">{item.icon}</span>
@@ -569,13 +631,13 @@ export default function AdminSettingsPage() {
                     ))}
                   </div>
                 </Panel>
-                <Panel title="Platform overview" description="A snapshot of the current editable preview.">
+                <Panel title={t("settingsPlatformOverview")} description={t("settingsPreviewSnapshot")}>
                   <div className="space-y-4">
                     {[
-                      { label: "Company profile", value: company.name, color: "bg-blue-400" },
-                      { label: "Website domain", value: website.domain || "Not configured", color: "bg-cyan-400" },
-                      { label: "Primary locale", value: `${company.language.toUpperCase()} · ${company.timezone}`, color: "bg-violet-400" },
-                      { label: "Maintenance preference", value: website.maintenance ? "Enabled" : "Disabled", color: website.maintenance ? "bg-amber-400" : "bg-emerald-400" },
+                      { label: "companyProfile", value: company.name, color: "bg-blue-400" },
+                      { label: t("settingsWebsiteDomain"), value: website.domain || t("settingsNotConfigured"), color: "bg-cyan-400" },
+                      { label: t("settingsPrimaryLocale"), value: `${company.language.toUpperCase()} · ${company.timezone}`, color: "bg-violet-400" },
+                      { label: t("settingsMaintenanceLabel"), value: website.maintenance ? t("settingsEnabled") : t("settingsDisabled"), color: website.maintenance ? "bg-amber-400" : "bg-emerald-400" },
                     ].map((row) => (
                       <div key={row.label} className="flex items-center gap-3 border-b border-white/[0.05] pb-4 last:border-0 last:pb-0">
                         <span className={`h-2 w-2 rounded-full ${row.color}`} />
@@ -590,33 +652,33 @@ export default function AdminSettingsPage() {
 
             {activeTab === "company" && (
               <>
-                <Panel title="Company profile" description="Core business details used to configure your company identity.">
+                <Panel title={t("settingsCompanyProfile")} description={t("settingsCompanyProfileDesc")}>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Company display name" value={company.name} onChange={(v) => updateCompany("name", v)} />
-                    <Field label="Legal company name" value={company.legalName} onChange={(v) => updateCompany("legalName", v)} />
-                    <Field label="Business email" type="email" value={company.email} onChange={(v) => updateCompany("email", v)} />
-                    <Field label="Business phone" value={company.phone} onChange={(v) => updateCompany("phone", v)} placeholder="+20 ..." />
-                    <Field label="Company website" value={company.website} onChange={(v) => updateCompany("website", v)} />
-                    <Field label="Tax / registration number" value={company.taxNumber} onChange={(v) => updateCompany("taxNumber", v)} placeholder="Optional" />
-                    <Field label="Country" value={company.country} onChange={(v) => updateCompany("country", v)} />
-                    <Field label="Business address" value={company.address} onChange={(v) => updateCompany("address", v)} placeholder="Street, city, country" />
+                    <Field label={t("settingsCompanyDisplayName")} value={company.name} onChange={(v) => updateCompany("name", v)} />
+                    <Field label={t("settingsLegalCompanyName")} value={company.legalName} onChange={(v) => updateCompany("legalName", v)} />
+                    <Field label={t("settingsBusinessEmail")} type="email" value={company.email} onChange={(v) => updateCompany("email", v)} />
+                    <Field label={t("settingsBusinessPhone")} value={company.phone} onChange={(v) => updateCompany("phone", v)} placeholder="+20 ..." />
+                    <Field label={t("settingsCompanyWebsite")} value={company.website} onChange={(v) => updateCompany("website", v)} />
+                    <Field label={t("settingsTaxRegistration")} value={company.taxNumber} onChange={(v) => updateCompany("taxNumber", v)} placeholder={t("optional")} />
+                    <Field label={t("settingsCountry")} value={company.country} onChange={(v) => updateCompany("country", v)} />
+                    <Field label={t("settingsBusinessAddress")} value={company.address} onChange={(v) => updateCompany("address", v)} placeholder={t("addressPlaceholder")} />
                   </div>
-                  <label className="block text-sm text-slate-300">Company description
+                  <label className="block text-sm text-slate-300">{t("companyDescription")}
                     <textarea rows={4} value={company.description} onChange={(event) => updateCompany("description", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3.5 py-3 text-sm leading-6 text-white outline-none focus:border-blue-400/60" />
                   </label>
                 </Panel>
-                <Panel title="Regional preferences" description="Choose the defaults you intend to use across the platform.">
+                <Panel title={t("regionalPreferences")} description={t("regionalPreferencesDesc")}>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <label className="block text-sm text-slate-300">Default currency
+                    <label className="block text-sm text-slate-300">{t("defaultCurrency")}
                       <select value={company.currency} onChange={(event) => updateCompany("currency", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
                         <option value="USD">USD — US Dollar</option><option value="EGP">EGP — Egyptian Pound</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option><option value="SAR">SAR — Saudi Riyal</option><option value="AED">AED — UAE Dirham</option>                      </select>
                     </label>
-                    <label className="block text-sm text-slate-300">Default language
+                    <label className="block text-sm text-slate-300">{t("defaultLanguage")}
                       <select value={company.language} onChange={(event) => updateCompany("language", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
-                        <option value="en">English</option><option value="ar">Arabic</option>
+                        <option value="en">{t("english")}</option><option value="ar">{t("arabic")}</option><option value="fr">{t("french")}</option><option value="de">{t("german")}</option><option value="es">{t("spanish")}</option>
                       </select>
                     </label>
-                    <label className="block text-sm text-slate-300 sm:col-span-2">Time zone
+                    <label className="block text-sm text-slate-300 sm:col-span-2">{t("timeZone")}
                       <select value={company.timezone} onChange={(event) => updateCompany("timezone", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
                         <option value="Africa/Cairo">Africa/Cairo</option><option value="UTC">UTC</option><option value="Europe/London">Europe/London</option><option value="Asia/Riyadh">Asia/Riyadh</option><option value="Asia/Dubai">Asia/Dubai</option><option value="America/New_York">America/New_York</option>
                       </select>
@@ -628,43 +690,43 @@ export default function AdminSettingsPage() {
 
             {activeTab === "website" && (
               <>
-                <Panel title="Website configuration" description="Content and discoverability preferences for the public website.">
+                <Panel title={t("websiteConfiguration")} description={t("publicWebsitePreferences")}>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Website title" value={website.title} onChange={(v) => updateWebsite("title", v)} />
-                    <Field label="Domain name" value={website.domain} onChange={(v) => updateWebsite("domain", v)} />
-                    <Field label="Homepage tagline" value={website.tagline} onChange={(v) => updateWebsite("tagline", v)} />
-                    <Field label="Support email" value={website.supportEmail} onChange={(v) => updateWebsite("supportEmail", v)} type="email" />
-                    <Field label="SEO keywords" value={website.keywords} onChange={(v) => updateWebsite("keywords", v)} hint="Separate keywords with commas." />
+                    <Field label={t("settingsWebsiteTitle")} value={website.title} onChange={(v) => updateWebsite("title", v)} />
+                    <Field label={t("settingsDomainName")} value={website.domain} onChange={(v) => updateWebsite("domain", v)} />
+                    <Field label={t("settingsHomepageTagline")} value={website.tagline} onChange={(v) => updateWebsite("tagline", v)} />
+                    <Field label={t("settingsSupportEmail")} value={website.supportEmail} onChange={(v) => updateWebsite("supportEmail", v)} type="email" />
+                    <Field label={t("settingsSeoKeywords")} value={website.keywords} onChange={(v) => updateWebsite("keywords", v)} hint={t("separateKeywords")} />
                   </div>
-                  <label className="block text-sm text-slate-300">SEO meta description
+                  <label className="block text-sm text-slate-300">{t("seoMetaDescription")}
                     <textarea rows={4} maxLength={320} value={website.seoDescription} onChange={(event) => updateWebsite("seoDescription", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3.5 py-3 text-sm leading-6 text-white outline-none focus:border-blue-400/60" />
                     <span className="mt-1 block text-right text-xs text-slate-600">{website.seoDescription.length}/320</span>
                   </label>
                 </Panel>
-                <Panel title="Public website behavior" description="These switches describe intended preferences only; they do not alter deployed routes.">
-                  <PreferenceRow title="Allow account registration" description="Intended preference for allowing public account registration." checked={website.registration} onChange={(v) => updateWebsite("registration", v)} />
-                  <PreferenceRow title="Enable public inquiries" description="Intended preference for accepting contact and inquiry submissions." checked={website.publicInquiries} onChange={(v) => updateWebsite("publicInquiries", v)} />
-                  <PreferenceRow title="Allow search engine indexing" description="Intended preference for search engine visibility." checked={website.indexing} onChange={(v) => updateWebsite("indexing", v)} />
-                  <PreferenceRow title="Maintenance mode preference" description="Preview switch only. It does not take the live website offline." checked={website.maintenance} onChange={(v) => updateWebsite("maintenance", v)} />
+                <Panel title={t("settingsPublicWebsiteBehavior")} description={t("settingsPublicWebsiteBehaviorDesc")}>
+                  <PreferenceRow title={t("settingsAllowRegistration")} description={t("settingsAllowRegistrationDesc")} checked={website.registration} onChange={(v) => updateWebsite("registration", v)} />
+                  <PreferenceRow title={t("settingsPublicInquiries")} description={t("settingsPublicInquiriesDesc")} checked={website.publicInquiries} onChange={(v) => updateWebsite("publicInquiries", v)} />
+                  <PreferenceRow title={t("settingsSearchIndexing")} description={t("settingsSearchIndexingDesc")} checked={website.indexing} onChange={(v) => updateWebsite("indexing", v)} />
+                  <PreferenceRow title={t("settingsMaintenancePreference")} description={t("settingsMaintenancePreferenceDesc")} checked={website.maintenance} onChange={(v) => updateWebsite("maintenance", v)} />
                 </Panel>
               </>
             )}
 
             {activeTab === "branding" && (
               <>
-                <Panel title="Brand identity" description="Manage the design tokens and asset paths used by the site.">
+                <Panel title={t("settingsBrandIdentity")} description={t("settingsBrandIdentityDesc")}>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Primary brand color" value={branding.primary} onChange={(v) => updateBranding("primary", v)} hint="Hex color, for example #1687ff." />
-                    <Field label="Secondary brand color" value={branding.secondary} onChange={(v) => updateBranding("secondary", v)} />
-                    <Field label="Accent color" value={branding.accent} onChange={(v) => updateBranding("accent", v)} />
-                    <Field label="Logo asset path" value={branding.logoPath} onChange={(v) => updateBranding("logoPath", v)} hint="Current project uses /vexora-logo.png." />
-                    <Field label="Favicon asset path" value={branding.faviconPath} onChange={(v) => updateBranding("faviconPath", v)} />
+                    <Field label={t("settingsPrimaryBrandColor")} value={branding.primary} onChange={(v) => updateBranding("primary", v)} hint={t("settingsHexHint")} />
+                    <Field label={t("settingsSecondaryBrandColor")} value={branding.secondary} onChange={(v) => updateBranding("secondary", v)} />
+                    <Field label={t("settingsAccentColor")} value={branding.accent} onChange={(v) => updateBranding("accent", v)} />
+                    <Field label={t("settingsLogoPath")} value={branding.logoPath} onChange={(v) => updateBranding("logoPath", v)} hint={t("settingsCurrentLogoHint")} />
+                    <Field label={t("settingsFaviconPath")} value={branding.faviconPath} onChange={(v) => updateBranding("faviconPath", v)} />
                   </div>
                   <div className="rounded-2xl border border-white/[0.08] bg-[#080c14] p-5">
-                    <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Brand preview</p>
+                    <p className="text-xs uppercase tracking-[0.18em] text-slate-500">{t("brandPreview")}</p>
                     <div className="mt-5 flex flex-wrap items-center gap-4">
                       <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 text-2xl font-bold" style={{ backgroundColor: `${branding.primary}20`, color: branding.secondary }}>V</div>
-                      <div><p className="text-xl font-semibold">{company.name || "Your company"}</p><p className="mt-1 text-xs text-slate-500">Technology · Innovation · Security</p></div>
+                      <div><p className="text-xl font-semibold">{company.name || "Your company"}</p><p className="mt-1 text-xs text-slate-500">{t("settingsTechnologyTagline")}</p></div>
                     </div>
                     <div className="mt-5 flex flex-wrap gap-2">
                       {[branding.primary, branding.secondary, branding.accent].map((color, index) => (
@@ -675,36 +737,36 @@ export default function AdminSettingsPage() {
                       ))}
                     </div>
                     <div className="mt-5 rounded-xl p-4" style={{ background: `linear-gradient(120deg, ${/^#[0-9a-fA-F]{6}$/.test(branding.primary) ? branding.primary : "#1687ff"}25, #0c111b)` }}>
-                      <p className="text-sm font-medium">Technology that moves your business forward.</p>
-                      <button type="button" className="mt-3 rounded-lg px-4 py-2 text-xs font-semibold text-white" style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(branding.primary) ? branding.primary : "#1687ff" }}>Primary button preview</button>
+                      <p className="text-sm font-medium">{t("settingsBrandTagline")}</p>
+                      <button type="button" className="mt-3 rounded-lg px-4 py-2 text-xs font-semibold text-white" style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(branding.primary) ? branding.primary : "#1687ff" }}>{t("primaryButtonPreview")}</button>
                     </div>
                   </div>
                 </Panel>
-                <Panel title="Appearance preferences">
-                  <PreferenceRow title="Prefer dark administration interface" description="Design preference for the admin workspace." checked={branding.darkMode} onChange={(v) => updateBranding("darkMode", v)} />
-                  <PreferenceRow title="Show website footer" description="Preference for displaying the public site footer." checked={branding.showFooter} onChange={(v) => updateBranding("showFooter", v)} />
+                <Panel title={t("settingsAppearancePreferences")}>
+                  <PreferenceRow title={t("settingsDarkAdmin")} description={t("settingsDarkAdminDesc")} checked={branding.darkMode} onChange={(v) => updateBranding("darkMode", v)} />
+                  <PreferenceRow title={t("settingsShowFooter")} description={t("settingsShowFooterDesc")} checked={branding.showFooter} onChange={(v) => updateBranding("showFooter", v)} />
                 </Panel>
               </>
             )}
 
             {activeTab === "departments" && (
               <>
-                <Panel title="Departments & modules" description="Control the module list in this preview, organize entries, and add custom items." action={<button type="button" onClick={() => setShowModuleForm(!showModuleForm)} className="rounded-lg bg-blue-500 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-400">{showModuleForm ? "Cancel" : "+ Add module"}</button>}>
+                <Panel title={t("settingsDepartmentsModules")} description={t("settingsDepartmentsModulesDesc")} action={<button type="button" onClick={() => setShowModuleForm(!showModuleForm)} className="rounded-lg bg-blue-500 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-400">{showModuleForm ? t("cancel") : `+ ${t("settingsAddModule")}`}</button>}>
                   {showModuleForm && (
                     <form onSubmit={addModule} className="grid gap-3 rounded-xl border border-blue-400/20 bg-blue-400/[0.035] p-4 sm:grid-cols-[1fr_180px_auto] sm:items-end">
-                      <Field label="Module name" value={newModuleName} onChange={setNewModuleName} placeholder="e.g. HR Management" />
-                      <label className="block text-sm text-slate-300">Category
+                      <Field label={t("settingsModuleName")} value={newModuleName} onChange={setNewModuleName} placeholder={t("moduleNameExample")} />
+                      <label className="block text-sm text-slate-300">{t("settingsCategoryLabel")}
                         <select value={newModuleCategory} onChange={(event) => setNewModuleCategory(event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
-                          {["Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((category) => <option key={category} value={category}>{category}</option>)}
+                          {["Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((category) => <option key={category} value={category}>{filterLabel(category)}</option>)}
                         </select>
                       </label>
-                      <button type="submit" className="rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-400">Add</button>
+                      <button type="submit" className="rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-400">{t("add")}</button>
                     </form>
                   )}
                   <div className="grid gap-3 sm:grid-cols-3">
-                    <label className="sm:col-span-2"><span className="sr-only">Search modules</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search departments and modules..." className="w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" /></label>
-                    <select value={moduleFilter} onChange={(event) => setModuleFilter(event.target.value)} aria-label="Filter modules" className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
-                      {["All", "Enabled", "Disabled", "Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((item) => <option key={item} value={item}>{item}</option>)}
+                    <label className="sm:col-span-2"><span className="sr-only">{t("settingsSearchModules")}</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchDepartmentsModules")} className="w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" /></label>
+                    <select value={moduleFilter} onChange={(event) => setModuleFilter(event.target.value)} aria-label={t("filterModules")} className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
+                      {["All", "Enabled", "Disabled", "Core", "Operations", "Business", "Communication", "Security", "People", "Analytics", "Content", "Custom"].map((item) => <option key={item} value={item}>{filterLabel(item)}</option>)}
                     </select>
                   </div>
                   <div className="space-y-2">
@@ -712,133 +774,133 @@ export default function AdminSettingsPage() {
                       <article key={module.id} className="flex flex-col gap-3 rounded-xl border border-white/[0.07] bg-[#080c14] p-4 sm:flex-row sm:items-center">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/15 bg-blue-400/[0.06] text-lg text-blue-300">▦</div>
                         <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-slate-200">{module.name}</h3><span className="rounded-md border border-white/10 px-2 py-0.5 text-[10px] text-slate-500">{module.category}</span></div>
-                          <p className="mt-1 text-xs leading-5 text-slate-500">{module.description}</p>
-                          <p className="mt-1 text-[10px] text-slate-600">{module.enabled ? "Enabled" : "Disabled"} · {module.id}</p>
+                          <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-slate-200">{moduleName(module)}</h3><span className="rounded-md border border-white/10 px-2 py-0.5 text-[10px] text-slate-500">{categoryKeys[module.category] ? t(categoryKeys[module.category]) : module.category}</span></div>
+                          <p className="mt-1 text-xs leading-5 text-slate-500">{moduleDescription(module)}</p>
+                          <p className="mt-1 text-[10px] text-slate-600">{module.enabled ? t("settingsEnabled") : t("settingsDisabled")} · {module.id}</p>
                         </div>
                         <div className="flex items-center justify-between gap-3 sm:justify-end">
-                          <Toggle checked={module.enabled} onChange={(value) => toggleModule(module.id, value)} label={`Enable ${module.name}`} />
-                          <button type="button" onClick={() => deleteModule(module)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400 transition hover:border-rose-400/30 hover:text-rose-300">Remove</button>
+                          <Toggle checked={module.enabled} onChange={(value) => toggleModule(module.id, value)} label={`${t("settingsEnableModule")} ${moduleName(module)}`} />
+                          <button type="button" onClick={() => deleteModule(module)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400 transition hover:border-rose-400/30 hover:text-rose-300">{t("remove")}</button>
                         </div>
                       </article>
                     ))}
-                    {filteredModules.length === 0 && <p className="rounded-xl border border-white/[0.07] p-8 text-center text-sm text-slate-500">No modules match your search.</p>}
+                    {filteredModules.length === 0 && <p className="rounded-xl border border-white/[0.07] p-8 text-center text-sm text-slate-500">{t("noModulesMatch")}</p>}
                   </div>
-                  <p className="rounded-lg border border-amber-300/10 bg-amber-300/[0.035] p-3 text-xs leading-5 text-amber-100/70">Important: toggling or removing an item changes this settings preview only. It does not create routes, change the sidebar, or enforce permissions in the application.</p>
+                  <p className="rounded-lg border border-amber-300/10 bg-amber-300/[0.035] p-3 text-xs leading-5 text-amber-100/70">{t("settingsImportantPreview")}</p>
                 </Panel>
               </>
             )}
 
             {activeTab === "security" && (
               <>
-                <Panel title="Authentication preferences" description="Review desired security controls before implementing them on the server.">
-                  <PreferenceRow title="Multi-factor authentication" description="Preferred requirement for privileged accounts. Real enforcement must be configured in the authentication provider." checked={security.mfa} onChange={(v) => updateSecurity("mfa", v)} />
-                  <PreferenceRow title="Login notifications" description="Preference for alerting administrators about login activity." checked={security.loginAlerts} onChange={(v) => updateSecurity("loginAlerts", v)} />
-                  <PreferenceRow title="Allow public registration" description="Desired registration policy; this switch does not change the authentication provider." checked={security.allowRegistration} onChange={(v) => updateSecurity("allowRegistration", v)} />
-                  <PreferenceRow title="Require HTTPS" description="Desired transport-security policy. Configure this at the hosting and deployment layers." checked={security.enforceHttps} onChange={(v) => updateSecurity("enforceHttps", v)} />
-                  <PreferenceRow title="Audit log preference" description="Preference to maintain a trace of administrative actions. A real audit log requires server-side storage." checked={security.auditLog} onChange={(v) => updateSecurity("auditLog", v)} />
+                <Panel title={t("settingsAuthenticationPreferences")} description={t("settingsAuthenticationPreferencesDesc")}>
+                  <PreferenceRow title={t("settingsMfa")} description={t("settingsMfaDesc")} checked={security.mfa} onChange={(v) => updateSecurity("mfa", v)} />
+                  <PreferenceRow title={t("settingsLoginNotifications")} description={t("settingsLoginNotificationsDesc")} checked={security.loginAlerts} onChange={(v) => updateSecurity("loginAlerts", v)} />
+                  <PreferenceRow title={t("settingsAllowPublicRegistration")} description={t("settingsAllowPublicRegistrationDesc")} checked={security.allowRegistration} onChange={(v) => updateSecurity("allowRegistration", v)} />
+                  <PreferenceRow title={t("settingsRequireHttps")} description={t("settingsRequireHttpsDesc")} checked={security.enforceHttps} onChange={(v) => updateSecurity("enforceHttps", v)} />
+                  <PreferenceRow title={t("settingsAuditLog")} description={t("settingsAuditLogDesc")} checked={security.auditLog} onChange={(v) => updateSecurity("auditLog", v)} />
                 </Panel>
-                <Panel title="Session and password policy" description="Proposed policy values; not enforced by these form fields.">
+                <Panel title={t("settingsSessionPasswordPolicy")} description={t("settingsSessionPasswordPolicyDesc")}>
                   <div className="grid gap-5 sm:grid-cols-3">
-                    <label className="block text-sm text-slate-300">Session timeout (minutes)
-                      <select value={security.sessionTimeout} onChange={(event) => updateSecurity("sessionTimeout", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["15", "30", "60", "120", "240"].map((v) => <option key={v} value={v}>{v} minutes</option>)}</select>
+                    <label className="block text-sm text-slate-300">{t("settingsSessionTimeout")}
+                      <select value={security.sessionTimeout} onChange={(event) => updateSecurity("sessionTimeout", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["15", "30", "60", "120", "240"].map((v) => <option key={v} value={v}>{v} {t("settingsMinutes")}</option>)}</select>
                     </label>
-                    <label className="block text-sm text-slate-300">Minimum password length
-                      <select value={security.passwordLength} onChange={(event) => updateSecurity("passwordLength", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["8", "10", "12", "14", "16"].map((v) => <option key={v} value={v}>{v} characters</option>)}</select>
+                    <label className="block text-sm text-slate-300">{t("settingsMinimumPasswordLength")}
+                      <select value={security.passwordLength} onChange={(event) => updateSecurity("passwordLength", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["8", "10", "12", "14", "16"].map((v) => <option key={v} value={v}>{v} {t("settingsCharacters")}</option>)}</select>
                     </label>
-                    <label className="block text-sm text-slate-300">Failed login attempts
-                      <select value={security.maxAttempts} onChange={(event) => updateSecurity("maxAttempts", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["3", "5", "10"].map((v) => <option key={v} value={v}>{v} attempts</option>)}</select>
+                    <label className="block text-sm text-slate-300">{t("settingsFailedLoginAttempts")}
+                      <select value={security.maxAttempts} onChange={(event) => updateSecurity("maxAttempts", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">{["3", "5", "10"].map((v) => <option key={v} value={v}>{v} {t("settingsAttempts")}</option>)}</select>
                     </label>
                   </div>
-                  <p className="rounded-xl border border-rose-400/15 bg-rose-400/[0.04] p-3 text-xs leading-5 text-rose-200/80">Changing these preferences here does not change Supabase Auth policies, server-side authorization, or active sessions. Do not use this page as a security boundary.</p>
+                  <p className="rounded-xl border border-rose-400/15 bg-rose-400/[0.04] p-3 text-xs leading-5 text-rose-200/80">{t("settingsSecurityWarning")}</p>
                 </Panel>
               </>
             )}
 
             {activeTab === "notifications" && (
-              <Panel title="Notification preferences" description="Toggle the notification preferences you intend to enable. Delivery requires actual providers and server-side workflows.">
-                {preferences.map((item) => <PreferenceRow key={item.id} title={item.title} description={item.description} checked={item.enabled} onChange={(value) => togglePreference(item.id, value)} />)}
+              <Panel title={t("settingsNotificationPreferences")} description={t("settingsNotificationPreferencesDesc")}>
+                {preferences.map((item) => <PreferenceRow key={item.id} title={preferenceText(item).title} description={preferenceText(item).description} checked={item.enabled} onChange={(value) => togglePreference(item.id, value)} />)}
                 <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4">
-                  <p className="text-sm font-medium text-slate-200">Delivery configuration</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">Email provider, sender verification, notification templates and delivery logs must be configured separately before messages can be sent.</p>
-                  <button type="button" onClick={() => setActiveTab("integrations")} className="mt-3 text-xs font-medium text-blue-300 hover:text-blue-200">Review integrations →</button>
+                  <p className="text-sm font-medium text-slate-200">{t("settingsDeliveryConfiguration")}</p>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">{t("settingsDeliveryNotice")}</p>
+                  <button type="button" onClick={() => setActiveTab("integrations")} className="mt-3 text-xs font-medium text-blue-300 hover:text-blue-200">{t("settingsReviewIntegrations")} →</button>
                 </div>
               </Panel>
             )}
 
             {activeTab === "integrations" && (
-              <Panel title="Integrations & services" description="Select which integrations are intended for the platform. These switches do not test or create live connections.">
+              <Panel title={t("settingsIntegrationsServices")} description={t("settingsIntegrationsServicesDesc")}>
                 {[
                   { id: "supabase" as const, title: "Supabase", description: "Authentication, database and storage services.", icon: "S", color: "text-emerald-300" },
-                  { id: "emailProvider" as const, title: "Email provider", description: "Transactional email delivery and notifications.", icon: "✉", color: "text-blue-300" },
-                  { id: "analytics" as const, title: "Web analytics", description: "Traffic measurement and website performance insights.", icon: "↗", color: "text-violet-300" },
-                  { id: "storage" as const, title: "File storage", description: "Documents, user uploads and company assets.", icon: "▤", color: "text-cyan-300" },
-                  { id: "webhook" as const, title: "Webhooks / API", description: "Connect external services to authorized event endpoints.", icon: "⛓", color: "text-rose-300" },
+                  { id: "emailProvider" as const, title: t("settingsEmailProvider"), description: t("settingsEmailProviderDesc"), icon: "✉", color: "text-blue-300" },
+                  { id: "analytics" as const, title: t("settingsWebAnalytics"), description: t("settingsWebAnalyticsDesc"), icon: "↗", color: "text-violet-300" },
+                  { id: "storage" as const, title: t("settingsFileStorage"), description: t("settingsFileStorageDesc"), icon: "▤", color: "text-cyan-300" },
+                  { id: "webhook" as const, title: t("settingsWebhooksApi"), description: t("settingsWebhooksApiDesc"), icon: "⛓", color: "text-rose-300" },
                 ].map((item) => (
                   <div key={item.id} className="flex flex-col gap-3 rounded-xl border border-white/[0.07] bg-[#080c14] p-4 sm:flex-row sm:items-center">
                     <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.025] text-lg font-semibold ${item.color}`}>{item.icon}</div>
                     <div className="flex-1"><p className="text-sm font-medium text-slate-200">{item.title}</p><p className="mt-1 text-xs leading-5 text-slate-500">{item.description}</p></div>
-                    <div className="flex items-center gap-3"><span className={`text-[10px] ${integrations[item.id] ? "text-emerald-300" : "text-slate-500"}`}>{integrations[item.id] ? "Selected" : "Not selected"}</span><Toggle checked={integrations[item.id]} onChange={(value) => setIntegrations((current) => ({ ...current, [item.id]: value }))} label={`Select ${item.title}`} /></div>
+                    <div className="flex items-center gap-3"><span className={`text-[10px] ${integrations[item.id] ? "text-emerald-300" : "text-slate-500"}`}>{integrations[item.id] ? t("settingsSelected") : t("settingsNotSelected")}</span><Toggle checked={integrations[item.id]} onChange={(value) => setIntegrations((current) => ({ ...current, [item.id]: value }))} label={`${t("settingsSelect")} ${item.title}`} /></div>
                   </div>
                 ))}
-                <p className="rounded-xl border border-amber-300/10 bg-amber-300/[0.035] p-3 text-xs leading-5 text-amber-100/70">Never put service-role keys or private API secrets in this client-side page. Configure secrets on the server or in your hosting environment.</p>
+                <p className="rounded-xl border border-amber-300/10 bg-amber-300/[0.035] p-3 text-xs leading-5 text-amber-100/70">{t("settingsSecretsWarning")}</p>
               </Panel>
             )}
 
             {activeTab === "maintenance" && (
               <>
-                <Panel title="Website availability" description="Operational preferences and planned maintenance controls.">
-                  <PreferenceRow title="Maintenance mode preference" description="Preview only. Activating this does not block public traffic or deploy a maintenance page." checked={website.maintenance} onChange={(v) => updateWebsite("maintenance", v)} />
+                <Panel title={t("settingsWebsiteAvailability")} description={t("settingsWebsiteAvailabilityDesc")}>
+                  <PreferenceRow title={t("settingsMaintenancePreference")} description={t("settingsMaintenancePreviewDesc")} checked={website.maintenance} onChange={(v) => updateWebsite("maintenance", v)} />
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">Application status</p><p className="mt-2 font-medium text-emerald-300">No live health check</p><p className="mt-2 text-xs leading-5 text-slate-600">A server-side health endpoint is required to measure actual availability.</p></div>
-                    <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">Deployment status</p><p className="mt-2 font-medium text-slate-200">Not connected</p><p className="mt-2 text-xs leading-5 text-slate-600">This page does not trigger deployments or control Vercel.</p></div>
+                    <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">{t("settingsApplicationStatus")}</p><p className="mt-2 font-medium text-emerald-300">{t("settingsNoLiveHealthCheck")}</p><p className="mt-2 text-xs leading-5 text-slate-600">{t("settingsHealthEndpointRequired")}</p></div>
+                    <div className="rounded-xl border border-white/[0.07] bg-[#080c14] p-4"><p className="text-xs text-slate-500">{t("settingsDeploymentStatus")}</p><p className="mt-2 font-medium text-slate-200">{t("settingsNotConnected")}</p><p className="mt-2 text-xs leading-5 text-slate-600">{t("settingsNoDeploymentControl")}</p></div>
                   </div>
                 </Panel>
-                <Panel title="Operational safeguards" description="Preferences for operational practices.">
-                  <PreferenceRow title="Enable cache preference" description="Proposed caching preference. Actual cache behavior is controlled by the application and deployment." checked={advanced.cacheEnabled} onChange={(v) => updateAdvanced("cacheEnabled", v)} />
-                  <PreferenceRow title="Backup reminders" description="Reminder preference only; it does not create database backups." checked={advanced.backupReminder} onChange={(v) => updateAdvanced("backupReminder", v)} />
-                  <button type="button" onClick={exportSettings} className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.04]">Export current configuration</button>
+                <Panel title={t("settingsOperationalSafeguards")} description={t("settingsOperationalSafeguardsDesc")}>
+                  <PreferenceRow title={t("settingsCachePreference")} description={t("settingsCachePreferenceDesc")} checked={advanced.cacheEnabled} onChange={(v) => updateAdvanced("cacheEnabled", v)} />
+                  <PreferenceRow title={t("settingsBackupReminders")} description={t("settingsBackupRemindersDesc")} checked={advanced.backupReminder} onChange={(v) => updateAdvanced("backupReminder", v)} />
+                  <button type="button" onClick={exportSettings} className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.04]">{t("exportCurrentConfiguration")}</button>
                 </Panel>
               </>
             )}
 
             {activeTab === "advanced" && (
               <>
-                <Panel title="Advanced platform preferences" description="These are UI-level configuration choices, not runtime environment changes.">
-                  <label className="block text-sm text-slate-300">Environment label
+                <Panel title={t("settingsAdvancedPreferences")} description={t("settingsAdvancedPreferencesDesc")}>
+                  <label className="block text-sm text-slate-300">{t("settingsEnvironmentLabel")}
                     <select value={advanced.environment} onChange={(event) => updateAdvanced("environment", event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60 sm:max-w-sm">
-                      <option value="Development">Development</option><option value="Staging">Staging</option><option value="Production">Production</option>
+                      <option value="Development">{t("settingsDevelopment")}</option><option value="Staging">{t("settingsStaging")}</option><option value="Production">{t("settingsProduction")}</option>
                     </select>
                   </label>
-                  <PreferenceRow title="Debug mode preference" description="Intended development preference. Does not change Next.js build settings." checked={advanced.debugMode} onChange={(v) => updateAdvanced("debugMode", v)} />
-                  <PreferenceRow title="Caching preference" description="Intended application preference; implementation is managed in code and deployment configuration." checked={advanced.cacheEnabled} onChange={(v) => updateAdvanced("cacheEnabled", v)} />
-                  <PreferenceRow title="Public API preference" description="A UI preference only. It does not create or expose API endpoints." checked={advanced.publicApi} onChange={(v) => updateAdvanced("publicApi", v)} />
-                  <PreferenceRow title="Telemetry preference" description="Preference only; no telemetry provider is configured by this control." checked={advanced.telemetry} onChange={(v) => updateAdvanced("telemetry", v)} />
-                  <PreferenceRow title="Backup reminders" description="Preference only; configure an actual backup and recovery process separately." checked={advanced.backupReminder} onChange={(v) => updateAdvanced("backupReminder", v)} />
+                  <PreferenceRow title={t("settingsDebugMode")} description={t("settingsDebugModeDesc")} checked={advanced.debugMode} onChange={(v) => updateAdvanced("debugMode", v)} />
+                  <PreferenceRow title={t("settingsCaching")} description={t("settingsCachingDesc")} checked={advanced.cacheEnabled} onChange={(v) => updateAdvanced("cacheEnabled", v)} />
+                  <PreferenceRow title={t("settingsPublicApi")} description={t("settingsPublicApiDesc")} checked={advanced.publicApi} onChange={(v) => updateAdvanced("publicApi", v)} />
+                  <PreferenceRow title={t("settingsTelemetry")} description={t("settingsTelemetryDesc")} checked={advanced.telemetry} onChange={(v) => updateAdvanced("telemetry", v)} />
+                  <PreferenceRow title={t("settingsBackupReminders")} description={t("settingsBackupRemindersDesc")} checked={advanced.backupReminder} onChange={(v) => updateAdvanced("backupReminder", v)} />
                 </Panel>
-                <Panel title="Configuration management" description="Export your current preview or restore the initial values.">
+                <Panel title={t("settingsConfigurationManagement")} description={t("settingsConfigurationManagementDesc")}>
                   <div className="flex flex-col gap-3 sm:flex-row">
-                    <button type="button" onClick={exportSettings} className="rounded-xl border border-blue-400/20 bg-blue-400/[0.06] px-4 py-3 text-sm font-medium text-blue-200 hover:bg-blue-400/[0.12]">Export JSON configuration ↓</button>
-                    <button type="button" onClick={resetPreview} className="rounded-xl border border-rose-400/20 px-4 py-3 text-sm text-rose-300 transition hover:bg-rose-400/[0.06]">Reset preview to defaults</button>
+                    <button type="button" onClick={exportSettings} className="rounded-xl border border-blue-400/20 bg-blue-400/[0.06] px-4 py-3 text-sm font-medium text-blue-200 hover:bg-blue-400/[0.12]">{t("settingsExportJson")} ↓</button>
+                    <button type="button" onClick={resetPreview} className="rounded-xl border border-rose-400/20 px-4 py-3 text-sm text-rose-300 transition hover:bg-rose-400/[0.06]">{t("resetPreviewDefaults")}</button>
                   </div>
-                  <p className="text-xs leading-5 text-slate-500">Export downloads a JSON snapshot of the current form state. Reset changes this page state only; neither action modifies the live database.</p>
+                  <p className="text-xs leading-5 text-slate-500">{t("settingsExportResetNotice")}</p>
                 </Panel>
               </>
             )}
 
             <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0c111b] p-4 sm:flex-row sm:items-center sm:p-5">
-              <div><p className="text-sm font-medium text-slate-200">Shared configuration</p><p className="mt-1 text-xs leading-5 text-slate-500">{loadingSettings ? "Loading saved settings..." : "Save your changes to make them available across the admin workspace."}</p></div>
+              <div><p className="text-sm font-medium text-slate-200">{t("settingsSharedConfiguration")}</p><p className="mt-1 text-xs leading-5 text-slate-500">{loadingSettings ? t("settingsLoadingSaved") : t("settingsSaveSharedHint")}</p></div>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={exportSettings} className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 hover:bg-white/[0.04]">Export</button>
-                <button type="button" onClick={saveSettings} disabled={saving || loadingSettings} className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-400">{saving ? "Saving..." : "Save settings"}</button>
+                <button type="button" onClick={exportSettings} className="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 hover:bg-white/[0.04]">{t("settingsExport")}</button>
+                <button type="button" onClick={saveSettings} disabled={saving || loadingSettings} className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-400">{saving ? t("settingsSaving") : t("settingsSave")}</button>
               </div>
             </div>
           </div>
         </div>
 
         <footer className="flex flex-col gap-2 border-t border-white/[0.06] pt-5 text-xs leading-5 text-slate-600 sm:flex-row sm:justify-between">
-          <p>VEXORA Command Center · Administration</p>
-          <p>Shared settings · Operational controls remain subject to their server-side implementation</p>
+          <p>VEXORA {t("settingsCommandCenter")} · {t("managerAdminLabel")}</p>
+          <p>{t("settingsSharedConfiguration")} · {t("settingsServerSideNotice")}</p>
         </footer>
       </div>
     </main>

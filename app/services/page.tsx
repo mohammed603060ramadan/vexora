@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Service = {
   number: string;
@@ -103,7 +104,7 @@ const networkNodes = [
   { left: "88%", top: "58%", delay: "1.8s" },
 ];
 
-function ServiceVisual({ service }: { service: Service }) {
+function ServiceVisual({ service, t }: { service: Service; t: (key: string) => string }) {
   const visualClass =
     service.number === "01"
       ? "service-visual-software"
@@ -494,7 +495,7 @@ function ServiceVisual({ service }: { service: Service }) {
       {/* Metric */}
       <div className="absolute right-4 top-4 z-30 rounded-md border border-white/[0.06] bg-black/30 px-2.5 py-1.5 backdrop-blur-sm">
         <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-slate-500">
-          {service.metric}
+          {t(`serviceVisualMetric${service.number}`)}
         </span>
       </div>
 
@@ -525,13 +526,14 @@ function ServiceVisual({ service }: { service: Service }) {
 }
 
 export default function ServicesPage() {
+  const { t, locale } = useLanguage();
   const [activeService, setActiveService] = useState(services[0]);
   const [time, setTime] = useState("");
 
   useEffect(() => {
     const updateTime = () => {
       setTime(
-        new Intl.DateTimeFormat("en-US", {
+        new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : locale === "es" ? "es-ES" : "en-US", {
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
@@ -545,7 +547,7 @@ export default function ServicesPage() {
     const interval = window.setInterval(updateTime, 1000);
 
     return () => window.clearInterval(interval);
-  }, []);
+  }, [locale]);
 
   const activeIndex = useMemo(
     () =>
@@ -661,7 +663,7 @@ ${code}`}
             <span className="h-px w-8 bg-blue-400/30" />
 
             <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-slate-600">
-              VXR / TECHNOLOGY PLATFORM
+              {t("serviceVexoraPlatform")}
             </span>
 
             <span className="h-px w-8 bg-blue-400/30" />
@@ -701,7 +703,7 @@ ${code}`}
               </span>
 
               <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-emerald-300/80">
-                Technology Systems Online
+                {t("systemsOnline")}
               </span>
 
               {time && (
@@ -712,21 +714,18 @@ ${code}`}
             </div>
 
             <p className="mb-5 font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-blue-400">
-              VEXORA / WHAT WE DO
+              {t("serviceWhatWeDo")}
             </p>
 
             <h1 className="max-w-5xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:text-5xl lg:text-7xl">
-              Technology that
+              {t("serviceHero").split(" ").slice(0,2).join(" ")}
               <span className="block bg-gradient-to-r from-blue-300 via-white to-cyan-300 bg-clip-text text-transparent animate-[gradientShift_7s_ease_infinite]">
-                moves your business forward.
+                {t("serviceHero").split(" ").slice(2).join(" ")}
               </span>
             </h1>
 
             <p className="mt-7 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
-              From software development to digital strategy, VEXORA brings
-              technology and practical thinking together to help your business
-              move forward with better systems, stronger infrastructure, and
-              smarter digital solutions.
+              {t("serviceIntro")}
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -736,7 +735,7 @@ ${code}`}
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
-                <span className="relative">Discuss Your Project</span>
+                <span className="relative">{t("discussProject")}</span>
 
                 <span
                   aria-hidden="true"
@@ -750,7 +749,7 @@ ${code}`}
                 href="#services"
                 className="group inline-flex w-fit items-center justify-center rounded-xl border border-white/10 bg-white/[0.025] px-6 py-3.5 text-sm font-medium text-slate-300 transition duration-300 hover:border-blue-400/25 hover:bg-blue-500/[0.04] hover:text-white"
               >
-                Explore Services
+                {t("exploreServices")}
 
                 <span className="ml-2 text-blue-400/60 transition-transform duration-300 group-hover:translate-y-1">
                   ↓
@@ -899,7 +898,7 @@ ${code}`}
                 </span>
 
                 <span className="text-xs font-medium">
-                  {service.title}
+                  {t(`servicesOverviewTitle${service.number}`)}
                 </span>
 
                 {isActive && (
@@ -929,15 +928,15 @@ ${code}`}
                 </div>
 
                 <h3 className="text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
-                  {activeService.title}
+                  {t(`servicesOverviewTitle${activeService.number}`)}
                 </h3>
 
                 <p className="mt-5 text-sm leading-7 text-slate-400">
-                  {activeService.description}
+                  {t(`servicesOverviewDesc${activeService.number}`)}
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-2">
-                  {activeService.tags.map((tag) => (
+                  {t(`servicesOverviewTags${activeService.number}`).split("|").map((tag) => (
                     <span
                       key={tag}
                       className="rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2 text-[10px] text-slate-400 transition duration-300 hover:border-blue-400/20 hover:bg-blue-500/[0.04] hover:text-slate-300"
@@ -951,7 +950,7 @@ ${code}`}
                   href={activeService.href}
                   className="group mt-8 inline-flex items-center rounded-xl border border-blue-400/25 bg-blue-500/[0.06] px-5 py-3 text-xs font-semibold text-blue-300 transition duration-300 hover:border-blue-300/40 hover:bg-blue-500/[0.1] hover:shadow-[0_0_30px_rgba(22,135,255,0.08)]"
                 >
-                  Explore {activeService.title}
+                  {t("serviceExploreTitle")} {t(`servicesOverviewTitle${activeService.number}`)}
 
                   <span className="ml-3 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
                     ↗
@@ -961,7 +960,7 @@ ${code}`}
             </div>
 
             <div className="p-5 sm:p-7 lg:p-8">
-              <ServiceVisual service={activeService} />
+              <ServiceVisual service={activeService} t={t} />
             </div>
           </div>
         </div>
@@ -976,7 +975,7 @@ ${code}`}
                 key={service.number}
                 href={service.href}
                 onMouseEnter={() => setActiveService(service)}
-                aria-label={`Explore ${service.title}`}
+                aria-label={`Explore ${t(`servicesOverviewTitle${service.number}`)}`}
                 className={`group relative block overflow-hidden rounded-2xl border p-6 transition duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:p-7 ${
                   isActive
                     ? "border-blue-400/25 bg-blue-500/[0.045] shadow-[0_20px_70px_rgba(22,135,255,0.08)]"
@@ -1009,15 +1008,15 @@ ${code}`}
                   </div>
 
                   <h3 className="text-xl font-semibold tracking-[-0.025em] text-white">
-                    {service.title}
+                    {t(`servicesOverviewTitle${service.number}`)}
                   </h3>
 
                   <p className="mt-4 min-h-[105px] text-sm leading-7 text-slate-500 transition-colors duration-300 group-hover:text-slate-400">
-                    {service.description}
+                    {t(`servicesOverviewDesc${service.number}`)}
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {service.tags.map((tag) => (
+                    {t(`servicesOverviewTags${service.number}`).split("|").map((tag) => (
                       <span
                         key={tag}
                         className="rounded-md border border-white/[0.06] bg-black/10 px-2.5 py-1.5 text-[9px] text-slate-500 transition duration-300 group-hover:border-blue-400/[0.12]"

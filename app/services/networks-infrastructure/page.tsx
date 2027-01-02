@@ -1,47 +1,44 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const capabilities = [
   {
     number: "01",
-    title: "Network Design & Setup",
-    description:
-      "Network solutions designed around your business requirements, devices, and connectivity needs.",
+    titleKey: "networkCapabilityTitle1",
+    descriptionKey: "networkCapabilityDesc1",
     code: "NET//01",
   },
   {
     number: "02",
-    title: "Network Infrastructure",
-    description:
-      "Reliable infrastructure planning to support communication, connectivity, and daily operations.",
+    titleKey: "networkCapabilityTitle2",
+    descriptionKey: "networkCapabilityDesc2",
     code: "INFRA//02",
   },
   {
     number: "03",
-    title: "Network Security",
-    description:
-      "Security-focused network configurations that help reduce risks and protect business resources.",
+    titleKey: "networkCapabilityTitle3",
+    descriptionKey: "networkCapabilityDesc3",
     code: "SEC//03",
   },
   {
     number: "04",
-    title: "Server & System Setup",
-    description:
-      "Server and system environments configured to support your applications, users, and services.",
+    titleKey: "networkCapabilityTitle4",
+    descriptionKey: "networkCapabilityDesc4",
     code: "SRV//04",
   },
   {
     number: "05",
-    title: "Infrastructure Optimization",
-    description:
-      "Review and improve infrastructure performance, reliability, and resource utilization.",
+    titleKey: "networkCapabilityTitle5",
+    descriptionKey: "networkCapabilityDesc5",
     code: "OPT//05",
   },
   {
     number: "06",
-    title: "IT Consulting & Support",
-    description:
-      "Practical technical guidance to help you plan, maintain, and improve your IT environment.",
+    titleKey: "networkCapabilityTitle6",
+    descriptionKey: "networkCapabilityDesc6",
     code: "IT//06",
   },
 ];
@@ -49,27 +46,23 @@ const capabilities = [
 const process = [
   {
     number: "01",
-    title: "Discover",
-    description:
-      "Understand your business, current infrastructure, and connectivity requirements.",
+    titleKey: "networkProcessTitle1",
+    descriptionKey: "networkProcessDesc1",
   },
   {
     number: "02",
-    title: "Design",
-    description:
-      "Plan a solution that fits your operational needs and available resources.",
+    titleKey: "networkProcessTitle2",
+    descriptionKey: "networkProcessDesc2",
   },
   {
     number: "03",
-    title: "Implement",
-    description:
-      "Configure and implement the agreed infrastructure solution.",
+    titleKey: "networkProcessTitle3",
+    descriptionKey: "networkProcessDesc3",
   },
   {
     number: "04",
-    title: "Optimize",
-    description:
-      "Review the result and identify opportunities for improvement.",
+    titleKey: "networkProcessTitle4",
+    descriptionKey: "networkProcessDesc4",
   },
 ];
 
@@ -130,7 +123,7 @@ function NetworkBackground() {
   );
 }
 
-function NetworkVisual() {
+function NetworkVisual({ t }: { t: (key: string) => string }) {
   return (
     <div className="relative mx-auto w-full max-w-[620px]">
       <div className="network-visual-glow" />
@@ -160,7 +153,7 @@ function NetworkVisual() {
 
             <div className="network-core">
               <div className="network-core-inner">
-                <span>CORE</span>
+                <span>{t("networkVisualCore")}</span>
                 <strong>VXR</strong>
               </div>
             </div>
@@ -193,7 +186,7 @@ function NetworkVisual() {
 
           <div className="network-stats">
             <div className="network-stat">
-              <span>Network</span>
+              <span>{t("networkVisualNetwork")}</span>
               <strong>98.7%</strong>
               <div className="network-stat-bar">
                 <i style={{ width: "98.7%" }} />
@@ -201,7 +194,7 @@ function NetworkVisual() {
             </div>
 
             <div className="network-stat">
-              <span>Security</span>
+              <span>{t("networkVisualSecurity")}</span>
               <strong>99.2%</strong>
               <div className="network-stat-bar">
                 <i style={{ width: "99.2%" }} />
@@ -209,7 +202,7 @@ function NetworkVisual() {
             </div>
 
             <div className="network-stat">
-              <span>Availability</span>
+              <span>{t("networkVisualAvailability")}</span>
               <strong>99.9%</strong>
               <div className="network-stat-bar">
                 <i style={{ width: "99.9%" }} />
@@ -219,7 +212,7 @@ function NetworkVisual() {
         </div>
 
         <div className="network-dashboard-footer">
-          <span>TRAFFIC MONITORING</span>
+          <span>{t("networkVisualTraffic")}</span>
 
           <div className="network-traffic">
             {Array.from({ length: 24 }).map((_, index) => (
@@ -233,7 +226,7 @@ function NetworkVisual() {
             ))}
           </div>
 
-          <span className="text-[#45a5ff]">LIVE</span>
+          <span className="text-[#45a5ff]">{t("networkVisualLive")}</span>
         </div>
       </div>
 
@@ -241,7 +234,7 @@ function NetworkVisual() {
         <div className="network-floating-icon">⌁</div>
 
         <div>
-          <p>LATENCY</p>
+          <p>{t("networkVisualLatency")}</p>
           <strong>12ms</strong>
         </div>
       </div>
@@ -252,8 +245,8 @@ function NetworkVisual() {
         </div>
 
         <div>
-          <p>FIREWALL</p>
-          <strong>ACTIVE</strong>
+          <p>{t("networkVisualFirewall")}</p>
+          <strong>{t("networkVisualActive")}</strong>
         </div>
       </div>
     </div>
@@ -261,8 +254,9 @@ function NetworkVisual() {
 }
 
 export default function NetworksInfrastructurePage() {
+  const { t, dir } = useLanguage();
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#05080d] text-white">
       <NetworkBackground />
 
       <div className="relative z-10">
@@ -293,37 +287,29 @@ export default function NetworksInfrastructurePage() {
               <Link
                 href="/"
                 className="transition duration-300 hover:text-[#45a5ff]"
-              >
-                Home
-              </Link>
+              >{t("serviceNavHome")}</Link>
 
               <Link
                 href="/services"
                 className="text-[#45a5ff] transition duration-300"
-              >
-                Services
-              </Link>
+              >{t("serviceNavServices")}</Link>
 
               <Link
                 href="/#about"
                 className="transition duration-300 hover:text-[#45a5ff]"
-              >
-                About
-              </Link>
+              >{t("serviceNavAbout")}</Link>
 
               <Link
                 href="/contact"
                 className="transition duration-300 hover:text-[#45a5ff]"
-              >
-                Contact
-              </Link>
+              >{t("serviceNavContact")}</Link>
             </nav>
 
             <Link
               href="/contact"
               className="network-primary-button rounded-full px-5 py-3 text-sm font-semibold"
             >
-              Let&apos;s Talk <span aria-hidden="true">↗</span>
+              {t("serviceTalk")} <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </header>
@@ -339,29 +325,25 @@ export default function NetworksInfrastructurePage() {
                 >
                   <span className="transition-transform duration-300 group-hover:-translate-x-1">
                     ←
-                  </span>
-                  Back to Services
-                </Link>
+                  </span>{t("serviceBackToServices")}</Link>
 
                 <div className="mt-10 flex items-center gap-3">
                   <span className="h-px w-10 bg-[#1687ff]" />
 
                   <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">
-                    NETWORKS &amp; INFRASTRUCTURE
+                    {t("networkHeroEyebrow")}
                   </p>
                 </div>
 
                 <h1 className="mt-6 max-w-5xl text-4xl font-bold leading-[1.04] tracking-[-0.05em] sm:text-6xl lg:text-[5.5rem]">
-                  Build a stronger
+                  {t("networkHeroTitle")}
                   <span className="block bg-gradient-to-r from-white via-[#c3e2ff] to-[#45a5ff] bg-clip-text text-transparent">
-                    foundation.
+                    
                   </span>
                 </h1>
 
                 <p className="mt-8 max-w-3xl text-base leading-8 text-white/50 sm:text-lg sm:leading-9">
-                  We help businesses plan, build, and improve reliable network
-                  and IT infrastructure that supports secure connectivity and
-                  efficient operations.
+                  {t("networkHeroIntro")}
                 </p>
 
                 <div className="mt-10 flex flex-wrap gap-4">
@@ -369,7 +351,7 @@ export default function NetworksInfrastructurePage() {
                     href="/contact"
                     className="network-primary-button inline-flex items-center rounded-full px-7 py-4 font-semibold"
                   >
-                    Discuss Your Infrastructure
+                    {t("networkDiscuss")}
                     <span className="ml-3" aria-hidden="true">
                       ↗
                     </span>
@@ -378,20 +360,18 @@ export default function NetworksInfrastructurePage() {
                   <a
                     href="#capabilities"
                     className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.02] px-7 py-4 font-semibold text-white/70 backdrop-blur-md transition duration-300 hover:border-[#45a5ff]/50 hover:text-[#45a5ff]"
-                  >
-                    Explore Capabilities
-                  </a>
+                  >{t("serviceExploreCapabilities")}</a>
                 </div>
 
                 <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/[0.08] pt-7 text-[10px] tracking-[0.16em] text-white/30 sm:text-xs">
-                  <span>CONNECTIVITY</span>
-                  <span>INFRASTRUCTURE</span>
-                  <span>NETWORK SECURITY</span>
-                  <span>IT SOLUTIONS</span>
+                  <span>{t("networkPill1")}</span>
+                  <span>{t("networkPill2")}</span>
+                  <span>{t("networkPill3")}</span>
+                  <span>{t("networkPill4")}</span>
                 </div>
               </div>
 
-              <NetworkVisual />
+              <NetworkVisual t={t} />
             </div>
           </div>
         </section>
@@ -407,20 +387,17 @@ export default function NetworksInfrastructurePage() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-10 bg-[#1687ff]" />
 
-                  <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">
-                    OUR EXPERTISE
-                  </p>
+                  <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">{t("serviceOurExpertise")}</p>
                 </div>
 
                 <h2 className="mt-5 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
-                  Infrastructure that
-                  <span className="text-[#45a5ff]"> works for you.</span>
+                  {t("networkExpertiseTitle")}
+                  <span className="text-[#45a5ff]"></span>
                 </h2>
               </div>
 
               <p className="max-w-2xl text-sm leading-8 text-white/40 lg:justify-self-end">
-                From network planning to infrastructure optimization, we focus
-                on practical solutions aligned with your business requirements.
+                {t("networkExpertiseIntro")}
               </p>
             </div>
 
@@ -448,18 +425,16 @@ export default function NetworksInfrastructurePage() {
                     </span>
 
                     <h3 className="mt-4 text-xl font-semibold">
-                      {item.title}
+                      {t(item.titleKey)}
                     </h3>
 
                     <p className="mt-4 text-sm leading-7 text-white/45">
-                      {item.description}
+                      {t(item.descriptionKey)}
                     </p>
                   </div>
 
                   <div className="mt-8 flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-white/20 transition group-hover:text-[#45a5ff]/70">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#1687ff] shadow-[0_0_12px_rgba(22,135,255,.8)]" />
-                    Infrastructure Module
-                  </div>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#1687ff] shadow-[0_0_12px_rgba(22,135,255,.8)]" />{t("serviceInfrastructureModule")}</div>
                 </article>
               ))}
             </div>
@@ -475,15 +450,13 @@ export default function NetworksInfrastructurePage() {
               <div className="flex items-center gap-3">
                 <span className="h-px w-10 bg-[#1687ff]" />
 
-                <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">
-                  HOW WE WORK
-                </p>
+                <p className="text-xs font-semibold tracking-[0.28em] text-[#45a5ff]">{t("serviceHowWeWork")}</p>
               </div>
 
               <h2 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
-                A clear path from
+                {t("networkProcessTitle")}
                 <span className="block text-white/45">
-                  planning to implementation.
+                  
                 </span>
               </h2>
             </div>
@@ -503,15 +476,15 @@ export default function NetworksInfrastructurePage() {
                     </span>
 
                     <h3 className="mt-5 text-xl font-semibold">
-                      {step.title}
+                      {t(step.titleKey)}
                     </h3>
 
                     <p className="mt-4 text-sm leading-7 text-white/40">
-                      {step.description}
+                      {t(step.descriptionKey)}
                     </p>
 
                     <div className="mt-7 flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-white/20">
-                      <span>INFRA PHASE</span>
+                      <span>{t("servicePhase")}</span>
                       <span className="text-[#1687ff]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
@@ -536,21 +509,15 @@ export default function NetworksInfrastructurePage() {
                   <div className="flex items-center gap-3">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-[#6ee7b7] shadow-[0_0_14px_rgba(110,231,183,.9)]" />
 
-                    <p className="text-xs font-semibold tracking-[0.25em] text-[#45a5ff]">
-                      LET&apos;S CONNECT
-                    </p>
+                    <p className="text-xs font-semibold tracking-[0.25em] text-[#45a5ff]">{t("serviceLetsConnect")}</p>
                   </div>
 
                   <h2 className="mt-5 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
-                    Ready to strengthen
-                    <span className="block text-[#45a5ff]">
-                      your infrastructure?
-                    </span>
+                    {t("networkReadyTitle")}
                   </h2>
 
                   <p className="mt-6 max-w-2xl text-sm leading-8 text-white/40">
-                    Tell us about your network and IT requirements. Let&apos;s
-                    explore a practical solution for your business.
+                    {t("networkReadyIntro")}
                   </p>
                 </div>
 
@@ -558,7 +525,7 @@ export default function NetworksInfrastructurePage() {
                   href="/contact"
                   className="network-primary-button inline-flex w-fit shrink-0 items-center gap-3 rounded-full px-7 py-4 font-semibold"
                 >
-                  Contact VEXORA
+                  {t("networkContact")}
                   <span aria-hidden="true">↗</span>
                 </Link>
               </div>
@@ -584,7 +551,7 @@ export default function NetworksInfrastructurePage() {
               href="/services"
               className="transition hover:text-[#45a5ff]"
             >
-              Back to Services →
+              {t("networkBackServices")} →
             </Link>
           </div>
         </footer>

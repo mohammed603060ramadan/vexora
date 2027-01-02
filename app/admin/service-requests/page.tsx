@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import { TranslatedText } from "@/components/i18n/translated-text";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
@@ -51,7 +52,7 @@ function formatBudget(
   const hasMin = min !== null && min !== "";
   const hasMax = max !== null && max !== "";
 
-  if (!hasMin && !hasMax) return "Not specified";
+  if (!hasMin && !hasMax) return "—";
 
   const unit = currency || "EGP";
 
@@ -125,7 +126,7 @@ export default async function ServiceRequestsPage() {
           href="/admin"
           className="text-sm text-blue-400 transition hover:text-blue-300"
         >
-          ← Back to dashboard
+          ← <TranslatedText k="requestBackDashboard" />
         </Link>
 
         <header className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -137,7 +138,7 @@ export default async function ServiceRequestsPage() {
               Service Requests
             </h1>
             <p className="mt-2 text-sm text-slate-400">
-              Track incoming service requests, priorities, and deadlines.
+              <TranslatedText k="requestIntro" />
             </p>
           </div>
 
@@ -145,22 +146,22 @@ export default async function ServiceRequestsPage() {
             href="/admin/quotations"
             className="inline-flex w-fit items-center rounded-xl border border-white/10 px-4 py-2.5 text-sm text-slate-300 transition hover:border-blue-400/40 hover:text-white"
           >
-            View quotations →
+            <TranslatedText k="requestViewQuotations" /> →
           </Link>
         </header>
 
         <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
-            { label: "Total requests", value: requests.length },
-            { label: "Active requests", value: activeCount },
-            { label: "Completed", value: completedCount },
-            { label: "Urgent priority", value: urgentCount },
+            { label: "requestTotal", value: requests.length },
+            { label: "requestActive", value: activeCount },
+            { label: "requestCompleted", value: completedCount },
+            { label: "requestUrgent", value: urgentCount },
           ].map((item) => (
             <div
               key={item.label}
               className="rounded-2xl border border-white/10 bg-[#0d121b] p-5"
             >
-              <p className="text-sm text-slate-400">{item.label}</p>
+              <p className="text-sm text-slate-400"><TranslatedText k={item.label} /></p>
               <p className="mt-3 text-3xl font-semibold tabular-nums">
                 {item.value}
               </p>
@@ -170,27 +171,26 @@ export default async function ServiceRequestsPage() {
 
         <section className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0d121b]">
           <div className="border-b border-white/10 p-5">
-            <h2 className="text-lg font-semibold">All service requests</h2>
+            <h2 className="text-lg font-semibold"><TranslatedText k="requestAll" /></h2>
             <p className="mt-1 text-sm text-slate-400">
-              Requests are sorted by creation date, newest first.
+              <TranslatedText k="requestSortNewest" />
             </p>
           </div>
 
           {error ? (
             <div className="p-6">
               <p className="font-medium text-red-300">
-                Unable to load service requests
+                <TranslatedText k="requestLoadFailed" />
               </p>
               <p className="mt-2 text-sm text-slate-400">
-                Verify the service_requests table, database connection, and
-                access permissions.
+                <TranslatedText k="requestLoadHelp" />
               </p>
             </div>
           ) : requests.length === 0 ? (
             <div className="p-10 text-center">
-              <p className="font-medium">No service requests yet</p>
+              <p className="font-medium"><TranslatedText k="requestEmpty" /></p>
               <p className="mt-2 text-sm text-slate-400">
-                New requests will appear here when records are added.
+                <TranslatedText k="requestEmptyHelp" />
               </p>
             </div>
           ) : (
@@ -198,13 +198,13 @@ export default async function ServiceRequestsPage() {
               <table className="w-full min-w-[1050px] text-left text-sm">
                 <thead className="bg-white/[0.03] text-xs uppercase tracking-wider text-slate-400">
                   <tr>
-                    <th className="px-5 py-4">Request</th>
-                    <th className="px-5 py-4">Status</th>
-                    <th className="px-5 py-4">Priority</th>
-                    <th className="px-5 py-4">Budget</th>
-                    <th className="px-5 py-4">Requested</th>
-                    <th className="px-5 py-4">Due date</th>
-                    <th className="px-5 py-4">Related records</th>
+                    <th className="px-5 py-4"><TranslatedText k="requestColumnRequest" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="requestColumnStatus" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="requestColumnPriority" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="requestColumnBudget" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="requestColumnRequested" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="requestColumnDue" /></th>
+                    <th className="px-5 py-4"><TranslatedText k="requestColumnRelated" /></th>
                   </tr>
                 </thead>
 
@@ -232,14 +232,14 @@ export default async function ServiceRequestsPage() {
                         <span
                           className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1 text-xs ${statusStyle(item.status || "")}`}
                         >
-                          {(item.status || "unknown").replaceAll("_", " ")}
+                          <TranslatedText k={`requestStatus_${(item.status || "unknown").toLowerCase().replaceAll(" ", "_")}`} />
                         </span>
                       </td>
 
                       <td
                         className={`px-5 py-4 font-medium capitalize ${priorityStyle(item.priority || "")}`}
                       >
-                        {item.priority || "Normal"}
+                        <TranslatedText k={`requestPriority_${(item.priority || "normal").toLowerCase()}`} />
                       </td>
 
                       <td className="whitespace-nowrap px-5 py-4 text-slate-300">
@@ -260,14 +260,14 @@ export default async function ServiceRequestsPage() {
 
                       <td className="max-w-[220px] px-5 py-4 text-xs text-slate-400">
                         <p className="break-all">
-                          Client: {item.client_id || "—"}
+                          <TranslatedText k="requestClient" />: {item.client_id || "—"}
                         </p>
                         <p className="mt-2 break-all">
-                          Service: {item.service_id || "—"}
+                          <TranslatedText k="requestService" />: {item.service_id || "—"}
                         </p>
                         {item.assigned_to && (
                           <p className="mt-2 break-all">
-                            Assigned to: {item.assigned_to}
+                            <TranslatedText k="requestAssignedTo" />: {item.assigned_to}
                           </p>
                         )}
                       </td>
@@ -279,7 +279,7 @@ export default async function ServiceRequestsPage() {
           )}
 
           <div className="border-t border-white/10 px-5 py-3 text-xs text-slate-500">
-            {requests.length} request{requests.length === 1 ? "" : "s"} found
+            {requests.length} <TranslatedText k={requests.length === 1 ? "requestFoundSingular" : "requestFoundPlural"} />
           </div>
         </section>
       </div>

@@ -6,12 +6,14 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Mode = "login" | "signup" | "forgot" | "reset";
 type AccountType = "student" | "client";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { t } = useLanguage();
 
   const [mode, setMode] = useState<Mode>("login");
   const [accountType, setAccountType] =
@@ -468,7 +470,7 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           {mode === "login" && (
             <div>
-              <label className="mb-2 block text-sm text-slate-300" htmlFor="loginAccountType">I am signing in as</label>
+              <label className="mb-2 block text-sm text-slate-300" htmlFor="loginAccountType">{t("signInAs")}</label>
               <div className="grid grid-cols-2 gap-3">
                 {(["student", "client"] as const).map((type) => (
                   <button
@@ -479,7 +481,7 @@ export default function LoginPage() {
                     onClick={() => setAccountType(type)}
                     className={`rounded-xl border px-4 py-3 text-sm font-semibold capitalize transition ${accountType === type ? "border-cyan-300 bg-cyan-300/10 text-cyan-200 shadow-[0_0_24px_rgba(34,211,238,.10)]" : "border-white/10 bg-slate-900 text-slate-400 hover:border-white/25"}`}
                   >
-                    {type === "student" ? "Student Space" : "Client Portal"}
+                    {type === "student" ? t("studentSpace") : t("clientPortalLogin")}
                   </button>
                 ))}
               </div>
@@ -494,7 +496,7 @@ export default function LoginPage() {
                   htmlFor="fullName"
                   className="mb-2 block text-sm text-slate-300"
                 >
-                  Full name
+                  {t("fullName")}
                 </label>
 
                 <input
@@ -517,7 +519,7 @@ export default function LoginPage() {
                   htmlFor="accountType"
                   className="mb-2 block text-sm text-slate-300"
                 >
-                  Account type
+                  {t("accountType")}
                 </label>
 
                 <select
@@ -542,7 +544,7 @@ export default function LoginPage() {
               htmlFor="email"
               className="mb-2 block text-sm text-slate-300"
             >
-              Email address
+              {t("emailAddress")}
             </label>
 
             <input
@@ -563,7 +565,7 @@ export default function LoginPage() {
                 htmlFor="password"
                 className="mb-2 block text-sm text-slate-300"
               >
-                {mode === "reset" ? "New password" : "Password"}
+                {mode === "reset" ? t("newPasswordLabel") : t("password")}
               </label>
 
               <input
@@ -581,7 +583,7 @@ export default function LoginPage() {
                 className="w-full rounded-lg border border-white/10 bg-slate-900 px-4 py-3 outline-none focus:border-cyan-400"
                 placeholder={
                   mode === "login"
-                    ? "Your password"
+                    ? t("yourPassword")
                     : "At least 8 characters"
                 }
               />
@@ -592,11 +594,11 @@ export default function LoginPage() {
                   setShowPassword((visible) => !visible)
                 }
                 aria-label={
-                  showPassword ? "Hide password" : "Show password"
+                  showPassword ? t("hidePassword") : t("showPassword")
                 }
                 className="mt-2 text-xs font-medium text-cyan-300 transition hover:text-white"
               >
-                {showPassword ? "Hide password" : "Show password"}
+                {showPassword ? t("hidePassword") : t("showPassword")}
               </button>
             </div>
           )}
@@ -607,7 +609,7 @@ export default function LoginPage() {
                 htmlFor="confirmPassword"
                 className="mb-2 block text-sm text-slate-300"
               >
-                Confirm new password
+                {t("confirmPassword")}
               </label>
 
               <input
@@ -621,7 +623,7 @@ export default function LoginPage() {
                   setConfirmPassword(event.target.value)
                 }
                 className="w-full rounded-lg border border-white/10 bg-slate-900 px-4 py-3 outline-none focus:border-cyan-400"
-                placeholder="Enter the new password again"
+                placeholder={t("confirmPassword")}
               />
             </div>
           )}
@@ -636,7 +638,7 @@ export default function LoginPage() {
                 }}
                 className="text-sm font-semibold text-cyan-400 hover:text-cyan-300"
               >
-                Forgot password?
+                {t("forgotPassword")}
               </button>
             </div>
           )}
@@ -657,12 +659,12 @@ export default function LoginPage() {
             className="w-full rounded-lg bg-cyan-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading
-              ? "Please wait..."
+              ? t("pleaseWait")
               : {
-                  login: "Sign in",
-                  signup: "Create account",
-                  forgot: "Send reset link",
-                  reset: "Save password",
+                  login: t("signIn"),
+                  signup: t("createAccount"),
+                  forgot: t("sendReset"),
+                  reset: t("savePassword"),
                 }[mode]}
           </button>
         </form>
@@ -670,7 +672,7 @@ export default function LoginPage() {
         <div className="mt-6 text-center text-sm text-slate-400">
           {mode === "login" && (
             <>
-              Don&apos;t have an account?{" "}
+              {t("noAccount")}{" "}
               <button
                 type="button"
                 onClick={() => {
@@ -679,14 +681,14 @@ export default function LoginPage() {
                 }}
                 className="font-semibold text-cyan-400 hover:text-cyan-300"
               >
-                Create one
+                {t("createOne")}
               </button>
             </>
           )}
 
           {mode === "signup" && (
             <>
-              Already have an account?{" "}
+              {t("haveAccount")}{" "}
               <button
                 type="button"
                 onClick={() => {
@@ -695,7 +697,7 @@ export default function LoginPage() {
                 }}
                 className="font-semibold text-cyan-400 hover:text-cyan-300"
               >
-                Sign in
+                {t("signIn")}
               </button>
             </>
           )}
@@ -711,7 +713,7 @@ export default function LoginPage() {
               }}
               className="font-semibold text-cyan-400 hover:text-cyan-300"
             >
-              Back to sign in
+              {t("backSignIn")}
             </button>
           )}
         </div>
@@ -720,7 +722,7 @@ export default function LoginPage() {
           href="/"
           className="mt-6 block text-center text-sm text-slate-500 hover:text-white"
         >
-          Back to home
+          {t("backHome")}
         </Link>
       </section>
     </main>

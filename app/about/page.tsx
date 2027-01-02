@@ -1,27 +1,27 @@
+"use client";
+
 /* eslint-disable react/jsx-no-comment-textnodes */
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const values = [
   {
     number: "01",
-    title: "Innovation",
-    description:
-      "We explore modern technologies and practical ideas to build smarter digital solutions that solve real business problems.",
+    titleKey: "aboutValueTitle1",
+    descriptionKey: "aboutValueDesc1",
     icon: "spark",
   },
   {
     number: "02",
-    title: "Security by Design",
-    description:
-      "We treat security, privacy, and reliability as essential foundations—not optional extras added at the end.",
+    titleKey: "aboutValueTitle2",
+    descriptionKey: "aboutValueDesc2",
     icon: "shield",
   },
   {
     number: "03",
-    title: "Client Partnership",
-    description:
-      "We listen first, understand each challenge, and shape practical solutions around measurable business goals.",
+    titleKey: "aboutValueTitle3",
+    descriptionKey: "aboutValueDesc3",
     icon: "users",
   },
 ];
@@ -29,46 +29,41 @@ const values = [
 const capabilities = [
   {
     number: "01",
-    title: "Software Development",
-    description:
-      "Websites, web applications, and custom software designed around the way your business works.",
-    tags: ["Web platforms", "Custom systems", "Integration"],
+    titleKey: "aboutCapTitle1",
+    descriptionKey: "aboutCapDesc1",
+    tagKeys: ["aboutCapTag1a", "aboutCapTag1b", "aboutCapTag1c"],
     href: "/services/software-development",
     visual: "code",
   },
   {
     number: "02",
-    title: "Cybersecurity",
-    description:
-      "Practical security assessments and protection strategies that help reduce digital risk.",
-    tags: ["Risk assessment", "Security review", "Protection"],
+    titleKey: "aboutCapTitle2",
+    descriptionKey: "aboutCapDesc2",
+    tagKeys: ["aboutCapTag2a", "aboutCapTag2b", "aboutCapTag2c"],
     href: "/services/cybersecurity",
     visual: "security",
   },
   {
     number: "03",
-    title: "Networks & Infrastructure",
-    description:
-      "Reliable network and infrastructure foundations that keep teams and systems connected.",
-    tags: ["Networking", "Infrastructure", "IT solutions"],
+    titleKey: "aboutCapTitle3",
+    descriptionKey: "aboutCapDesc3",
+    tagKeys: ["aboutCapTag3a", "aboutCapTag3b", "aboutCapTag3c"],
     href: "/services/networks-infrastructure",
     visual: "network",
   },
   {
     number: "04",
-    title: "Data Analytics",
-    description:
-      "Clear reporting and useful insights that help turn business data into better decisions.",
-    tags: ["Analysis", "Dashboards", "Reporting"],
+    titleKey: "aboutCapTitle4",
+    descriptionKey: "aboutCapDesc4",
+    tagKeys: ["aboutCapTag4a", "aboutCapTag4b", "aboutCapTag4c"],
     href: "/services/data-analytics",
     visual: "data",
   },
   {
     number: "05",
-    title: "Digital Marketing",
-    description:
-      "Thoughtful digital campaigns focused on reaching the right audience and improving performance.",
-    tags: ["Digital strategy", "Campaigns", "Optimization"],
+    titleKey: "aboutCapTitle5",
+    descriptionKey: "aboutCapDesc5",
+    tagKeys: ["aboutCapTag5a", "aboutCapTag5b", "aboutCapTag5c"],
     href: "/services/digital-marketing",
     visual: "growth",
   },
@@ -223,7 +218,7 @@ function TerminalIcon() {
   );
 }
 
-function CapabilityVisual({ type }: { type: string }) {
+function CapabilityVisual({ type, t }: { type: string; t: (key: string) => string }) {
   if (type === "code") {
     return (
       <div
@@ -242,12 +237,12 @@ function CapabilityVisual({ type }: { type: string }) {
             vexora.dev
           </span>
 
-          <span className="window-status">ACTIVE</span>
+          <span className="window-status">{t("aboutVisualActive")}</span>
         </div>
 
         <div className="code-terminal-header">
-          <span>VEXORA / DEVELOPMENT</span>
-          <span>BUILD_2026</span>
+          <span>{t("aboutVisualDev")}</span>
+          <span>{t("aboutVisualBuild")}</span>
         </div>
 
         <div className="code-lines" aria-hidden="true">
@@ -290,7 +285,7 @@ function CapabilityVisual({ type }: { type: string }) {
             <i />
             SYSTEM READY
           </span>
-          <span>0 ERRORS</span>
+          <span>{t("aboutVisualErrors")}</span>
         </div>
       </div>
     );
@@ -305,7 +300,7 @@ function CapabilityVisual({ type }: { type: string }) {
         <div className="security-heading">
           <span className="security-dot" />
           SECURITY MONITOR
-          <span className="ml-auto security-live">LIVE</span>
+          <span className="ml-auto security-live">{t("aboutVisualLive")}</span>
         </div>
 
         <div className="security-center">
@@ -319,13 +314,13 @@ function CapabilityVisual({ type }: { type: string }) {
 
         <div className="security-log">
           <p>
-            <span>[OK]</span> Threat monitoring active
+            <span>[OK]</span> {t("aboutVisualThreat")}
           </p>
           <p>
-            <span>[OK]</span> Network integrity verified
+            <span>[OK]</span> {t("aboutVisualNetwork")}
           </p>
           <p>
-            <span>[SCAN]</span> Checking access events...
+            <span>[SCAN]</span> {t("aboutVisualScan")}
           </p>
         </div>
 
@@ -341,8 +336,8 @@ function CapabilityVisual({ type }: { type: string }) {
         aria-label="Network infrastructure illustration"
       >
         <div className="network-heading">
-          <span>INFRASTRUCTURE MAP</span>
-          <span>NODE STATUS: ONLINE</span>
+          <span>{t("aboutVisualInfra")}</span>
+          <span>{t("aboutVisualNode")}</span>
         </div>
 
         <svg
@@ -394,7 +389,7 @@ function CapabilityVisual({ type }: { type: string }) {
             <i />
             05 NODES CONNECTED
           </span>
-          <span>LATENCY 12ms</span>
+          <span>{t("aboutVisualLatency")}</span>
         </div>
       </div>
     );
@@ -407,7 +402,7 @@ function CapabilityVisual({ type }: { type: string }) {
         aria-label="Data analytics illustration"
       >
         <div className="data-topline">
-          <span>PERFORMANCE OVERVIEW</span>
+          <span>{t("aboutVisualPerformance")}</span>
           <b>+24.8%</b>
         </div>
 
@@ -426,13 +421,13 @@ function CapabilityVisual({ type }: { type: string }) {
         </div>
 
         <div className="data-axis">
-          <span>WEEK 01</span>
-          <span>WEEK 04</span>
-          <span>WEEK 08</span>
+          <span>{t("aboutVisualWeek1")}</span>
+          <span>{t("aboutVisualWeek4")}</span>
+          <span>{t("aboutVisualWeek8")}</span>
         </div>
 
         <div className="data-footer">
-          <span>DATA SIGNAL</span>
+          <span>{t("aboutVisualSignal")}</span>
           <span>
             <i />
             ANALYZING
@@ -448,8 +443,8 @@ function CapabilityVisual({ type }: { type: string }) {
       aria-label="Digital marketing growth illustration"
     >
       <div className="growth-topline">
-        <span>CAMPAIGN GROWTH</span>
-        <span className="growth-pill">TRENDING ↗</span>
+        <span>{t("aboutVisualGrowth")}</span>
+        <span className="growth-pill">{t("aboutVisualTrending")} ↗</span>
       </div>
 
       <svg
@@ -485,15 +480,15 @@ function CapabilityVisual({ type }: { type: string }) {
 
       <div className="growth-metrics">
         <span>
-          <b>Reach</b>
+          <b>{t("aboutVisualReach")}</b>
           <strong>+38%</strong>
         </span>
         <span>
-          <b>Engagement</b>
+          <b>{t("aboutVisualEngagement")}</b>
           <strong>+21%</strong>
         </span>
         <span>
-          <b>Conversion</b>
+          <b>{t("aboutVisualConversion")}</b>
           <strong>+16%</strong>
         </span>
       </div>
@@ -502,8 +497,9 @@ function CapabilityVisual({ type }: { type: string }) {
 }
 
 export default function AboutPage() {
+  const { t, dir } = useLanguage();
   return (
-    <main className="about-page min-h-screen overflow-hidden bg-[#06090e] text-white">
+    <main dir={dir} className="about-page min-h-screen overflow-hidden bg-[#06090e] text-white">
       <style>{`
         .about-page {
           --about-blue: #1687ff;
@@ -1717,21 +1713,18 @@ export default function AboutPage() {
 
             <p className="eyebrow mb-6 flex items-center gap-3 text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
               <span className="h-px w-8 bg-[#45a5ff] shadow-[0_0_8px_#1687ff]" />
-              About VEXORA
+               {t("aboutEyebrow")} 
             </p>
 
             <h1 className="max-w-4xl text-4xl font-bold leading-[1.04] tracking-[-.035em] sm:text-5xl lg:text-7xl">
-              Technology with purpose.
+              {t("aboutTitle")}
               <span className="text-gradient mt-3 block">
-                Solutions built for what’s next.
+                {t("aboutTitleSecond")}
               </span>
             </h1>
 
             <p className="mt-7 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
-              We bring software engineering, cybersecurity, network
-              infrastructure, data analytics, and digital marketing together
-              to help businesses build with clarity and move forward with
-              confidence.
+              {t("aboutIntro")}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -1739,7 +1732,7 @@ export default function AboutPage() {
                 href="/services"
                 className="group inline-flex items-center gap-3 rounded-lg bg-[#1687ff] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_35px_rgba(22,135,255,.2)] transition hover:-translate-y-0.5 hover:bg-[#0875e5] hover:shadow-[0_0_45px_rgba(22,135,255,.3)]"
               >
-                Explore our services
+                {t("aboutExploreServices")}
                 <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight />
                 </span>
@@ -1749,7 +1742,7 @@ export default function AboutPage() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 rounded-lg border border-white/12 bg-white/[0.025] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-[#45a5ff]/60 hover:bg-[#1687ff]/[0.045] hover:text-[#8fcaff]"
               >
-                Start a conversation
+                {t("aboutStartConversation")}
                 <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight />
                 </span>
@@ -1764,11 +1757,11 @@ export default function AboutPage() {
 
               <span className="h-4 w-px bg-white/10" />
 
-              <span>Strategy</span>
+              <span>{t("aboutVisualStrategy")}</span>
 
               <span className="h-4 w-px bg-white/10" />
 
-              <span>Growth</span>
+              <span>{t("aboutVisualGrowthLabel")}</span>
             </div>
           </div>
 
@@ -1805,27 +1798,27 @@ export default function AboutPage() {
                 <div className="terminal-output">
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Software engineering</strong> initialized
+                    <strong>{t("aboutVisualSoftware")}</strong> initialized
                   </div>
 
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Cybersecurity</strong> layer active
+                    <strong>{t("aboutVisualCyber")}</strong> layer active
                   </div>
 
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Infrastructure</strong> systems connected
+                    <strong>{t("aboutVisualInfrastructure")}</strong> systems connected
                   </div>
 
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Data intelligence</strong> online
+                    <strong>{t("aboutVisualData")}</strong> online
                   </div>
 
                   <div>
                     <span className="success">[OK]</span>{" "}
-                    <strong>Digital growth</strong> ready
+                    <strong>{t("aboutVisualDigital")}</strong> ready
                   </div>
                 </div>
 
@@ -1836,17 +1829,17 @@ export default function AboutPage() {
                 <div className="hero-terminal-footer">
                   <span>
                     SYSTEM
-                    <strong>READY</strong>
+                    <strong>{t("aboutVisualReady")}</strong>
                   </span>
 
                   <span>
                     SIGNAL
-                    <strong>STABLE</strong>
+                    <strong>{t("aboutVisualStable")}</strong>
                   </span>
 
                   <span>
                     MODE
-                    <strong>BUILD</strong>
+                    <strong>{t("aboutVisualBuild")}</strong>
                   </span>
                 </div>
               </div>
@@ -1860,11 +1853,11 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10 lg:py-28">
           <div>
             <p className="eyebrow mb-5 text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
-              Who We Are
+              {t("aboutWho")}
             </p>
 
             <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              A technology partner for a changing world.
+              {t("aboutPartner")}
             </h2>
 
             <div className="mt-7 flex items-center gap-3">
@@ -1875,20 +1868,15 @@ export default function AboutPage() {
 
           <div className="space-y-5 text-base leading-8 text-gray-400">
             <p>
-              Technology should solve real problems, create opportunities, and
-              make businesses more capable of achieving their goals.
+              {t("aboutWho1")}
             </p>
 
             <p>
-              That belief drives our approach at VEXORA. We bring together
-              digital expertise across multiple disciplines to help
-              organizations build, protect, and improve their technology.
+              {t("aboutWho2")}
             </p>
 
             <p>
-              From developing software to strengthening digital security and
-              turning data into insights, our focus is on useful solutions,
-              thoughtful execution, and long-term value.
+              {t("aboutWho3")}
             </p>
           </div>
         </div>
@@ -1900,22 +1888,21 @@ export default function AboutPage() {
           <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="eyebrow mb-5 text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
-                What We Do
+                {t("aboutWhat")}
               </p>
 
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Connected expertise. Practical outcomes.
+                {t("aboutConnected")}
               </h2>
 
               <p className="mt-5 leading-7 text-gray-400">
-                Explore the disciplines we bring together to help businesses
-                move forward with confidence.
+                {t("aboutExploreDisciplines")}
               </p>
             </div>
 
             <div className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[.14em] text-gray-600 lg:flex">
               <span className="h-px w-8 bg-white/10" />
-              VEXORA CAPABILITIES
+              {t("aboutCapabilities")}
             </div>
           </div>
 
@@ -1925,7 +1912,7 @@ export default function AboutPage() {
                 key={item.number}
                 className="service-card group rounded-2xl border border-white/[0.09] bg-[#090e15] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#1687ff]/45 hover:bg-[#0a111b] hover:shadow-[0_20px_65px_rgba(0,80,180,.12)] sm:p-5"
               >
-                <CapabilityVisual type={item.visual} />
+                <CapabilityVisual type={item.visual} t={t} />
 
                 <div className="flex items-start justify-between gap-4 px-1 pt-5">
                   <div>
@@ -1934,13 +1921,13 @@ export default function AboutPage() {
                     </p>
 
                     <h3 className="mt-2 text-lg font-semibold">
-                      {item.title}
+                      {t(item.titleKey)}
                     </h3>
                   </div>
 
                   <Link
                     href={item.href}
-                    aria-label={`Explore ${item.title}`}
+                    aria-label={`${t("aboutExploreServices")}: ${t(item.titleKey)}`}
                     className="rounded-full border border-white/10 p-2.5 text-gray-400 transition hover:border-[#1687ff]/50 hover:bg-[#1687ff]/[0.06] hover:text-[#45a5ff] group-hover:border-[#1687ff]/40 group-hover:text-[#45a5ff]"
                   >
                     <ArrowUpRight />
@@ -1948,16 +1935,16 @@ export default function AboutPage() {
                 </div>
 
                 <p className="px-1 pt-3 text-sm leading-7 text-gray-400">
-                  {item.description}
+                  {t(item.descriptionKey)}
                 </p>
 
                 <div className="flex flex-wrap gap-2 px-1 pb-1 pt-4">
-                  {item.tags.map((tag) => (
+                  {item.tagKeys.map((tagKey) => (
                     <span
-                      key={tag}
+                      key={tagKey}
                       className="rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-1 font-mono text-[9px] text-gray-400 transition group-hover:border-[#1687ff]/15 group-hover:text-gray-300"
                     >
-                      {tag}
+                      {t(tagKey)}
                     </span>
                   ))}
                 </div>
@@ -1972,21 +1959,20 @@ export default function AboutPage() {
         <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <div>
             <p className="eyebrow mb-5 text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
-              What Guides Us
+              {t("aboutValues")}
             </p>
 
             <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-              The principles behind our work.
+              {t("aboutPrinciples")}
             </h2>
 
             <p className="mt-5 max-w-md leading-7 text-gray-400">
-              Good technology starts with clear thinking, responsible
-              execution, and a real understanding of the people who use it.
+              {t("aboutPrinciplesIntro")}
             </p>
 
             <div className="mt-8 hidden items-center gap-3 font-mono text-[9px] uppercase tracking-[.15em] text-gray-600 sm:flex">
               <span className="h-px w-10 bg-white/10" />
-              Core operating principles
+              {t("aboutCorePrinciples")}
             </div>
           </div>
 
@@ -2012,10 +1998,10 @@ export default function AboutPage() {
                   </span>
                 </div>
 
-                <h3 className="mt-7 text-lg font-semibold">{value.title}</h3>
+                <h3 className="mt-7 text-lg font-semibold">{t(value.titleKey)}</h3>
 
                 <p className="mt-3 text-sm leading-7 text-gray-400">
-                  {value.description}
+                  {t(value.descriptionKey)}
                 </p>
               </article>
             ))}
@@ -2036,16 +2022,15 @@ export default function AboutPage() {
             </div>
 
             <p className="eyebrow text-xs font-bold uppercase text-[#45a5ff] sm:text-sm">
-              Let’s Build Something Better
+              {t("aboutCta")}
             </p>
 
             <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Have a challenge in mind? Let’s work on it together.
+              {t("aboutChallenge")}
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl leading-7 text-gray-400">
-              Tell us what you’re working toward. We’ll help you explore a
-              practical path from challenge to solution.
+              {t("aboutCtaIntro")}
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -2053,7 +2038,7 @@ export default function AboutPage() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 rounded-lg bg-[#1687ff] px-6 py-3.5 text-sm font-semibold shadow-[0_0_30px_rgba(22,135,255,.18)] transition hover:-translate-y-0.5 hover:bg-[#0875e5]"
               >
-                Discuss your project
+                {t("aboutDiscuss")}
                 <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight />
                 </span>
@@ -2063,7 +2048,7 @@ export default function AboutPage() {
                 href="/services"
                 className="group inline-flex items-center gap-3 rounded-lg border border-white/15 bg-white/[0.02] px-6 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-[#45a5ff]/60 hover:bg-[#1687ff]/[0.04] hover:text-[#45a5ff]"
               >
-                View all services
+                {t("aboutAllServices")}
                 <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight />
                 </span>

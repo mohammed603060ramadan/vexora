@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 /* =========================================================
    TYPES
@@ -135,7 +136,7 @@ const navItems: {
 
 const techResources = [
   {
-    category: "Artificial Intelligence",
+    category: "Artificial Intelligence", categoryKey: "clientResourceCategoryAI", descriptionKey: "clientResourceDesc1",
     title: "OpenAI News",
     description:
       "Announcements, AI products, research and technology developments.",
@@ -143,7 +144,7 @@ const techResources = [
     code: "AI",
   },
   {
-    category: "Cybersecurity",
+    category: "Cybersecurity", categoryKey: "clientResourceCategoryCyber", descriptionKey: "clientResourceDesc2",
     title: "The Hacker News",
     description:
       "Cybersecurity reporting, vulnerabilities and threat intelligence.",
@@ -151,7 +152,7 @@ const techResources = [
     code: "SEC",
   },
   {
-    category: "Cloud Infrastructure",
+    category: "Cloud Infrastructure", categoryKey: "clientResourceCategoryCloud", descriptionKey: "clientResourceDesc3",
     title: "Cloudflare Blog",
     description:
       "Internet infrastructure, application security and networking.",
@@ -159,7 +160,7 @@ const techResources = [
     code: "NET",
   },
   {
-    category: "Developer Ecosystem",
+    category: "Developer Ecosystem", categoryKey: "clientResourceCategoryDev", descriptionKey: "clientResourceDesc4",
     title: "GitHub Changelog",
     description:
       "Developer tools, platform updates and ecosystem announcements.",
@@ -172,8 +173,8 @@ const techResources = [
    HELPERS
 ========================================================= */
 
-function formatDate(value: string | null) {
-  if (!value) return "Not scheduled";
+function formatDate(value: string | null, locale: string, fallback: string) {
+  if (!value) return fallback;
 
   const date = new Date(value);
 
@@ -181,17 +182,17 @@ function formatDate(value: string | null) {
     return "Not scheduled";
   }
 
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat(locale, {
     day: "2-digit",
     month: "short",
     year: "numeric",
   }).format(date);
 }
 
-function formatMoney(value: number | null) {
-  if (value == null) return "Not specified";
+function formatMoney(value: number | null, locale: string, fallback: string) {
+  if (value == null) return fallback;
 
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 2,
@@ -486,7 +487,7 @@ function Icon({
    UI COMPONENTS
 ========================================================= */
 
-function StatusBadge({ value }: { value: string }) {
+function StatusBadge({ value, label }: { value: string; label: string }) {
   const status = normalized(value);
 
   const style = isCompleted(status)
@@ -502,7 +503,7 @@ function StatusBadge({ value }: { value: string }) {
       className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${style}`}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-current" />
-      {readableStatus(value)}
+      {label}
     </span>
   );
 }
@@ -589,7 +590,47 @@ function AnalyticsCard({
 ========================================================= */
 
 export default function ClientPage() {
+  const { t, locale } = useLanguage();
   const router = useRouter();
+
+  const statusLabel = (value: string) => {
+    const key = normalized(value);
+    const keys: Record<string, string> = {
+      completed: "studentCompleted", complete: "studentCompleted", done: "studentCompleted",
+      active: "studentStatusActive", working: "studentStatusInProgress",
+      "in progress": "studentStatusInProgress", blocked: "studentStatusBlocked",
+      cancelled: "studentStatusCancelled", canceled: "studentStatusCancelled",
+      overdue: "clientOverdue", pending: "studentStatusPending",
+      approved: "studentStatusApproved", rejected: "studentStatusRejected",
+      accepted: "studentStatusAccepted",
+    };
+    return keys[key] ? t(keys[key]) : readableStatus(value);
+  };
+  const priorityLabel = (value: string) => {
+    const key = normalized(value);
+    const keys: Record<string, string> = {
+      high: "studentPriorityHigh", urgent: "studentPriorityHigh", critical: "studentPriorityHigh",
+      medium: "studentPriorityMedium", normal: "studentPriorityMedium", low: "studentPriorityLow",
+    };
+    return keys[key] ? t(keys[key]) : readableStatus(value);
+  };
+  const navLabel = (item: (typeof navItems)[number]) => {
+    const keys: Record<View, string> = {
+      overview: "overview", projects: "projects", requests: "clientMyRequests",
+      tasks: "tasks", profile: "clientMyProfile", technology: "clientTechnologyRadar",
+      academy: "academy",
+    };
+    return t(keys[item.id]);
+  };
+  const navDescription = (item: (typeof navItems)[number]) => {
+    const keys: Record<View, string> = {
+      overview: "clientCommandCenter", projects: "clientDeliveryProgress",
+      requests: "clientRequestsDesc", tasks: "clientTasksSectionDesc",
+      profile: "clientProfileDesc", technology: "clientTechDesc", academy: "academy",
+    };
+    return t(keys[item.id]);
+  };
+
 
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -613,6 +654,7 @@ export default function ClientPage() {
   const [requestsError, setRequestsError] = useState("");
 
   const [activeView, setActiveView] = useState<View>("overview");
+  const activeNavItem = navItems.find((item) => item.id === activeView);
 
   const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -993,7 +1035,7 @@ export default function ClientPage() {
   if (checking) {
     return (
       <>
-        <main className="client-loading-screen">
+        <main dir={locale === "ar" ? "rtl" : "ltr"} className="client-loading-screen">
           <div className="tech-background" />
 
           <div className="loading-core">
@@ -1011,7 +1053,7 @@ export default function ClientPage() {
               <span />
             </div>
 
-            <p>SECURE WORKSPACE INITIALIZATION</p>
+            <p>{t("clientSecureInit")}</p>
             <span className="loading-line" />
           </div>
         </main>
@@ -1105,7 +1147,7 @@ export default function ClientPage() {
     return (
       <main className="client-loading-screen">
         <p className="text-sm text-slate-400">
-          Redirecting to sign in...
+          {t("clientRedirecting")}
         </p>
       </main>
     );
@@ -1116,7 +1158,7 @@ export default function ClientPage() {
   ========================================================= */
 
   return (
-    <main className="client-shell">
+    <main dir={locale === "ar" ? "rtl" : "ltr"} className="client-shell">
       {/* =====================================================
           ANIMATED BACKGROUND
       ===================================================== */}
@@ -1179,7 +1221,7 @@ export default function ClientPage() {
 
             <div className="welcome-status">
               <span className="status-pulse" />
-              SECURE CLIENT CHANNEL
+              {t("clientSecureChannel")}
             </div>
 
             <div className="welcome-logo">
@@ -1193,19 +1235,16 @@ export default function ClientPage() {
             </div>
 
             <p className="welcome-eyebrow">
-              VEXORA TECHNOLOGY // CLIENT COMMAND CENTER
+              {t("clientWelcomeEyebrow")}
             </p>
 
             <h1>
-              Welcome back
+              {t("clientWelcomeBack")}
               <span>{displayName}</span>
             </h1>
 
             <p className="welcome-description">
-              Your private VEXORA workspace is ready.
-              Monitor projects, tasks, deadlines and
-              real workspace data from one secure command
-              center.
+              {t("clientWelcomeDesc")}
             </p>
 
             <button
@@ -1213,24 +1252,24 @@ export default function ClientPage() {
               className="welcome-button"
               onClick={() => setShowWelcome(false)}
             >
-              <span>ENTER WORKSPACE</span>
+              <span>{t("clientEnterWorkspace")}</span>
               <Icon name="arrow" size={17} />
             </button>
 
             <div className="welcome-meta">
               <span>
                 <i />
-                AUTHENTICATED
+                {t("clientAuthenticatedTag")}
               </span>
 
               <span>
                 <i />
-                SUPABASE CONNECTED
+                {t("clientSupabaseConnected")}
               </span>
 
               <span>
                 <i />
-                VEXORA SECURE
+                {t("clientVexoraSecure")}
               </span>
             </div>
           </div>
@@ -1248,7 +1287,7 @@ export default function ClientPage() {
             setMobileNavOpen((value) => !value)
           }
           className="mobile-menu-button"
-          aria-label="Open navigation"
+          aria-label={t("clientOpenNavigation")}
         >
           <span />
           <span />
@@ -1287,14 +1326,14 @@ export default function ClientPage() {
           </Link>
 
           <div className="sidebar-brand-label">
-            <span>CLIENT</span>
-            <span>COMMAND CENTER</span>
+            <span>{t("clientClient")}</span>
+            <span>{t("clientCommandCenter")}</span>
           </div>
         </div>
 
         <div className="sidebar-system">
           <span className="sidebar-system-dot" />
-          <span>SYSTEM ONLINE</span>
+          <span>{t("clientSystemOnline")}</span>
           <span className="sidebar-system-line" />
         </div>
 
@@ -1320,8 +1359,8 @@ export default function ClientPage() {
                 </span>
 
                 <span className="sidebar-nav-text">
-                  <strong>{item.label}</strong>
-                  <small>{item.description}</small>
+                  <strong>{navLabel(item)}</strong>
+                  <small>{navDescription(item)}</small>
                 </span>
 
                 {active && (
@@ -1338,15 +1377,15 @@ export default function ClientPage() {
           </div>
 
           <div>
-            <strong>VEXORA Support</strong>
-            <span>Need assistance?</span>
+            <strong>{t("clientSupport")}</strong>
+            <span>{t("clientNeedAssistance")}</span>
           </div>
 
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Contact VEXORA on WhatsApp"
+            aria-label={t("clientContactWhatsapp")}
           >
             <Icon name="arrow" size={15} />
           </a>
@@ -1377,7 +1416,7 @@ export default function ClientPage() {
             onClick={handleSignOut}
             disabled={signingOut}
             className="sidebar-logout"
-            aria-label="Sign out"
+            aria-label={t("clientSignOut")}
           >
             <Icon name="logout" size={17} />
           </button>
@@ -1396,22 +1435,17 @@ export default function ClientPage() {
         <header className="client-topbar">
           <div>
             <p className="topbar-path">
-              VEXORA / CLIENT /{" "}
+              VEXORA / {t("clientClient")} /{" "}
               <span>
-                {navItems.find(
-                  (item) => item.id === activeView
-                )?.label.toUpperCase()}
+                {activeNavItem ? navLabel(activeNavItem).toUpperCase() : ""}
               </span>
             </p>
 
             <div className="topbar-title-row">
               <h1>
                 {activeView === "overview"
-                  ? "Client Command Center"
-                  : navItems.find(
-                        (item) =>
-                          item.id === activeView
-                      )?.label}
+                  ? t("clientCommandCenter")
+                  : activeNavItem ? navLabel(activeNavItem) : ""}
               </h1>
 
               <span className="topbar-live">
@@ -1424,7 +1458,7 @@ export default function ClientPage() {
           <div className="topbar-actions">
             <div className="topbar-account-status">
               <span />
-              SECURE SESSION
+              {t("clientSecureSession")}
             </div>
 
             <button
@@ -1438,8 +1472,8 @@ export default function ClientPage() {
                 size={15}
               />
               {refreshing
-                ? "Refreshing"
-                : "Refresh"}
+                ? t("clientRefreshing")
+                : t("clientRefresh")}
             </button>
           </div>
         </header>
@@ -1457,7 +1491,7 @@ export default function ClientPage() {
 
               <div>
                 <strong>
-                  Workspace data could not be fully loaded
+                  {t("clientWorkspaceLoadError")}
                 </strong>
                 <p>{error}</p>
               </div>
@@ -1480,7 +1514,7 @@ export default function ClientPage() {
               </div>
 
               <div>
-                <strong>Account status</strong>
+                <strong>{t("clientAccountStatus")}</strong>
                 <p>{notice}</p>
               </div>
             </div>
@@ -1498,11 +1532,11 @@ export default function ClientPage() {
                 <div className="hero-command-content">
                   <div className="hero-command-badge">
                     <span />
-                    VEXORA PRIVATE WORKSPACE
+                    {t("clientPrivateWorkspace")}
                   </div>
 
                   <p className="hero-command-small">
-                    WELCOME BACK
+                    {t("clientWelcomeLabel")}
                   </p>
 
                   <h2>
@@ -1511,9 +1545,7 @@ export default function ClientPage() {
                   </h2>
 
                   <p className="hero-command-description">
-                    Your VEXORA workspace gives you a
-                    live view of your projects, tasks,
-                    deadlines and account information.
+                    {t("clientWorkspaceReadyDesc")}
                   </p>
 
                   <div className="hero-command-meta">
@@ -1522,7 +1554,7 @@ export default function ClientPage() {
                         name="shield"
                         size={14}
                       />
-                      Authenticated
+                      {t("clientAuthenticatedTag")}
                     </span>
 
                     <span>
@@ -1530,7 +1562,7 @@ export default function ClientPage() {
                         name="database"
                         size={14}
                       />
-                      Live database
+                      {t("clientLiveDatabase")}
                     </span>
 
                     <span>
@@ -1538,7 +1570,7 @@ export default function ClientPage() {
                         name="network"
                         size={14}
                       />
-                      Secure channel
+                      {t("clientSecureChannel")}
                     </span>
                   </div>
                 </div>
@@ -1557,26 +1589,26 @@ export default function ClientPage() {
                     />
 
                     <span>
-                      CLIENT CORE
+                      {t("clientCore")}
                     </span>
                   </div>
 
                   <div className="hero-data-tag tag-a">
-                    PROJECTS
+                    {t("clientProjectsLabel")}
                     <strong>
                       {projects.length}
                     </strong>
                   </div>
 
                   <div className="hero-data-tag tag-b">
-                    TASKS
+                    {t("clientTasksLabel")}
                     <strong>
                       {tasks.length}
                     </strong>
                   </div>
 
                   <div className="hero-data-tag tag-c">
-                    COMPLETION
+                    {t("clientCompletionLabel")}
                     <strong>
                       {completionRate}%
                     </strong>
@@ -1590,89 +1622,87 @@ export default function ClientPage() {
                 <div className="section-mini-heading">
                   <div>
                     <span>
-                      REAL-TIME METRICS
+                      {t("clientRealTimeMetrics")}
                     </span>
                     <h2>
-                      Workspace analytics
+                      {t("clientWorkspaceAnalytics")}
                     </h2>
                   </div>
 
                   <span className="data-source">
-                    SOURCE: SUPABASE
+                    {t("clientDataSource")}
                   </span>
                 </div>
 
                 <div className="analytics-grid">
                   <AnalyticsCard
-                    label="Projects"
+                    label={t("projects")}
                     value={
                       loading
                         ? "..."
                         : projects.length
                     }
-                    description="Projects currently linked to your client record."
+                    description={t("clientProjectsDesc")}
                     icon="projects"
                     accent="blue"
                   />
 
                   <AnalyticsCard
-                    label="Active projects"
+                    label={t("clientActiveProjects")}
                     value={
                       loading
                         ? "..."
                         : activeProjects.length
                     }
-                    description="Projects that are not completed or cancelled."
+                    description={t("clientActiveProjectsDesc")}
                     icon="network"
                     accent="cyan"
                   />
 
                   <AnalyticsCard
-                    label="Tasks"
+                    label={t("tasks")}
                     value={
                       loading
                         ? "..."
                         : tasks.length
                     }
-                    description="Tasks currently associated with your displayed projects."
+                    description={t("clientTasksDesc")}
                     icon="tasks"
                     accent="violet"
                   />
 
                   <AnalyticsCard
-                    label="Completion"
+                    label={t("clientCompletionLabel")}
                     value={
                       loading
                         ? "..."
                         : `${completionRate}%`
                     }
-                    description="Completed tasks compared with all loaded tasks."
+                    description={t("clientCompletionDesc")}
                     icon="chart"
                     accent="green"
                   />
 
                   <AnalyticsCard
-                    label="Overdue"
+                    label={t("clientOverdue")}
                     value={
                       loading
                         ? "..."
                         : overdueTasks.length
                     }
-                    description="Unfinished tasks whose due date has passed."
+                    description={t("clientOverdueDesc")}
                     icon="alert"
                     accent="red"
                   />
 
                   <AnalyticsCard
-                    label="Recorded budget"
+                    label={t("clientRecordedBudget")}
                     value={
                       loading
                         ? "..."
-                        : formatMoney(
-                            totalBudget
-                          )
+                        : formatMoney(totalBudget, locale, t("clientNotSpecified"))
                     }
-                    description="Sum of budget values recorded for your loaded projects."
+                    description={t("clientBudgetDesc")}
                     icon="database"
                     accent="amber"
                   />
@@ -1686,10 +1716,10 @@ export default function ClientPage() {
                   <div className="data-panel-heading">
                     <div>
                       <span>
-                        PROJECT ANALYSIS
+                        {t("clientProjectAnalysis")}
                       </span>
                       <h3>
-                        Project distribution
+                        {t("clientProjectDistribution")}
                       </h3>
                     </div>
 
@@ -1740,7 +1770,7 @@ export default function ClientPage() {
 
                   <div className="analysis-footer">
                     <span>
-                      Total projects
+                      {t("clientTotalProjects")}
                     </span>
                     <strong>
                       {projects.length}
@@ -1752,10 +1782,10 @@ export default function ClientPage() {
                   <div className="data-panel-heading">
                     <div>
                       <span>
-                        TASK ANALYSIS
+                        {t("clientTaskAnalysis")}
                       </span>
                       <h3>
-                        Delivery progress
+                        {t("clientDeliveryProgress")}
                       </h3>
                     </div>
 
@@ -1872,10 +1902,10 @@ export default function ClientPage() {
                 ) : (
                   <div className="project-table">
                     <div className="project-table-header">
-                      <span>PROJECT</span>
-                      <span>STATUS</span>
-                      <span>DEADLINE</span>
-                      <span>BUDGET</span>
+                      <span>{t("clientTableProject")}</span>
+                      <span>{t("clientTableStatus")}</span>
+                      <span>{t("clientTableDeadline")}</span>
+                      <span>{t("clientTableBudget")}</span>
                     </div>
 
                     {projects
@@ -1902,30 +1932,23 @@ export default function ClientPage() {
                                 {project.title}
                               </strong>
                               <span>
-                                Created{" "}
-                                {formatDate(
-                                  project.created_at
-                                )}
+                                {t("clientCreated")}{" "}
+                                {formatDate(project.created_at, locale, t("clientNotScheduled"))}
                               </span>
                             </div>
                           </div>
 
                           <StatusBadge
-                            value={
-                              project.status
-                            }
+                            value={project.status}
+                            label={statusLabel(project.status)}
                           />
 
                           <span className="table-muted">
-                            {formatDate(
-                              project.deadline
-                            )}
+                            {formatDate(project.deadline, locale, t("clientNotScheduled"))}
                           </span>
 
                           <span className="table-money">
-                            {formatMoney(
-                              project.budget
-                            )}
+                            {formatMoney(project.budget, locale, t("clientNotSpecified"))}
                           </span>
                         </div>
                       ))}
@@ -1940,7 +1963,7 @@ export default function ClientPage() {
                   <div className="data-panel-heading">
                     <div>
                       <span>
-                        DEADLINE MONITOR
+                        {t("clientDeadline")} MONITOR
                       </span>
                       <h3>
                         Upcoming work
@@ -1987,10 +2010,8 @@ export default function ClientPage() {
                             </strong>
 
                             <span>
-                              Due{" "}
-                              {formatDate(
-                                task.due_date
-                              )}
+                              {t("clientDue")}{" "}
+                              {formatDate(task.due_date, locale, t("clientNotScheduled"))}
                             </span>
                           </div>
 
@@ -1999,9 +2020,7 @@ export default function ClientPage() {
                               task.priority
                             )}`}
                           >
-                            {readableStatus(
-                              task.priority
-                            )}
+                            {priorityLabel(task.priority)}
                           </span>
                         </div>
                       ))}
@@ -2054,8 +2073,8 @@ export default function ClientPage() {
                         }
                       >
                         {client
-                          ? "Connected"
-                          : "Pending"}
+                          ? t("clientConnected")
+                          : t("clientPending")}
                       </strong>
                     </div>
 
@@ -2097,9 +2116,9 @@ export default function ClientPage() {
           {activeView === "academy" && (
             <div className="view-enter space-y-6">
               <SectionTitle
-                eyebrow="VEXORA ACADEMY"
-                title="My Courses"
-                description="Track course applications submitted with this email address. Your registrations sync with the VEXORA Academy administration workspace."
+                eyebrow={t("clientAcademyNav")}
+                title={t("studentMyCourses")}
+                description={t("clientCoursesDesc")}
               />
               {academyError && (
                 <div role="alert" className="rounded-2xl border border-rose-400/20 bg-rose-400/[0.06] p-4 text-sm text-rose-200">
@@ -2108,7 +2127,7 @@ export default function ClientPage() {
               )}
               {academyLoading ? (
                 <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-8 text-center text-sm text-slate-400">
-                  Loading your course registrations…
+                  {t("clientCourseRegistrationsLoading")}
                 </div>
               ) : academyRegistrations.length === 0 ? (
                 <div className="relative overflow-hidden rounded-3xl border border-cyan-300/15 bg-gradient-to-br from-[#10263a] via-[#0b1420] to-[#080d15] p-7 sm:p-10">
@@ -2116,12 +2135,12 @@ export default function ClientPage() {
                   <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-300/10 text-cyan-200">
                     <Icon name="academy" size={26} />
                   </div>
-                  <h2 className="relative mt-5 text-2xl font-semibold text-white">Your learning journey starts here</h2>
+                  <h2 className="relative mt-5 text-2xl font-semibold text-white">{t("clientLearningJourney")}</h2>
                   <p className="relative mt-3 max-w-xl text-sm leading-7 text-slate-400">
-                    No course registrations were found for {user?.email || "this account"}. Explore the offline classroom tracks and submit the registration form using this email address.
+                    {t("clientNoCourseRegistrations")}
                   </p>
                   <Link href="/academy" className="relative mt-6 inline-flex items-center gap-2 rounded-xl border border-cyan-300/25 bg-cyan-300/10 px-5 py-3 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200/50 hover:bg-cyan-300/15">
-                    Explore Academy <span aria-hidden="true">↗</span>
+                    {t("clientExploreAcademy")} <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
               ) : (
@@ -2135,7 +2154,7 @@ export default function ClientPage() {
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-full border border-cyan-300/20 bg-cyan-300/[0.07] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-200">Offline registration</span>
+                            <span className="rounded-full border border-cyan-300/20 bg-cyan-300/[0.07] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-200">{t("clientOfflineRegistration")}</span>
                             <span className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] ${registration.status === "accepted" ? "border-emerald-300/20 bg-emerald-300/10 text-emerald-200" : registration.status === "rejected" ? "border-rose-300/20 bg-rose-300/10 text-rose-200" : "border-amber-300/20 bg-amber-300/10 text-amber-100"}`}>
                               {registration.status}
                             </span>
@@ -2144,7 +2163,7 @@ export default function ClientPage() {
                           <p className="mt-2 break-all text-xs text-slate-400">{registration.email}</p>
                           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
                             {registration.education_level && <span>{registration.education_level}</span>}
-                            <span>Submitted {new Intl.DateTimeFormat("en", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(registration.created_at))}</span>
+                            <span>Submitted {new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }).format(new Date(registration.created_at))}</span>
                           </div>
                         </div>
                       </div>
@@ -2152,7 +2171,7 @@ export default function ClientPage() {
                   ))}
                 </div>
               )}
-              <p className="text-xs leading-6 text-slate-500">Registration status is updated by the VEXORA team. Submitting a form does not create an authentication account or guarantee a confirmed seat.</p>
+              <p className="text-xs leading-6 text-slate-500">{t("clientRegistrationStatusNote")}</p>
             </div>
           )}
 
@@ -2163,40 +2182,40 @@ export default function ClientPage() {
           {activeView === "projects" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="DELIVERY & PROGRESS"
-                title="My Projects"
-                description="Projects currently associated with your VEXORA client record. All values below are loaded directly from the workspace database."
+                eyebrow={t("clientDeliveryProgress")}
+                title={t("myProjects")}
+                description={t("clientProjectsDesc")}
               />
 
               <div className="analytics-grid">
                 <AnalyticsCard
-                  label="All projects"
+                  label={t("clientAllProjects")}
                   value={projects.length}
-                  description="Projects linked to your account."
+                  description={t("clientProjectsLinked")}
                   icon="projects"
                   accent="blue"
                 />
 
                 <AnalyticsCard
-                  label="Active"
+                  label={t("clientActive")}
                   value={activeProjects.length}
-                  description="Projects currently in progress."
+                  description={t("clientProjectsInProgress")}
                   icon="network"
                   accent="cyan"
                 />
 
                 <AnalyticsCard
-                  label="Completed"
+                  label={t("clientCompleted")}
                   value={completedProjects.length}
-                  description="Projects marked as completed."
+                  description={t("clientProjectsCompleted")}
                   icon="check"
                   accent="green"
                 />
 
                 <AnalyticsCard
-                  label="Recorded budget"
-                  value={formatMoney(totalBudget)}
-                  description="Total budget recorded across loaded projects."
+                  label={t("clientRecordedBudget")}
+                  value={formatMoney(totalBudget, locale, t("clientNotSpecified"))}
+                  description={t("clientBudgetDesc")}
                   icon="database"
                   accent="amber"
                 />
@@ -2220,6 +2239,7 @@ export default function ClientPage() {
 
                       <StatusBadge
                         value={project.status}
+                        label={statusLabel(project.status)}
                       />
                     </div>
 
@@ -2227,7 +2247,7 @@ export default function ClientPage() {
 
                     <p className="premium-project-description">
                       {project.description ||
-                        "No project description has been added yet."}
+                        t("clientNoDescription")}
                     </p>
 
                     <div className="project-metrics">
@@ -2237,12 +2257,10 @@ export default function ClientPage() {
                             name="calendar"
                             size={14}
                           />
-                          DEADLINE
+                          {t("clientDeadline")}
                         </span>
                         <strong>
-                          {formatDate(
-                            project.deadline
-                          )}
+                          {formatDate(project.deadline, locale, t("clientNotScheduled"))}
                         </strong>
                       </div>
 
@@ -2252,27 +2270,23 @@ export default function ClientPage() {
                             name="database"
                             size={14}
                           />
-                          BUDGET
+                          {t("clientBudget")}
                         </span>
                         <strong>
-                          {formatMoney(
-                            project.budget
-                          )}
+                          {formatMoney(project.budget, locale, t("clientNotSpecified"))}
                         </strong>
                       </div>
                     </div>
 
                     <div className="project-card-footer">
                       <span>
-                        Created{" "}
-                        {formatDate(
-                          project.created_at
-                        )}
+                        {t("clientCreated")}{" "}
+                        {formatDate(project.created_at, locale, t("clientNotScheduled"))}
                       </span>
 
                       <span className="project-live-dot">
                         <i />
-                        DATABASE RECORD
+                        {t("clientDatabaseRecord")}
                       </span>
                     </div>
                   </article>
@@ -2288,13 +2302,11 @@ export default function ClientPage() {
                     </div>
 
                     <h3>
-                      No projects available
+                      {t("clientNoProjects")}
                     </h3>
 
                     <p>
-                      There are currently no
-                      projects connected to this
-                      client account.
+                      {t("clientNoProjectsDesc")}
                     </p>
                   </div>
                 )}
@@ -2309,40 +2321,40 @@ export default function ClientPage() {
           {activeView === "tasks" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="WORK & DEADLINES"
-                title="Tasks Control"
-                description="Monitor tasks attached to your projects, including status, priority and due dates."
+                eyebrow={t("clientWorkDeadlines")}
+                title={t("clientTasksControl")}
+                description={t("clientTasksSectionDesc")}
               />
 
               <div className="analytics-grid">
                 <AnalyticsCard
-                  label="Total tasks"
+                  label={t("clientTotalTasks")}
                   value={tasks.length}
-                  description="Tasks loaded from your project records."
+                  description={t("clientTasksLoaded")}
                   icon="tasks"
                   accent="blue"
                 />
 
                 <AnalyticsCard
-                  label="Completed"
+                  label={t("clientCompleted")}
                   value={completedTasks.length}
-                  description="Tasks marked complete."
+                  description={t("clientTasksMarkedComplete")}
                   icon="check"
                   accent="green"
                 />
 
                 <AnalyticsCard
-                  label="Pending"
+                  label={t("clientTasksPending")}
                   value={pendingTasks.length}
-                  description="Tasks that still require work."
+                  description={t("clientTasksNeedWork")}
                   icon="clock"
                   accent="cyan"
                 />
 
                 <AnalyticsCard
-                  label="Overdue"
+                  label={t("clientOverdue")}
                   value={overdueTasks.length}
-                  description="Unfinished tasks beyond their due date."
+                  description={t("clientUnfinishedOverdue")}
                   icon="alert"
                   accent="red"
                 />
@@ -2352,10 +2364,10 @@ export default function ClientPage() {
                 <div className="tasks-panel-header">
                   <div>
                     <span>
-                      TASK STREAM
+                      {t("clientTaskStream")}
                     </span>
                     <h3>
-                      Current work items
+                      {t("clientCurrentWork")}
                     </h3>
                   </div>
 
@@ -2363,7 +2375,7 @@ export default function ClientPage() {
                     <strong>
                       {completionRate}%
                     </strong>
-                    complete
+                    {t("clientComplete")}
                   </div>
                 </div>
 
@@ -2411,15 +2423,14 @@ export default function ClientPage() {
                             </h4>
 
                             <StatusBadge
-                              value={
-                                task.status
-                              }
+                              value={task.status}
+                              label={statusLabel(task.status)}
                             />
                           </div>
 
                           <p>
                             {task.description ||
-                              "No additional details available."}
+                              t("clientNoTaskDetails")}
                           </p>
 
                           <div className="task-meta">
@@ -2429,16 +2440,12 @@ export default function ClientPage() {
                                 size={12}
                               />
                               Due:{" "}
-                              {formatDate(
-                                task.due_date
-                              )}
+                              {formatDate(task.due_date, locale, t("clientNotScheduled"))}
                             </span>
 
                             <span>
-                              Priority:{" "}
-                              {readableStatus(
-                                task.priority
-                              )}
+                              {t("clientPriority")}:{" "}
+                              {priorityLabel(task.priority)}
                             </span>
                           </div>
                         </div>
@@ -2458,8 +2465,7 @@ export default function ClientPage() {
 
                   {tasks.length === 0 && (
                     <div className="small-empty">
-                      No tasks are currently
-                      attached to your projects.
+                      {t("clientNoTasks")}
                     </div>
                   )}
                 </div>
@@ -2474,9 +2480,9 @@ export default function ClientPage() {
           {activeView === "profile" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="ACCOUNT DETAILS"
-                title="My Profile"
-                description="Information associated with your authenticated VEXORA account and client record."
+                eyebrow={t("clientAccountDetails")}
+                title={t("clientMyProfile")}
+                description={t("clientProfileDesc")}
               />
 
               <section className="profile-command-card">
@@ -2501,7 +2507,7 @@ export default function ClientPage() {
 
                   <div>
                     <span className="profile-command-label">
-                      VEXORA CLIENT IDENTITY
+                      {t("clientClientIdentity")}
                     </span>
 
                     <h2>{displayName}</h2>
@@ -2513,8 +2519,8 @@ export default function ClientPage() {
                     <div className="profile-status">
                       <span />
                       {client
-                        ? "CLIENT RECORD CONNECTED"
-                        : "CLIENT LINK PENDING"}
+                        ? t("clientRecordConnected")
+                        : t("clientLinkPending")}
                     </div>
                   </div>
                 </div>
@@ -2522,7 +2528,7 @@ export default function ClientPage() {
 
               <div className="profile-grid">
                 <article className="profile-info-panel">
-                  <span>FULL NAME</span>
+                  <span>{t("clientFullName")}</span>
                   <strong>
                     {profile?.full_name ||
                       client?.name ||
@@ -2531,68 +2537,64 @@ export default function ClientPage() {
                 </article>
 
                 <article className="profile-info-panel">
-                  <span>EMAIL ADDRESS</span>
+                  <span>{t("clientEmailAddress")}</span>
                   <strong>
                     {user.email ||
-                      "Not available"}
+                      t("clientNotAvailable")}
                   </strong>
                 </article>
 
                 <article className="profile-info-panel">
-                  <span>COMPANY</span>
+                  <span>{t("clientCompany")}</span>
                   <strong>
                     {client?.company ||
-                      "Not provided"}
+                      t("clientNotProvided")}
                   </strong>
                 </article>
 
                 <article className="profile-info-panel">
-                  <span>PHONE</span>
+                  <span>{t("clientPhone")}</span>
                   <strong>
                     {client?.phone ||
-                      "Not provided"}
+                      t("clientNotProvided")}
                   </strong>
                 </article>
 
                 <article className="profile-info-panel">
-                  <span>CLIENT SINCE</span>
+                  <span>{t("clientSince")}</span>
                   <strong>
-                    {formatDate(
-                      client?.created_at ??
-                        null
-                    )}
+                    {formatDate(client?.created_at ?? null, locale, t("clientNotScheduled"))}
                   </strong>
                 </article>
 
                 <article className="profile-info-panel">
-                  <span>ACCOUNT STATUS</span>
+                  <span>{t("clientAccountStatusLabel")}</span>
                   <strong className="profile-green">
                     {client
-                      ? "Connected"
-                      : "Pending"}
+                      ? t("clientConnected")
+                      : t("clientPending")}
                   </strong>
                 </article>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/account/profile" className="rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-5 py-3 text-sm font-semibold text-cyan-100 transition hover:bg-cyan-300/20">
-                  Manage profile & security ↗
+                  {t("clientManageProfile")} ↗
                 </Link>
               </div>
 
               <section className="contact-command">
                 <div>
                   <span>
-                    NEED ASSISTANCE?
+                    {t("clientNeedAssistanceLabel")}
                   </span>
 
                   <h3>
-                    Talk directly with VEXORA.
+                    {t("clientTalkVexora")}
                   </h3>
 
                   <p>
-                    Contact the VEXORA team through
-                    WhatsApp or email.
+                    {t("clientContactTeam")}
                   </p>
                 </div>
 
@@ -2632,30 +2634,30 @@ export default function ClientPage() {
           {activeView === "requests" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="PROJECT REQUEST TRACKER"
-                title="My Project Requests"
-                description="Requests submitted from the public VEXORA portfolio. Status and timestamps are loaded from your account's request records."
+                eyebrow={t("clientRequestTracker")}
+                title={t("clientMyRequests")}
+                description={t("clientRequestsDesc")}
               />
               {requestsError && <div role="alert" className="mb-5 rounded-xl border border-rose-300/20 bg-rose-300/[.06] p-4 text-sm text-rose-200">{requestsError}</div>}
               {requestsLoading ? (
-                <div role="status" className="rounded-2xl border border-white/10 bg-white/[.03] p-8 text-sm text-slate-400">Loading your project requests…</div>
+                <div role="status" className="rounded-2xl border border-white/10 bg-white/[.03] p-8 text-sm text-slate-400">{t("clientLoadingRequests")}</div>
               ) : projectRequests.length === 0 ? (
                 <section className="rounded-2xl border border-dashed border-white/15 bg-white/[.025] p-8 text-center sm:p-12">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-300/20 bg-blue-400/[.06] text-blue-200"><Icon name="projects" size={26} /></div>
-                  <h3 className="mt-5 text-xl font-semibold text-white">No project requests yet</h3>
-                  <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-400">Explore the five VEXORA departments and submit a request on any published project. Your requests will appear here.</p>
-                  <Link href="/projects/achievements" className="mt-5 inline-flex rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-400">Explore portfolio ↗</Link>
+                  <h3 className="mt-5 text-xl font-semibold text-white">{t("clientNoRequests")}</h3>
+                  <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-400">{t("clientNoRequestsDesc")}</p>
+                  <Link href="/projects/achievements" className="mt-5 inline-flex rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-400">{t("clientExplorePortfolio")} ↗</Link>
                 </section>
               ) : (
                 <div className="grid gap-4 xl:grid-cols-2">
                   {projectRequests.map((item) => (
                     <article key={item.id} className="rounded-2xl border border-white/10 bg-[#08101b]/80 p-5 sm:p-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-blue-300">{item.projects?.portfolio_category || "VEXORA PROJECT"}</p><h3 className="mt-2 text-lg font-semibold text-white">{item.projects?.title || "Requested project"}</h3></div>
-                        <StatusBadge value={item.status} />
+                        <div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-blue-300">{item.projects?.portfolio_category || t("clientVexoraProject")}</p><h3 className="mt-2 text-lg font-semibold text-white">{item.projects?.title || t("clientRequestedProject")}</h3></div>
+                        <StatusBadge value={item.status} label={statusLabel(item.status)} />
                       </div>
                       {item.message && <p className="mt-3 text-sm leading-6 text-slate-400">{item.message}</p>}
-                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[.07] pt-4 text-xs text-slate-500"><span>Submitted {formatDate(item.created_at)}</span><span className="font-mono">REQ-{item.id.slice(0, 8).toUpperCase()}</span></div>
+                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[.07] pt-4 text-xs text-slate-500"><span>{t("clientSubmitted")} {formatDate(item.created_at, locale, t("clientNotScheduled"))}</span><span className="font-mono">REQ-{item.id.slice(0, 8).toUpperCase()}</span></div>
                     </article>
                   ))}
                 </div>
@@ -2670,9 +2672,9 @@ export default function ClientPage() {
           {activeView === "technology" && (
             <div className="view-enter">
               <SectionTitle
-                eyebrow="TECHNOLOGY RADAR"
-                title="Explore the tech landscape"
-                description="Curated technology sources for AI, cybersecurity, infrastructure and developer ecosystem updates."
+                eyebrow={t("clientTechnologyRadar")}
+                title={t("clientExploreTech")}
+                description={t("clientTechDesc")}
               />
 
               <section className="technology-intro">
@@ -2680,21 +2682,15 @@ export default function ClientPage() {
 
                 <div>
                   <span>
-                    VEXORA TECHNOLOGY RADAR
+                    VEXORA {t("clientTechnologyRadar")}
                   </span>
 
                   <h2>
-                    Stay ahead of the
-                    <strong>
-                      technology curve.
-                    </strong>
+                    {t("clientTechCurve")}
                   </h2>
 
                   <p>
-                    Explore trusted technology
-                    publishers and official product
-                    feeds from the wider technology
-                    ecosystem.
+                    {t("clientTechIntro")}
                   </p>
                 </div>
 
@@ -2706,7 +2702,7 @@ export default function ClientPage() {
                     />
                   </div>
                   <span>
-                    RADAR
+                    {t("clientRadar")}
                   </span>
                 </div>
               </section>
@@ -2724,12 +2720,12 @@ export default function ClientPage() {
                         </span>
 
                         <span className="technology-external">
-                          EXTERNAL
+                          {t("clientExternal")}
                         </span>
                       </div>
 
                       <span className="technology-category">
-                        {resource.category}
+                        {t(resource.categoryKey)}
                       </span>
 
                       <h3>
@@ -2737,7 +2733,7 @@ export default function ClientPage() {
                       </h3>
 
                       <p>
-                        {resource.description}
+                        {t(resource.descriptionKey)}
                       </p>
 
                       <a
@@ -2745,7 +2741,7 @@ export default function ClientPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Visit source
+                        {t("clientVisitSource")}
                         <Icon
                           name="external"
                           size={14}
@@ -2766,16 +2762,15 @@ export default function ClientPage() {
             <div className="social-command-top">
               <div>
                 <span>
-                  VEXORA CONNECT
+                  {t("clientVexoraConnect")}
                 </span>
 
                 <h2>
-                  Stay connected.
+                  {t("clientStayConnected")}
                 </h2>
 
                 <p>
-                  Follow VEXORA and contact our team
-                  through the official channels.
+                  {t("clientFollowContact")}
                 </p>
               </div>
 
@@ -2789,7 +2784,7 @@ export default function ClientPage() {
             <div className="social-links-grid">
               {SOCIAL_LINKS.map((social) => (
                 <a
-                  key={social.name}
+                  key={social.name === "Email" ? t("clientEmail") : social.name === "WhatsApp" ? t("clientWhatsapp") : social.name}
                   href={social.href}
                   target={
                     social.icon === "mail"
@@ -2822,7 +2817,7 @@ export default function ClientPage() {
                         : social.name ===
                             "Email"
                           ? EMAIL
-                          : "Official channel"}
+                          : t("clientOfficialChannel")}
                     </small>
                   </span>
 
@@ -2849,17 +2844,17 @@ export default function ClientPage() {
               />
 
               <span>
-                CLIENT COMMAND CENTER
+                {t("clientFooterCommand")}
               </span>
             </div>
 
             <p>
               © {new Date().getFullYear()} VEXORA
-              Technology. Secure client workspace.
+              Technology. {t("clientFooterLine")}
             </p>
 
             <Link href="/">
-              Main website
+              {t("clientMainWebsite")}
               <Icon
                 name="arrow"
                 size={13}
@@ -4405,7 +4400,7 @@ export default function ClientPage() {
         }
 
         /* ===================================================
-           DEADLINES
+           {t("clientDeadline")}S
         =================================================== */
 
         .deadline-list {

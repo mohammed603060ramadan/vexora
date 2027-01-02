@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type IconName =
   | "software"
@@ -138,6 +139,15 @@ function ServiceIcon({
       );
   }
 }
+
+const serviceLocaleKeys: Record<IconName, { title: string; description: string; subtitle: string }> = {
+  software: { title: "aboutCapTitle1", description: "aboutCapDesc1", subtitle: "workspaceSubtitle1" },
+  security: { title: "aboutCapTitle2", description: "aboutCapDesc2", subtitle: "workspaceSubtitle2" },
+  network: { title: "aboutCapTitle3", description: "aboutCapDesc3", subtitle: "workspaceSubtitle3" },
+  analytics: { title: "aboutCapTitle4", description: "aboutCapDesc4", subtitle: "workspaceSubtitle4" },
+  marketing: { title: "aboutCapTitle5", description: "aboutCapDesc5", subtitle: "workspaceSubtitle5" },
+  technology: { title: "workspaceTechnologyTitle", description: "workspaceTechnologyDesc", subtitle: "workspaceTechnologySubtitle" },
+};
 
 const services: Service[] = [
   {
@@ -359,6 +369,7 @@ const services: Service[] = [
 ];
 
 export default function PrivacyPage() {
+  const { t, dir } = useLanguage();
   const [activeId, setActiveId] = useState<IconName>("software");
 
   const activeService = useMemo(
@@ -367,7 +378,7 @@ export default function PrivacyPage() {
   );
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05080d] text-[#f5f7fa]">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#05080d] text-[#f5f7fa]">
       {/* =========================
           Animated technical background
       ========================== */}
@@ -458,20 +469,15 @@ export default function PrivacyPage() {
 
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-400/15 bg-blue-500/[0.06] px-4 py-2 text-[10px] font-medium uppercase tracking-[0.25em] text-blue-300">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-400" />
-            VEXORA Technology Core
+            VEXORA / TECHNOLOGY
           </div>
 
           <h1 className="text-balance text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
-            Technology that moves
-            <span className="block bg-gradient-to-r from-blue-300 via-white to-cyan-300 bg-clip-text text-transparent">
-              your business forward.
-            </span>
+            {t("serviceWorkspaceTitle")}
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-            Explore the technology areas where VEXORA can help. Choose
-            an area from the sidebar to learn about the services and solutions we can
-            provide.
+            {t("serviceWorkspaceIntro")}
           </p>
         </div>
 
@@ -483,7 +489,7 @@ export default function PrivacyPage() {
           {/* Sidebar */}
           <aside className="lg:sticky lg:top-6 lg:h-fit">
             <nav
-              aria-label="VEXORA technology services"
+              aria-label={t("serviceWorkspaceNav")}
               className="flex gap-2 overflow-x-auto rounded-2xl border border-white/[0.07] bg-[#080d15]/80 p-2 backdrop-blur-xl lg:flex-col lg:overflow-visible"
             >
               {services.map((service) => {
@@ -494,9 +500,9 @@ export default function PrivacyPage() {
                     key={service.id}
                     type="button"
                     onClick={() => setActiveId(service.id)}
-                    aria-label={`View ${service.title}`}
+                    aria-label={`${t("serviceWorkspaceMore")}: ${t(serviceLocaleKeys[service.id].title)}`}
                     aria-pressed={active}
-                    title={service.title}
+                    title={t(serviceLocaleKeys[service.id].title)}
                     className={`group relative flex h-16 min-w-16 shrink-0 items-center justify-center rounded-xl border transition duration-300 lg:h-[70px] lg:min-w-0 ${
                       active
                         ? `${service.accent.border} ${service.accent.bg} ${service.accent.text} shadow-[0_0_28px_rgba(22,135,255,0.08)]`
@@ -509,7 +515,7 @@ export default function PrivacyPage() {
 
                     <ServiceIcon name={service.id} size={25} />
 
-                    <span className="sr-only">{service.title}</span>
+                    <span className="sr-only">{t(serviceLocaleKeys[service.id].title)}</span>
                   </button>
                 );
               })}
@@ -541,7 +547,7 @@ export default function PrivacyPage() {
 
                       <div>
                         <div className="text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">
-                          VEXORA / SERVICE
+                          {t("serviceWorkspaceBadge")}
                         </div>
                         <div
                           className={`mt-1 text-xs font-semibold ${activeService.accent.text}`}
@@ -552,15 +558,15 @@ export default function PrivacyPage() {
                     </div>
 
                     <h2 className="text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
-                      {activeService.title}
+                      {t(serviceLocaleKeys[activeService.id].title)}
                     </h2>
 
                     <p className="mt-3 text-base font-medium text-slate-300">
-                      {activeService.subtitle}
+                      {t(serviceLocaleKeys[activeService.id].subtitle)}
                     </p>
 
                     <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-400 sm:text-base">
-                      {activeService.description}
+                      {t(serviceLocaleKeys[activeService.id].description)}
                     </p>
                   </div>
 

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type PublicProjectMedia = {
   id: string;
@@ -376,8 +377,10 @@ function ServiceIcon({ icon }: { icon: string }) {
 
 function ServiceVisual({
   icon,
+  t,
 }: {
   icon: string;
+  t: (key: string) => string;
 }) {
   if (icon === "code") {
     return (
@@ -448,14 +451,14 @@ function ServiceVisual({
         </div>
 
         <div className="security-lines">
-          <span>THREAT MONITORING</span>
-          <span>ACCESS CONTROL</span>
-          <span>RISK ANALYSIS</span>
+          <span>{t("projectVisualThreat")}</span>
+          <span>{t("projectVisualAccess")}</span>
+          <span>{t("projectVisualRisk")}</span>
         </div>
 
         <div className="visual-label">
           <span>02</span>
-          SECURITY OPERATIONS
+          {t("projectVisualSecurity")}
         </div>
       </div>
     );
@@ -467,7 +470,7 @@ function ServiceVisual({
         <div className="network-status">
           <span>
             <i />
-            NETWORK ONLINE
+            {t("projectVisualNetwork")}
           </span>
           <b>99.98%</b>
         </div>
@@ -510,7 +513,7 @@ function ServiceVisual({
 
         <div className="visual-label">
           <span>03</span>
-          CONNECTED INFRASTRUCTURE
+          {t("projectVisualInfrastructure")}
         </div>
       </div>
     );
@@ -520,7 +523,7 @@ function ServiceVisual({
     return (
       <div className="project-visual chart-visual">
         <div className="chart-header">
-          <span>BUSINESS PERFORMANCE</span>
+          <span>{t("projectVisualBusiness")}</span>
           <b>+24.8%</b>
         </div>
 
@@ -546,7 +549,7 @@ function ServiceVisual({
 
         <div className="visual-label">
           <span>04</span>
-          BUSINESS INTELLIGENCE
+          {t("projectVisualIntelligence")}
         </div>
       </div>
     );
@@ -556,7 +559,7 @@ function ServiceVisual({
     return (
       <div className="project-visual growth-visual">
         <div className="growth-header">
-          <span>DIGITAL GROWTH</span>
+          <span>{t("projectVisualDigital")}</span>
           <b>LIVE</b>
         </div>
 
@@ -582,22 +585,22 @@ function ServiceVisual({
 
         <div className="growth-stats">
           <span>
-            <b>REACH</b>
+            <b>{t("projectVisualReach")}</b>
             <strong>+38%</strong>
           </span>
           <span>
-            <b>ENGAGEMENT</b>
+            <b>{t("projectVisualEngagement")}</b>
             <strong>+21%</strong>
           </span>
           <span>
-            <b>CONVERSION</b>
+            <b>{t("projectVisualConversion")}</b>
             <strong>+16%</strong>
           </span>
         </div>
 
         <div className="visual-label">
           <span>05</span>
-          DIGITAL GROWTH ENGINE
+          {t("projectVisualEngine")}
         </div>
       </div>
     );
@@ -637,6 +640,7 @@ function whatsappLink(title: string) {
 }
 
 export default function ProjectsPage() {
+  const { t, dir } = useLanguage();
   const [publishedProjects, setPublishedProjects] = useState<PublicProject[]>([]);
 
   useEffect(() => {
@@ -656,7 +660,7 @@ export default function ProjectsPage() {
     return () => { active = false; };
   }, []);
   return (
-    <main className="projects-page min-h-screen overflow-hidden bg-[#04070b] text-white">
+    <main dir={dir} className="projects-page min-h-screen overflow-hidden bg-[#04070b] text-white">
       <style>{`
         .projects-page {
           --blue: #1687ff;
@@ -1969,11 +1973,11 @@ export default function ProjectsPage() {
 
         <div className="bg-stream stream-one">
           01001010 01000101 01000001 01010100 01000101 01010010 // VEXORA //
-          SECURE // BUILD // DATA // NETWORK // 7F A2 91 C4 03 8D FF
+          SECURE // BUILD // DATA // {t("projectsHeroNetwork")} // 7F A2 91 C4 03 8D FF
         </div>
 
         <div className="bg-stream stream-two">
-          CORE::ONLINE / API::READY / SECURITY::ACTIVE / DATA::STREAMING /
+          CORE::{t("projectsOnline")} / API::READY / {t("projectsHeroSecurity")}::ACTIVE / DATA::STREAMING /
           INFRA::STABLE / GROWTH::TRACKING
         </div>
 
@@ -2091,7 +2095,7 @@ export default function ProjectsPage() {
                 href="/services"
                 className="group inline-flex items-center gap-3 rounded-lg bg-[#1687ff] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_0_35px_rgba(22,135,255,.16)] transition hover:-translate-y-0.5 hover:bg-[#0875e5]"
               >
-                Explore all services
+                {t("projectsExplore")}
                 <span className="transition-transform group-hover:translate-x-1">
                   <ArrowUpRight />
                 </span>
@@ -2105,7 +2109,7 @@ export default function ProjectsPage() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.025] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-[#4ce0a5]/45 hover:text-[#65e5b2]"
               >
-                Talk to VEXORA
+                {t("projectsTalk")}
                 <WhatsAppIcon />
               </a>
             </div>
@@ -2117,10 +2121,10 @@ export default function ProjectsPage() {
               <div className="relative flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
                 <div>
                   <p className="font-mono text-[9px] font-bold tracking-[.16em] text-[#dceeff]">
-                    VEXORA TECHNOLOGY CORE
+                    {t("projectsCore")}
                   </p>
                   <p className="mt-1 font-mono text-[7px] tracking-[.12em] text-[#526b82]">
-                    PROJECT ECOSYSTEM / 2026
+                    {t("projectsEcosystem")}
                   </p>
                 </div>
 
@@ -2136,7 +2140,7 @@ export default function ProjectsPage() {
                 <div className="hero-orbit three" />
 
                 <div className="hero-node hero-node-a">
-                  SOFTWARE
+                  {t("projectsHeroSoftware")}
                 </div>
 
                 <div className="hero-node hero-node-b">
@@ -2169,16 +2173,15 @@ export default function ProjectsPage() {
       <section className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
         <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <span className="section-label">01 / SERVICE MODULES</span>
+            <span className="section-label">{t("projectsModules")}</span>
 
             <h2 className="mt-5 text-3xl font-bold tracking-[-.03em] sm:text-4xl">
-              Technology across disciplines.
+              {t("projectsAcross")}
             </h2>
 
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[#7e8ea1]">
-              Every module below represents a real area of technology that
-              VEXORA can provide. Click the service icon or{" "}
-              <span className="text-[#45a5ff]">View details</span> to open the
+              {t("projectsModuleIntro")}
+              <span className="text-[#45a5ff]">{t("projectsViewDetails")}</span> to open the
               full service scope.
             </p>
           </div>
@@ -2196,7 +2199,7 @@ export default function ProjectsPage() {
               id={`project-${project.number}`}
               className="project-card rounded-2xl p-3 sm:p-4"
             >
-              <ServiceVisual icon={project.icon} />
+              <ServiceVisual icon={project.icon} t={t} />
 
               <div className="px-1 pt-5">
                 <div className="flex items-start justify-between gap-4">
@@ -2204,8 +2207,8 @@ export default function ProjectsPage() {
                     <div className="mb-3 flex items-center gap-3">
                       <Link
                         href={`#project-${project.number}`}
-                        aria-label={`Open ${project.title} service details`}
-                        title={`Open ${project.title} service details`}
+                        aria-label={`Open ${t(`projectTitle${projects.indexOf(project) + 1}`)} service details`}
+                        title={`Open ${t(`projectTitle${projects.indexOf(project) + 1}`)} service details`}
                         className={`service-icon ${project.accent}`}
                       >
                         <ServiceIcon icon={project.icon} />
@@ -2217,21 +2220,21 @@ export default function ProjectsPage() {
                     </div>
 
                     <p className="font-mono text-[8px] uppercase tracking-[.13em] text-[#50677f]">
-                      {project.category}
+                      {t(`projectCategory${projects.indexOf(project) + 1}`)}
                     </p>
 
                     <h3 className="mt-2 text-xl font-semibold leading-tight tracking-tight text-[#edf6ff]">
-                      {project.title}
+                      {t(`projectTitle${projects.indexOf(project) + 1}`)}
                     </h3>
                   </div>
                 </div>
 
                 <p className="mt-4 text-sm leading-7 text-[#7e8ea1]">
-                  {project.description}
+                  {t(`projectDescription${projects.indexOf(project) + 1}`)}
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
+                  {t(`projectTags${projects.indexOf(project) + 1}`).split("|").map((tag) => (
                     <span
                       key={tag}
                       className="rounded-full border border-white/[0.07] bg-white/[0.018] px-2.5 py-1 font-mono text-[8px] text-[#60758b]"
@@ -2248,7 +2251,7 @@ export default function ProjectsPage() {
                       <span className="font-mono text-[8px] text-[#45a5ff]">
                         DETAILS
                       </span>
-                      View service details
+                      {t("projectViewDetails")}
                     </span>
 
                     <span className="details-arrow text-[#45a5ff]">
@@ -2258,11 +2261,11 @@ export default function ProjectsPage() {
 
                   <div className="details-panel px-4 py-5">
                     <p className="text-xs leading-6 text-[#8494a7]">
-                      {project.details}
+                      {t(`projectDetails${projects.indexOf(project) + 1}`)}
                     </p>
 
                     <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                      {project.services.map((service) => (
+                      {t(`projectServices${projects.indexOf(project) + 1}`).split("|").map((service) => (
                         <div
                           key={service}
                           className="flex items-start gap-2 rounded-lg border border-white/[0.05] bg-white/[0.015] px-3 py-2.5 text-[10px] text-[#8294a8]"
@@ -2276,12 +2279,11 @@ export default function ProjectsPage() {
                     <div className="mt-6 flex flex-col gap-3 border-t border-white/[0.06] pt-5">
                       <div>
                         <p className="font-mono text-[8px] tracking-[.14em] text-[#4f667d]">
-                          READY TO DISCUSS THIS SERVICE?
+                          {t("projectsDiscussService")}
                         </p>
 
                         <p className="mt-1 text-xs text-[#74869a]">
-                          Contact VEXORA directly on WhatsApp and tell us what
-                          you need.
+                          {t("projectsWhatsappIntro")}
                         </p>
                       </div>
 
@@ -2290,7 +2292,7 @@ export default function ProjectsPage() {
                           href={project.href}
                           className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.025] px-4 py-2.5 text-xs font-semibold text-[#cbd9e7] transition hover:border-[#45a5ff]/40 hover:text-white"
                         >
-                          Full service page
+                          {t("projectsFullService")}
                           <ArrowUpRight />
                         </Link>
 
@@ -2301,7 +2303,7 @@ export default function ProjectsPage() {
                           className="whatsapp-button"
                         >
                           <WhatsAppIcon />
-                          Contact us on WhatsApp
+                          {t("projectsWhatsapp")}
                         </a>
                       </div>
                     </div>
@@ -2318,19 +2320,14 @@ export default function ProjectsPage() {
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
             <div>
-              <span className="section-label">02 / PROCESS</span>
+              <span className="section-label">{t("projectsProcess")}</span>
 
               <h2 className="mt-5 text-3xl font-bold leading-tight tracking-[-.03em] sm:text-4xl">
-                From challenge
-                <span className="block text-[#45a5ff]">
-                  to technology.
-                </span>
+                {t("projectsProcessTitle")}
               </h2>
 
               <p className="mt-5 max-w-md text-sm leading-7 text-[#7e8ea1]">
-                We start by understanding the business challenge, then shape
-                the right technology path instead of forcing a predefined
-                solution.
+                {t("projectsProcessIntro")}
               </p>
             </div>
 
@@ -2338,23 +2335,23 @@ export default function ProjectsPage() {
               {[
                 {
                   number: "01",
-                  title: "Understand",
-                  text: "We understand your goals, requirements, users, and current technology environment.",
+                  titleKey: "projectsStepTitle1",
+                  textKey: "projectsStepText1",
                 },
                 {
                   number: "02",
-                  title: "Design",
-                  text: "We define the appropriate architecture, experience, technology, and implementation direction.",
+                  titleKey: "projectsStepTitle2",
+                  textKey: "projectsStepText2",
                 },
                 {
                   number: "03",
-                  title: "Build",
-                  text: "We develop and integrate the solution with attention to quality, security, and performance.",
+                  titleKey: "projectsStepTitle3",
+                  textKey: "projectsStepText3",
                 },
                 {
                   number: "04",
-                  title: "Improve",
-                  text: "We help monitor, optimize, maintain, and evolve the technology as the business grows.",
+                  titleKey: "projectsStepTitle4",
+                  textKey: "projectsStepText4",
                 },
               ].map((step) => (
                 <div
@@ -2366,11 +2363,11 @@ export default function ProjectsPage() {
                   </span>
 
                   <h3 className="mt-5 text-base font-semibold text-[#e6f1fb]">
-                    {step.title}
+                    {t(step.titleKey)}
                   </h3>
 
                   <p className="mt-2 text-xs leading-6 text-[#73859a]">
-                    {step.text}
+                    {t(step.textKey)}
                   </p>
                 </div>
               ))}
@@ -2386,12 +2383,12 @@ export default function ProjectsPage() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <span className="section-label">03 / FEATURED WORK</span>
-                <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#e6f1fb] sm:text-4xl">Selected VEXORA projects</h2>
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-[#7e8ea1]">Real work selected by the VEXORA team — with project media, progress, and details.</p>
+                <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#e6f1fb] sm:text-4xl">{t("projectsPageTitle")}</h2>
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-[#7e8ea1]">{t("projectsPageIntro")}</p>
               </div>
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/[0.06] px-4 py-2 font-mono text-[10px] tracking-[.12em] text-blue-200">
                 <i className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />
-                {publishedProjects.length} PUBLISHED PROJECT{publishedProjects.length === 1 ? "" : "S"}
+                {publishedProjects.length} {t("projectsPublished")}
               </span>
             </div>
             <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -2427,10 +2424,10 @@ export default function ProjectsPage() {
                     <div className="p-6">
                       <div className="font-mono text-[9px] uppercase tracking-[.16em] text-blue-300/75">{project.portfolio_category || "VEXORA PROJECT"}</div>
                       <h3 className="mt-3 text-xl font-semibold leading-snug text-white">{project.title}</h3>
-                      <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-400">{project.description || "Project details will be shared soon."}</p>
+                      <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-400">{project.description || t("projectFallback")}</p>
                       <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4 text-xs text-slate-500">
-                        <span>{project.deadline ? `Target: ${project.deadline}` : "VEXORA selected work"}</span>
-                        <span className="inline-flex items-center gap-2 font-semibold text-blue-200 transition group-hover:gap-3">Project overview <ArrowUpRight /></span>
+                        <span>{project.deadline ? `${t("projectsTarget")}: ${project.deadline}` : t("projectsSelectedWork")}</span>
+                        <span className="inline-flex items-center gap-2 font-semibold text-blue-200 transition group-hover:gap-3">{t("projectsOverview")} <ArrowUpRight /></span>
                       </div>
                     </div>
                   </article>
@@ -2447,20 +2444,18 @@ export default function ProjectsPage() {
           <div className="relative">
             <span className="cta-status">
               <i />
-              VEXORA / READY TO CONNECT
+              {t("projectsReady")}
             </span>
 
             <h2 className="mx-auto mt-6 max-w-3xl text-3xl font-bold leading-tight tracking-[-.035em] sm:text-5xl">
-              Have a project in mind?
+              {t("projectsCtaTitle")}
               <span className="block bg-gradient-to-r from-white to-[#45a5ff] bg-clip-text text-transparent">
-                Let&apos;s talk technology.
+                {t("projectsCtaSecond")}
               </span>
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#7d8fa2] sm:text-base">
-              Tell us what you want to build, secure, connect, analyze, or
-              improve. Our team can help you find the right technology
-              direction.
+              {t("projectsCtaIntro")}
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -2473,14 +2468,14 @@ export default function ProjectsPage() {
                 className="inline-flex items-center gap-3 rounded-lg bg-[#1687ff] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_35px_rgba(22,135,255,.15)] transition hover:-translate-y-0.5 hover:bg-[#0875e5]"
               >
                 <WhatsAppIcon />
-                Talk to VEXORA on WhatsApp
+                {t("projectsWhatsappCta")}
               </a>
 
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.025] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-[#45a5ff]/45"
               >
-                Open contact page
+                {t("projectsContactPage")}
                 <ArrowUpRight />
               </Link>
             </div>

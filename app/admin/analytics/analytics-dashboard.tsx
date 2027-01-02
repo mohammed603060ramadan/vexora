@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 export type AnalyticsRow = Record<string, unknown>;
 
@@ -44,8 +45,8 @@ function dateOf(row: AnalyticsRow): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function formatDate(date: Date | null): string {
-  if (!date) return "Date unavailable";
+function formatDate(date: Date | null, unavailable: string): string {
+  if (!date) return unavailable;
   return new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
     month: "short",
@@ -124,10 +125,11 @@ export default function AnalyticsDashboard({
   requests,
   errors,
 }: Props) {
+  const { t } = useLanguage();
   const [period, setPeriod] = useState<Period>("30");
 
   const days = Number(period);
-  const periodLabel = period === "30" ? "Last 30 days" : period === "90" ? "Last 90 days" : "Last 12 months";
+  const periodLabel = period === "30" ? t("last30") : period === "90" ? t("last90") : t("last12");
 
   const filtered = useMemo(() => ({
     clients: clients.filter((row) => isWithinPeriod(row, days)),
@@ -270,15 +272,15 @@ export default function AnalyticsDashboard({
               Analytics Overview
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-              A live operational snapshot of your clients, projects, tasks, and service requests.
+              {t("analyticsDescription")}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-3 py-2 text-xs text-emerald-300">
-              ● Connected to current page data
+              {t("connectedPageData")}
             </span>
-            <label className="sr-only" htmlFor="analytics-period">Analytics period</label>
+            <label className="sr-only" htmlFor="analytics-period">{t("analyticsPeriod")}</label>
             <select
               id="analytics-period"
               value={period}
@@ -294,9 +296,9 @@ export default function AnalyticsDashboard({
 
         {errors.length > 0 && (
           <section className="mt-6 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-4">
-            <p className="font-medium text-amber-200">Some analytics sources could not be loaded.</p>
+            <p className="font-medium text-amber-200">{t("analyticsLoadError")}</p>
             <p className="mt-1 text-sm text-slate-400">
-              The available sections are still shown. Check that the affected tables exist and that your Supabase permissions allow reading them.
+              {t("availableSections")}
             </p>
             <ul className="mt-3 space-y-1 text-xs text-amber-100/80">
               {errors.map((error) => <li key={error}>• {error}</li>)}
@@ -305,10 +307,10 @@ export default function AnalyticsDashboard({
         )}
 
         <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <MetricCard label="Total clients" number={clients.length} detail={`${filtered.clients.length} created in selected period`} icon="◉" accent="bg-blue-500/20" />
-          <MetricCard label="Total projects" number={projects.length} detail={`${activeProjects} currently active` } icon="▦" accent="bg-violet-500/20" />
-          <MetricCard label="Open service requests" number={openRequests} detail={`${filtered.requests.length} requests in selected period`} icon="↗" accent="bg-cyan-500/20" />
-          <MetricCard label="Overdue tasks" number={overdueTasks} detail={`${completedTasks} tasks completed overall`} icon="◷" accent="bg-rose-500/20" />
+          <MetricCard label={t("totalClients")} number={clients.length} detail={`${filtered.clients.length} ${t("createdSelected")}`} icon="◉" accent="bg-blue-500/20" />
+          <MetricCard label={t("totalProjects")} number={projects.length} detail={`${activeProjects} ${t("currentlyActive")}`} icon="▦" accent="bg-violet-500/20" />
+          <MetricCard label={t("openServiceRequests")} number={openRequests} detail={`${filtered.requests.length} ${t("requestsSelected")}`} icon="↗" accent="bg-cyan-500/20" />
+          <MetricCard label={t("overdueTasks")} number={overdueTasks} detail={`${completedTasks} ${t("tasksCompletedOverall")}`} icon="◷" accent="bg-rose-500/20" />
         </section>
 
         <section className="mt-5 grid gap-5 xl:grid-cols-[1.65fr_1fr]">
@@ -316,7 +318,7 @@ export default function AnalyticsDashboard({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="font-semibold">Business activity</h2>
-                <p className="mt-1 text-sm text-slate-400">New records across all available modules</p>
+                <p className="mt-1 text-sm text-slate-400">{t("newRecords")}</p>
               </div>
               <span className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-slate-400">{periodLabel}</span>
             </div>
@@ -345,20 +347,20 @@ export default function AnalyticsDashboard({
                   <span><span className="mr-2 inline-block h-2 w-2 rounded-sm bg-sky-400" />Clients</span>
                   <span><span className="mr-2 inline-block h-2 w-2 rounded-sm bg-blue-500" />Projects</span>
                   <span><span className="mr-2 inline-block h-2 w-2 rounded-sm bg-violet-400" />Tasks</span>
-                  <span><span className="mr-2 inline-block h-2 w-2 rounded-sm bg-cyan-400" />Service requests</span>
+                  <span><span className="mr-2 inline-block h-2 w-2 rounded-sm bg-cyan-400" />{t("serviceRequests")}</span>
                 </div>
                 <p className="mt-2 text-xs text-slate-500">
-                  Bars show combined new records per month; they are not a revenue forecast.
+                  {t("activityBars")}
                 </p>
               </div>
             ) : (
-              <div className="mt-6"><EmptyChart message="No dated records found in this period. Add records or select a wider period to see activity." /></div>
+              <div className="mt-6"><EmptyChart message={t("noDatedRecords")} /></div>
             )}
           </div>
 
           <div className={`${panel} p-5 sm:p-6`}>
-            <h2 className="font-semibold">Project status</h2>
-            <p className="mt-1 text-sm text-slate-400">Distribution across current projects</p>
+            <h2 className="font-semibold">{t("projectStatus")}</h2>
+            <p className="mt-1 text-sm text-slate-400">{t("projectDistribution")}</p>
 
             {projects.length > 0 ? (
               <>
@@ -367,7 +369,7 @@ export default function AnalyticsDashboard({
                     className="relative h-44 w-44 shrink-0 rounded-full"
                     style={{ background: donutGradient }}
                     role="img"
-                    aria-label="Project status distribution chart"
+                    aria-label={t("projectStatusChart")}
                   >
                     <div className="absolute inset-[22%] flex flex-col items-center justify-center rounded-full border border-white/[0.06] bg-[#0d121b]">
                       <span className="text-3xl font-semibold tabular-nums">{projects.length}</span>
@@ -394,7 +396,7 @@ export default function AnalyticsDashboard({
                 </div>
               </>
             ) : (
-              <div className="mt-6"><EmptyChart message="Project status analytics will appear when project records are available." /></div>
+              <div className="mt-6"><EmptyChart message={t("projectStatusEmpty")} /></div>
             )}
           </div>
         </section>
@@ -403,8 +405,8 @@ export default function AnalyticsDashboard({
           <div className={`${panel} p-5`}>
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-semibold">Task completion</h2>
-                <p className="mt-1 text-sm text-slate-400">Based on current task statuses</p>
+                <h2 className="font-semibold">{t("taskCompletion")}</h2>
+                <p className="mt-1 text-sm text-slate-400">{t("currentTaskStatuses")}</p>
               </div>
               <span className="text-sm font-semibold text-blue-300">{taskCompletion}%</span>
             </div>
@@ -414,26 +416,26 @@ export default function AnalyticsDashboard({
             <div className="mt-4 flex items-end justify-between">
               <div>
                 <p className="text-2xl font-semibold">{completedTasks}</p>
-                <p className="mt-1 text-xs text-slate-400">Completed tasks</p>
+                <p className="mt-1 text-xs text-slate-400">{t("completedTasks")}</p>
               </div>
               <div className="text-right">
                 <p className="text-2xl font-semibold">{tasks.length}</p>
-                <p className="mt-1 text-xs text-slate-400">Total tasks</p>
+                <p className="mt-1 text-xs text-slate-400">{t("totalTasks")}</p>
               </div>
             </div>
-            <Link href="/admin/tasks" className="mt-6 inline-flex text-sm text-blue-400 hover:text-blue-300">Open task management →</Link>
+            <Link href="/admin/tasks" className="mt-6 inline-flex text-sm text-blue-400 hover:text-blue-300">{t("openTaskManagement")} →</Link>
           </div>
 
           <div className={`${panel} p-5`}>
-            <h2 className="font-semibold">Operational snapshot</h2>
-            <p className="mt-1 text-sm text-slate-400">Current workload indicators</p>
+            <h2 className="font-semibold">{t("operationalSnapshot")}</h2>
+            <p className="mt-1 text-sm text-slate-400">{t("workloadIndicators")}</p>
             <div className="mt-5 space-y-4">
               <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
-                <span className="text-sm text-slate-400">Active projects</span>
+                <span className="text-sm text-slate-400">{t("activeProjects")}</span>
                 <span className="font-semibold tabular-nums">{activeProjects}</span>
               </div>
               <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
-                <span className="text-sm text-slate-400">Open requests</span>
+                <span className="text-sm text-slate-400">{t("openRequests")}</span>
                 <span className="font-semibold tabular-nums">{openRequests}</span>
               </div>
               <div className="flex items-center justify-between gap-3">
@@ -444,19 +446,19 @@ export default function AnalyticsDashboard({
           </div>
 
           <div className={`${panel} p-5`}>
-            <h2 className="font-semibold">Quick access</h2>
-            <p className="mt-1 text-sm text-slate-400">Go directly to a module</p>
+            <h2 className="font-semibold">{t("quickAccess")}</h2>
+            <p className="mt-1 text-sm text-slate-400">{t("goToModule")}</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[
                 { label: "Clients", href: "/admin/clients", icon: "◉" },
                 { label: "Projects", href: "/admin/projects", icon: "▦" },
                 { label: "Tasks", href: "/admin/tasks", icon: "✓" },
-                { label: "Requests", href: "/admin/service-requests", icon: "↗" },
+                { label: t("requests"), href: "/admin/service-requests", icon: "↗" },
               ].map((item) => (
                 <Link key={item.href} href={item.href} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 transition hover:border-blue-400/30 hover:bg-blue-400/[0.05]">
                   <span className="text-lg text-blue-300">{item.icon}</span>
                   <span className="mt-2 block text-sm font-medium">{item.label}</span>
-                  <span className="mt-1 block text-xs text-slate-500">Open module ↗</span>
+                  <span className="mt-1 block text-xs text-slate-500">{t("openModule")} ↗</span>
                 </Link>
               ))}
             </div>
@@ -466,14 +468,14 @@ export default function AnalyticsDashboard({
         <section className={`${panel} mt-5 overflow-hidden`}>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] p-5">
             <div>
-              <h2 className="font-semibold">Recent activity</h2>
-              <p className="mt-1 text-sm text-slate-400">Latest records across connected modules</p>
+              <h2 className="font-semibold">{t("recentActivity")}</h2>
+              <p className="mt-1 text-sm text-slate-400">{t("latestRecords")}</p>
             </div>
-            <span className="text-xs text-slate-500">{recentActivity.length} records shown</span>
+            <span className="text-xs text-slate-500">{recentActivity.length} {t("recordsShown")}</span>
           </div>
 
           {recentActivity.length === 0 ? (
-            <div className="p-8"><EmptyChart message="Recent activity will appear here when records are available." /></div>
+            <div className="p-8"><EmptyChart message={t("recentEmpty")} /></div>
           ) : (
             <div className="divide-y divide-white/[0.06]">
               {recentActivity.map((entry, index) => {
@@ -483,16 +485,16 @@ export default function AnalyticsDashboard({
                   value(entry.row, "full_name") ||
                   (value(entry.row, "request_number")
                     ? `Request #${value(entry.row, "request_number")}`
-                    : `${entry.type} record`);
+                    : `${entry.type} ${t("record")}`);
 
                 return (
                   <Link key={`${entry.type}-${value(entry.row, "id") || index}`} href={entry.href} className="flex items-center gap-3 px-5 py-4 transition hover:bg-white/[0.025]">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-blue-300">{entry.icon}</div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{title}</p>
-                      <p className="mt-1 text-xs text-slate-500">{entry.type} · {formatDate(dateOf(entry.row))}</p>
+                      <p className="mt-1 text-xs text-slate-500">{entry.type} · {formatDate(dateOf(entry.row), t("dateUnavailable"))}</p>
                     </div>
-                    <span className="hidden rounded-full border border-white/[0.08] px-2.5 py-1 text-xs capitalize text-slate-400 sm:inline-flex">{normalizedStatus(entry.row) || "recorded"}</span>
+                    <span className="hidden rounded-full border border-white/[0.08] px-2.5 py-1 text-xs capitalize text-slate-400 sm:inline-flex">{normalizedStatus(entry.row) || t("recorded")}</span>
                     <span className="text-slate-500">↗</span>
                   </Link>
                 );
@@ -503,7 +505,7 @@ export default function AnalyticsDashboard({
 
         <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
           <span>VEXORA · Analytics workspace</span>
-          <span>Figures reflect records readable by the current Supabase session.</span>
+          <span>{t("recordsReadable")}</span>
         </footer>
       </div>
     </main>

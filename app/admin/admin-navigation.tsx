@@ -2,27 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const navigation = [
-  { label: "Overview", href: "/admin", icon: "grid" },
-  { label: "Analytics", href: "/admin/analytics", icon: "chart" },
-  { label: "Projects", href: "/admin/projects", icon: "layers" },
-  { label: "Portfolio Studio", href: "/admin/portfolio", icon: "image" },
-  { label: "Clients", href: "/admin/clients", icon: "users" },
-  { label: "Client Inquiries", href: "/admin/inquiries", icon: "inbox" },
-  { label: "Team & Roles", href: "/admin/team", icon: "team" },
-  { label: "Managers", href: "/admin/managers", icon: "shield" },
-  { label: "Services", href: "/admin/services", icon: "nodes" },
-  { label: "Website Pages", href: "/admin/pages", icon: "layout" },
-  { label: "Technology News", href: "/admin/news", icon: "news" },
-  { label: "Events", href: "/admin/events", icon: "calendar" },
-  { label: "Academy", href: "/admin/academy", icon: "book" },
-  { label: "Course Enrollments", href: "/admin/enrollments", icon: "graduation" },
-  { label: "Student Registrations", href: "/admin/registrations", icon: "graduation" },
-  { label: "Tasks", href: "/admin/tasks", icon: "check" },
-  { label: "Messages", href: "/admin/messages", icon: "message" },
-  { label: "Users", href: "/admin/users", icon: "user" },
-  { label: "Settings", href: "/admin/settings", icon: "settings" },
+  { label: "Overview", key: "overview", href: "/admin", icon: "grid" },
+  { label: "Analytics", key: "analytics", href: "/admin/analytics", icon: "chart" },
+  { label: "Projects", key: "projects", href: "/admin/projects", icon: "layers" },
+  { label: "Portfolio Studio", key: "portfolio", href: "/admin/portfolio", icon: "image" },
+  { label: "Clients", key: "clients", href: "/admin/clients", icon: "users" },
+  { label: "Client Inquiries", key: "inquiries", href: "/admin/inquiries", icon: "inbox" },
+  { label: "Team & Roles", key: "team", href: "/admin/team", icon: "team" },
+  { label: "Managers", key: "managers", href: "/admin/managers", icon: "shield" },
+  { label: "Services", key: "services", href: "/admin/services", icon: "nodes" },
+  { label: "Website Pages", key: "pages", href: "/admin/pages", icon: "layout" },
+  { label: "Technology News", key: "news", href: "/admin/news", icon: "news" },
+  { label: "Events", key: "events", href: "/admin/events", icon: "calendar" },
+  { label: "Academy", key: "academy", href: "/admin/academy", icon: "book" },
+  { label: "Course Enrollments", key: "enrollments", href: "/admin/enrollments", icon: "graduation" },
+  { label: "Student Registrations", key: "registrations", href: "/admin/registrations", icon: "graduation" },
+  { label: "Tasks", key: "tasks", href: "/admin/tasks", icon: "check" },
+  { label: "Messages", key: "messages", href: "/admin/messages", icon: "message" },
+  { label: "Users", key: "users", href: "/admin/users", icon: "user" },
+  { label: "Settings", key: "settings", href: "/admin/settings", icon: "settings" },
 ];
 
 const paths: Record<string, string> = {
@@ -52,12 +53,13 @@ function NavIcon({ name }: { name: string }) {
 
 export default function AdminNavigation({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
+  const { t } = useLanguage();
   return <nav aria-label="Administration navigation" className={compact ? "flex gap-1 overflow-x-auto pb-1 [scrollbar-width:thin]" : "min-h-0 flex-1 space-y-1 overflow-y-auto pr-1 [scrollbar-width:thin]"}>
     {navigation.map((item) => {
       const active = item.href === "/admin" ? pathname === "/admin" : pathname === item.href || pathname.startsWith(item.href + "/");
       return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} title={item.label} className={`group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5 text-[12px] font-medium transition-all duration-300 ${compact ? "min-w-max" : "w-full"} ${active ? "border-sky-300/25 bg-gradient-to-r from-sky-400/[0.16] to-blue-500/[0.06] text-sky-100 shadow-[inset_2px_0_0_#38bdf8,0_0_24px_rgba(14,165,233,0.08)]" : "border-transparent text-slate-400 hover:translate-x-0.5 hover:border-white/[0.08] hover:bg-white/[0.045] hover:text-white"}`}>
         <span className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 ${active ? "border-sky-300/25 bg-sky-300/10 text-sky-200 shadow-[0_0_14px_rgba(56,189,248,0.15)]" : "border-white/[0.06] bg-white/[0.025] text-slate-500 group-hover:border-sky-300/20 group-hover:bg-sky-400/[0.08] group-hover:text-sky-200"}`}><NavIcon name={item.icon} /></span>
-        <span className="whitespace-nowrap">{item.label}</span>
+        <span className="whitespace-nowrap">{t(item.key)}</span>
         {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_9px_#38bdf8]" />}
       </Link>;
     })}

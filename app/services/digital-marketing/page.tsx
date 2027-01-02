@@ -3,120 +3,112 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const services = [
   {
     number: "01",
     icon: "↗",
-    title: "Media Buying",
-    subtitle: "Paid Advertising & Performance",
-    description:
-      "Plan, launch, test, and optimize paid campaigns across digital advertising platforms with a focus on measurable business goals.",
-    tags: ["Campaign Strategy", "A/B Testing", "ROAS"],
+    titleKey: "marketingServiceTitle1",
+    subtitleKey: "marketingServiceSubtitle1",
+    descriptionKey: "marketingServiceDescription1",
+    tagKeys: ["marketingTag1a", "marketingTag1b", "marketingTag1c"],
   },
   {
     number: "02",
     icon: "✳",
-    title: "Graphic Design",
-    subtitle: "Visual Identity & Creative",
-    description:
-      "Create standout visual identities, advertising creatives, social media designs, and campaign assets that fit your brand.",
-    tags: ["Branding", "Ad Creatives", "Social Design"],
+    titleKey: "marketingServiceTitle2",
+    subtitleKey: "marketingServiceSubtitle2",
+    descriptionKey: "marketingServiceDescription2",
+    tagKeys: ["marketingTag2a", "marketingTag2b", "marketingTag2c"],
   },
   {
     number: "03",
     icon: "▶",
-    title: "Video Editing",
-    subtitle: "Reels, Ads & Motion Graphics",
-    description:
-      "Transform raw footage into polished videos with dynamic editing, color grading, transitions, subtitles, and motion graphics.",
-    tags: ["Reels", "Video Ads", "Motion Design"],
+    titleKey: "marketingServiceTitle3",
+    subtitleKey: "marketingServiceSubtitle3",
+    descriptionKey: "marketingServiceDescription3",
+    tagKeys: ["marketingTag3a", "marketingTag3b", "marketingTag3c"],
   },
   {
     number: "04",
     icon: "◎",
-    title: "Photography",
-    subtitle: "Commercial & Product Shoots",
-    description:
-      "Create product photography, promotional visuals, and commercial content designed for digital campaigns and brand storytelling.",
-    tags: ["Product Shoots", "Studio", "Campaigns"],
+    titleKey: "marketingServiceTitle4",
+    subtitleKey: "marketingServiceSubtitle4",
+    descriptionKey: "marketingServiceDescription4",
+    tagKeys: ["marketingTag4a", "marketingTag4b", "marketingTag4c"],
   },
   {
     number: "05",
     icon: "◉",
-    title: "Social Media Management",
-    subtitle: "Strategy, Publishing & Community",
-    description:
-      "Build a consistent social presence through content planning, publishing calendars, audience engagement, and performance reviews.",
-    tags: ["Content Calendar", "Community", "Insights"],
+    titleKey: "marketingServiceTitle5",
+    subtitleKey: "marketingServiceSubtitle5",
+    descriptionKey: "marketingServiceDescription5",
+    tagKeys: ["marketingTag5a", "marketingTag5b", "marketingTag5c"],
   },
   {
     number: "06",
     icon: "✎",
-    title: "Content Creation",
-    subtitle: "Copywriting & Creative Strategy",
-    description:
-      "Develop campaign concepts, compelling copy, content ideas, and creative messaging tailored to your audience.",
-    tags: ["Copywriting", "Scripts", "Storytelling"],
+    titleKey: "marketingServiceTitle6",
+    subtitleKey: "marketingServiceSubtitle6",
+    descriptionKey: "marketingServiceDescription6",
+    tagKeys: ["marketingTag6a", "marketingTag6b", "marketingTag6c"],
   },
   {
     number: "07",
     icon: "⌕",
-    title: "SEO & Organic Growth",
-    subtitle: "Search Visibility",
-    description:
-      "Improve website discoverability through keyword research, on-page optimization, content structure, and technical recommendations.",
-    tags: ["Keyword Research", "On-page SEO", "Content"],
+    titleKey: "marketingServiceTitle7",
+    subtitleKey: "marketingServiceSubtitle7",
+    descriptionKey: "marketingServiceDescription7",
+    tagKeys: ["marketingTag7a", "marketingTag7b", "marketingTag7c"],
   },
   {
     number: "08",
     icon: "✉",
-    title: "Email Marketing",
-    subtitle: "Retention & Customer Journeys",
-    description:
-      "Plan email campaigns and customer journeys that help businesses communicate with their audience and nurture leads.",
-    tags: ["Newsletters", "Automation Strategy", "Retention"],
+    titleKey: "marketingServiceTitle8",
+    subtitleKey: "marketingServiceSubtitle8",
+    descriptionKey: "marketingServiceDescription8",
+    tagKeys: ["marketingTag8a", "marketingTag8b", "marketingTag8c"],
   },
   {
     number: "09",
     icon: "⌘",
-    title: "Marketing Analytics",
-    subtitle: "Tracking, Reporting & Insights",
-    description:
-      "Organize campaign reporting, evaluate performance indicators, and identify opportunities for better marketing decisions.",
-    tags: ["KPIs", "Attribution", "Reporting"],
+    titleKey: "marketingServiceTitle9",
+    subtitleKey: "marketingServiceSubtitle9",
+    descriptionKey: "marketingServiceDescription9",
+    tagKeys: ["marketingTag9a", "marketingTag9b", "marketingTag9c"],
   },
 ];
 
 const creativeWork = [
   {
     category: "Design",
-    title: "Brand Identity",
-    subtitle: "Visual direction & brand systems",
+    titleKey: "marketingCreativeTitle1",
+    subtitleKey: "marketingCreativeSubtitle1",
     image:
       "https://images.unsplash.com/photo-1634942536790-2534dbd3d5b3?auto=format&fit=crop&w=900&q=85",
     className: "md:col-span-2",
   },
   {
     category: "Video",
-    title: "Video Production",
-    subtitle: "Cinematic storytelling",
+    titleKey: "marketingCreativeTitle2",
+    subtitleKey: "marketingCreativeSubtitle2",
     image:
       "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85",
     className: "",
   },
   {
     category: "Photography",
-    title: "Creative Photography",
-    subtitle: "Visuals made to stand out",
+    titleKey: "marketingCreativeTitle3",
+    subtitleKey: "marketingCreativeSubtitle3",
     image:
       "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=900&q=85",
     className: "",
   },
   {
     category: "Design",
-    title: "Digital Campaigns",
-    subtitle: "Creative concepts & advertising",
+    titleKey: "marketingCreativeTitle4",
+    subtitleKey: "marketingCreativeSubtitle4",
     image:
       "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=85",
     className: "md:col-span-2",
@@ -126,27 +118,23 @@ const creativeWork = [
 const steps = [
   {
     number: "01",
-    title: "Discover",
-    description:
-      "Understand your business, target audience, objectives, and competitive landscape.",
+    titleKey: "marketingProcessTitle1",
+    descriptionKey: "marketingProcessDesc1",
   },
   {
     number: "02",
-    title: "Create",
-    description:
-      "Build the strategy, advertising concepts, content, and creative assets.",
+    titleKey: "marketingProcessTitle2",
+    descriptionKey: "marketingProcessDesc2",
   },
   {
     number: "03",
-    title: "Launch",
-    description:
-      "Deploy campaigns, verify tracking, and establish a performance baseline.",
+    titleKey: "marketingProcessTitle3",
+    descriptionKey: "marketingProcessDesc3",
   },
   {
     number: "04",
-    title: "Optimize",
-    description:
-      "Review results, test variations, and refine the next round of activity.",
+    titleKey: "marketingProcessTitle4",
+    descriptionKey: "marketingProcessDesc4",
   },
 ];
 
@@ -196,6 +184,7 @@ function AnimatedNumber({
 }
 
 export default function DigitalMarketingPage() {
+  const { t, dir, locale } = useLanguage();
   const [activeMetric, setActiveMetric] = useState("ROAS");
   const [activeFilter, setActiveFilter] = useState("All");
   const [budget, setBudget] = useState(1000);
@@ -208,26 +197,26 @@ export default function DigitalMarketingPage() {
     ROAS: {
       value: 3.8,
       suffix: "x",
-      label: "Return on Ad Spend",
-      note: "Illustrative return multiple",
+      label: t("marketingMetricRoasLabel"),
+      note: t("marketingMetricRoasNote"),
     },
     CTR: {
       value: 2.9,
       suffix: "%",
-      label: "Click-Through Rate",
-      note: "Illustrative click rate",
+      label: t("marketingMetricCtrLabel"),
+      note: t("marketingMetricCtrNote"),
     },
     CPC: {
       value: 0.42,
       suffix: "$",
-      label: "Cost Per Click",
-      note: "Illustrative cost per click",
+      label: t("marketingMetricCpcLabel"),
+      note: t("marketingMetricCpcNote"),
     },
     Leads: {
       value: 186,
       suffix: "",
-      label: "Conversions",
-      note: "Illustrative conversion count",
+      label: t("marketingMetricLeadsLabel"),
+      note: t("marketingMetricLeadsNote"),
     },
   };
 
@@ -244,7 +233,7 @@ export default function DigitalMarketingPage() {
     estimatedClicks > 0 ? estimatedCost / estimatedClicks : 0;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05070c] text-white selection:bg-sky-300/30 selection:text-white">
+    <main dir={dir} className="relative min-h-screen overflow-hidden bg-[#05070c] text-white selection:bg-sky-300/30 selection:text-white">
       {/* =========================================================
           VEXORA TECH BACKGROUND
           ========================================================= */}
@@ -304,29 +293,27 @@ export default function DigitalMarketingPage() {
               href="/"
               className="relative transition duration-300 hover:text-white"
             >
-              Home
+              {t("serviceNavHome")}
               <span className="absolute -bottom-2 left-0 h-px w-0 bg-sky-300 transition-all duration-300 hover:w-full" />
             </Link>
 
             <Link
               href="/services"
               className="transition duration-300 hover:text-sky-300"
-            >
-              Services
-            </Link>
+            >{t("serviceNavServices")}</Link>
 
             <a
               href="#creative"
               className="transition duration-300 hover:text-sky-300"
             >
-              Creative Studio
+              {t("marketingCreativeStudio")}
             </a>
 
             <a
               href="#performance"
               className="transition duration-300 hover:text-sky-300"
             >
-              Performance
+              {t("marketingPerformanceLabel")}
             </a>
           </nav>
 
@@ -351,20 +338,15 @@ export default function DigitalMarketingPage() {
               <span className="absolute h-full w-full animate-ping rounded-full bg-sky-300 opacity-60" />
               <span className="relative h-2 w-2 rounded-full bg-sky-300 shadow-[0_0_12px_rgba(125,211,252,0.9)]" />
             </span>
-            Digital Marketing & Creative Studio
+            {t("marketingHeroEyebrow")}
           </div>
 
           <h1 className="max-w-2xl text-4xl font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl lg:text-[4.35rem]">
-            Creativity that
-            <span className="marketing-gradient-text mt-3 block pb-2">
-              moves numbers.
-            </span>
+            {t("marketingHeroTitle")}
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-8 text-gray-400 sm:text-lg">
-            Performance marketing, powerful creative, and data-driven
-            strategy. We help businesses build a stronger digital presence
-            and make every campaign more purposeful.
+            {t("marketingHeroIntro")}
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -372,7 +354,7 @@ export default function DigitalMarketingPage() {
               href="/contact"
               className="marketing-primary-button group inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-semibold text-white"
             >
-              <span className="relative z-10">Build Your Campaign</span>
+              <span className="relative z-10">{t("marketingBuildCampaign")}</span>
               <span className="relative z-10 transition-transform group-hover:translate-x-1">
                 →
               </span>
@@ -382,29 +364,29 @@ export default function DigitalMarketingPage() {
               href="#creative"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.015] px-6 py-3.5 text-sm text-gray-300 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-sky-300/40 hover:bg-white/[0.04] hover:text-white"
             >
-              Explore Our Capabilities ↓
+              {t("marketingExploreCapabilities")}
             </a>
           </div>
 
           <div className="mt-12 grid max-w-lg grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:gap-5">
             <div className="marketing-mini-stat">
-              <p className="text-lg font-semibold sm:text-xl">Strategy</p>
+              <p className="text-lg font-semibold sm:text-xl">{t("marketingPillarStrategy")}</p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Built around goals
+                {t("marketingBuiltAroundGoals")}
               </p>
             </div>
 
             <div className="marketing-mini-stat">
-              <p className="text-lg font-semibold sm:text-xl">Creative</p>
+              <p className="text-lg font-semibold sm:text-xl">{t("marketingPillarCreative")}</p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Made to stand out
+                {t("marketingMadeToStandOut")}
               </p>
             </div>
 
             <div className="marketing-mini-stat">
-              <p className="text-lg font-semibold sm:text-xl">Analytics</p>
+              <p className="text-lg font-semibold sm:text-xl">{t("marketingPillarAnalytics")}</p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
-                Measured & refined
+                {t("marketingMeasuredRefined")}
               </p>
             </div>
           </div>
@@ -433,7 +415,7 @@ export default function DigitalMarketingPage() {
 
               <div className="absolute inset-x-4 top-4 flex items-center justify-between">
                 <span className="rounded-full border border-white/15 bg-black/30 px-2.5 py-1 text-[8px] uppercase tracking-[0.18em] text-white/70 backdrop-blur">
-                  VISUAL SYSTEM
+                  {t("marketingVisualSystem")}
                 </span>
 
                 <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-black/25 text-xs text-sky-200 backdrop-blur">
@@ -443,10 +425,10 @@ export default function DigitalMarketingPage() {
 
               <div className="absolute bottom-4 left-4">
                 <span className="rounded-full border border-sky-300/20 bg-black/30 px-3 py-1 text-[10px] text-sky-200 backdrop-blur">
-                  CREATIVE DESIGN
+                  {t("marketingCreativeDesign")}
                 </span>
 
-                <p className="mt-2 text-sm font-semibold">Visual Identity</p>
+                <p className="mt-2 text-sm font-semibold">{t("marketingVisualIdentity")}</p>
               </div>
             </div>
 
@@ -463,7 +445,7 @@ export default function DigitalMarketingPage() {
 
               <div className="absolute inset-x-4 top-4 flex items-center justify-between">
                 <span className="rounded-full border border-white/15 bg-black/30 px-2.5 py-1 text-[8px] uppercase tracking-[0.18em] text-white/70 backdrop-blur">
-                  MOTION LAB
+                  {t("marketingMotionLab")}
                 </span>
 
                 <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-black/25 text-xs text-sky-200 backdrop-blur">
@@ -473,11 +455,11 @@ export default function DigitalMarketingPage() {
 
               <div className="absolute bottom-4 left-4">
                 <span className="rounded-full border border-sky-300/20 bg-black/30 px-3 py-1 text-[10px] text-sky-200 backdrop-blur">
-                  VIDEO PRODUCTION
+                  {t("marketingVideoProduction")}
                 </span>
 
                 <p className="mt-2 text-sm font-semibold">
-                  Motion & Storytelling
+                  {t("marketingMotionStorytelling")}
                 </p>
               </div>
             </div>
@@ -486,11 +468,11 @@ export default function DigitalMarketingPage() {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-gray-500">
-                    Our Approach
+                    {t("marketingOurApproach")}
                   </p>
 
                   <p className="mt-2 text-lg font-semibold">
-                    Creative meets performance.
+                    {t("marketingCreativePerformance")}
                   </p>
                 </div>
 
@@ -512,14 +494,14 @@ export default function DigitalMarketingPage() {
               </div>
 
               <p className="mt-2 text-[10px] text-gray-500">
-                Strategy · Design · Production · Measurement
+                {t("marketingStrategyDesignProduction")}
               </p>
             </div>
           </div>
 
           <div className="pointer-events-none absolute -bottom-8 -left-8 hidden rounded-xl border border-sky-300/15 bg-[#07101a]/70 px-4 py-3 shadow-2xl backdrop-blur-xl sm:block">
             <p className="text-[8px] uppercase tracking-[0.2em] text-gray-500">
-              Creative Engine
+              {t("marketingCreativeEngine")}
             </p>
             <div className="mt-2 flex items-center gap-2">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.9)]" />
@@ -543,19 +525,16 @@ export default function DigitalMarketingPage() {
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-                Media Buying & Performance
+                {t("marketingMediaBuyingPerformance")}
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Every click has
-                <span className="text-gray-500"> a story.</span>
+                {t("marketingEveryClick")} <span className="text-gray-500">{t("marketingEveryClickSecond")}</span>
               </h2>
             </div>
 
             <p className="max-w-md text-sm leading-7 text-gray-400">
-              Explore a sample campaign dashboard with interactive performance
-              indicators. Actual results depend on the campaign, market,
-              audience, offer, and budget.
+              {t("marketingDashboardIntro")}
             </p>
           </div>
 
@@ -569,17 +548,17 @@ export default function DigitalMarketingPage() {
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]" />
                   <p className="text-sm font-semibold">
-                    Campaign Performance Lab
+                    {t("marketingCampaignLab")}
                   </p>
                 </div>
 
                 <p className="mt-2 text-xs text-gray-500">
-                  Illustrative dashboard · Not connected to an ad account
+                  {t("marketingIllustrativeDashboard")}
                 </p>
               </div>
 
               <span className="rounded-full border border-sky-300/20 bg-sky-300/[0.06] px-3 py-1.5 text-[10px] text-sky-200">
-                INTERACTIVE DEMO
+                {t("marketingInteractiveDemo")}
               </span>
             </div>
 
@@ -607,7 +586,7 @@ export default function DigitalMarketingPage() {
                   color: "text-indigo-300",
                 },
                 {
-                  name: "Conversions",
+                  name: "Leads",
                   value: 186,
                   suffix: "",
                   icon: "✦",
@@ -626,7 +605,7 @@ export default function DigitalMarketingPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-gray-400">
-                      {metric.name}
+                      {metric.name === "Leads" ? t("marketingMetricLeadsLabel") : metric.name}
                     </span>
 
                     <span className={`text-lg ${metric.color}`}>
@@ -666,7 +645,7 @@ export default function DigitalMarketingPage() {
                   </div>
 
                   <p className="mt-3 text-[10px] text-gray-500">
-                    Click to explore
+                    {t("marketingClickExplore")}
                   </p>
                 </button>
               ))}
@@ -686,7 +665,7 @@ export default function DigitalMarketingPage() {
                   </div>
 
                   <span className="rounded-lg border border-white/[0.08] bg-black/10 px-3 py-1.5 text-[10px] text-gray-400">
-                    Sample data
+                    {t("marketingSampleData")}
                   </span>
                 </div>
 
@@ -710,15 +689,15 @@ export default function DigitalMarketingPage() {
                 </div>
 
                 <div className="mt-3 flex justify-between text-[9px] text-gray-600">
-                  <span>Week 01</span>
-                  <span>Week 02</span>
-                  <span>Week 03</span>
-                  <span>Week 04</span>
+                  <span>{t("marketingWeek1")}</span>
+                  <span>{t("marketingWeek2")}</span>
+                  <span>{t("marketingWeek3")}</span>
+                  <span>{t("marketingWeek4")}</span>
                 </div>
 
                 <p className="mt-5 rounded-xl border border-white/[0.06] bg-black/20 p-3 text-xs leading-6 text-gray-400">
                   <span className="font-semibold text-sky-200">
-                    Selected metric:
+                    {t("marketingSelectedMetric")}
                   </span>{" "}
                   {activeMetric}. Use these example indicators to explore how
                   a campaign dashboard can present performance.
@@ -727,11 +706,11 @@ export default function DigitalMarketingPage() {
 
               <div className="marketing-inner-panel rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:p-6">
                 <p className="text-sm font-semibold">
-                  Budget & Traffic Sandbox
+                  {t("marketingBudgetSandbox")}
                 </p>
 
                 <p className="mt-1 text-xs leading-6 text-gray-500">
-                  Adjust the values to explore a simple budget scenario.
+                  {t("marketingAdjustBudget")}
                 </p>
 
                 <div className="mt-7">
@@ -740,11 +719,11 @@ export default function DigitalMarketingPage() {
                       htmlFor="budget"
                       className="text-xs text-gray-400"
                     >
-                      Monthly budget
+                      {t("marketingMonthlyBudget")}
                     </label>
 
                     <span className="text-sm font-semibold text-sky-200">
-                      ${budget.toLocaleString("en-US")}
+                      ${budget.toLocaleString(locale)}
                     </span>
                   </div>
 
@@ -771,11 +750,11 @@ export default function DigitalMarketingPage() {
                       htmlFor="clicks"
                       className="text-xs text-gray-400"
                     >
-                      Example monthly clicks
+                      {t("marketingExampleClicks")}
                     </label>
 
                     <span className="text-sm font-semibold text-sky-200">
-                      {monthlyClicks.toLocaleString("en-US")}
+                      {monthlyClicks.toLocaleString(locale)}
                     </span>
                   </div>
 
@@ -800,7 +779,7 @@ export default function DigitalMarketingPage() {
 
                 <div className="marketing-result-card mt-7 rounded-xl border border-sky-300/15 bg-sky-300/[0.04] p-4">
                   <p className="text-xs text-gray-400">
-                    Illustrative cost per click
+                    {t("marketingIllustrativeCpc")}
                   </p>
 
                   <p className="mt-2 text-3xl font-semibold text-sky-200">
@@ -808,9 +787,7 @@ export default function DigitalMarketingPage() {
                   </p>
 
                   <p className="mt-2 text-[10px] leading-5 text-gray-500">
-                    Calculated as budget ÷ example clicks. This is a
-                    mathematical scenario, not a forecast or guaranteed
-                    advertising result.
+                    {t("marketingCpcDisclaimer")}
                   </p>
                 </div>
               </div>
@@ -827,18 +804,15 @@ export default function DigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-14">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-              Our Capabilities
+              {t("marketingCapabilities")}
             </p>
 
             <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
-              Everything your brand needs
-              <span className="text-gray-500"> to grow digitally.</span>
+              {t("marketingCapabilitiesTitle")}
             </h2>
 
             <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-400">
-              From campaign planning and paid advertising to content
-              production, creative design, and analytics, our services cover
-              the core building blocks of digital growth.
+              {t("marketingCapabilitiesIntro")}
             </p>
           </div>
 
@@ -869,24 +843,24 @@ export default function DigitalMarketingPage() {
                 </div>
 
                 <h3 className="relative mt-7 text-xl font-semibold transition-colors duration-300 group-hover:text-sky-200">
-                  {service.title}
+                  {t(service.titleKey)}
                 </h3>
 
                 <p className="relative mt-2 text-xs font-medium text-sky-300/80">
-                  {service.subtitle}
+                  {t(service.subtitleKey)}
                 </p>
 
                 <p className="relative mt-4 min-h-[105px] text-sm leading-7 text-gray-400">
-                  {service.description}
+                  {t(service.descriptionKey)}
                 </p>
 
                 <div className="relative mt-5 flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
+                  {service.tagKeys.map((tagKey) => (
                     <span
-                      key={tag}
+                      key={tagKey}
                       className="rounded-full border border-white/[0.08] bg-white/[0.015] px-2.5 py-1.5 text-[10px] text-gray-400 transition duration-300 group-hover:border-sky-300/20 group-hover:text-sky-200"
                     >
-                      {tag}
+                      {t(tagKey)}
                     </span>
                   ))}
                 </div>
@@ -912,18 +886,15 @@ export default function DigitalMarketingPage() {
           <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">
-                Creative Studio
+                {t("marketingCreativeStudio")}
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Ideas made
-                <span className="text-gray-500"> visual.</span>
+                {t("marketingCreativeTitle")}
               </h2>
 
               <p className="mt-4 max-w-xl text-sm leading-7 text-gray-400">
-                Explore visual directions across design, video, and
-                photography. The gallery below uses illustrative reference
-                imagery, not a claim of completed VEXORA client projects.
+                {t("marketingCreativeIntro")}
               </p>
             </div>
 
@@ -931,7 +902,7 @@ export default function DigitalMarketingPage() {
               href="/contact"
               className="group inline-flex items-center gap-2 text-sm font-medium text-sky-200 transition hover:text-white"
             >
-              Request Creative Work
+              {t("marketingRequestCreative")}
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 ↗
               </span>
@@ -939,18 +910,23 @@ export default function DigitalMarketingPage() {
           </div>
 
           <div className="mb-7 flex flex-wrap gap-2">
-            {["All", "Design", "Video", "Photography"].map((filter) => (
+            {[
+              { value: "All", label: t("marketingFilterAll") },
+              { value: "Design", label: t("marketingFilterDesign") },
+              { value: "Video", label: t("marketingFilterVideo") },
+              { value: "Photography", label: t("marketingFilterPhoto") },
+            ].map((filter) => (
               <button
-                key={filter}
+                key={filter.value}
                 type="button"
-                onClick={() => setActiveFilter(filter)}
+                onClick={() => setActiveFilter(filter.value)}
                 className={`marketing-filter rounded-full border px-4 py-2 text-xs ${
-                  activeFilter === filter
+                  activeFilter === filter.value
                     ? "marketing-filter-active border-sky-300/40 bg-sky-300/10 text-sky-200"
                     : "border-white/10 text-gray-400"
                 }`}
               >
-                {filter}
+                {filter.label}
               </button>
             ))}
           </div>
@@ -958,7 +934,7 @@ export default function DigitalMarketingPage() {
           <div className="grid gap-5 md:grid-cols-3">
             {filteredWork.map((work) => (
               <article
-                key={work.title}
+                key={t(work.titleKey)}
                 className={`marketing-gallery-card group relative min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#101827] sm:min-h-[360px] ${work.className}`}
               >
                 <div
@@ -980,19 +956,19 @@ export default function DigitalMarketingPage() {
 
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
                   <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-sky-200 backdrop-blur">
-                    {work.category}
+                    {t(work.category === "Design" ? "marketingFilterDesign" : work.category === "Video" ? "marketingFilterVideo" : "marketingFilterPhoto")}
                   </span>
 
                   <h3 className="mt-4 text-xl font-semibold sm:text-2xl">
-                    {work.title}
+                    {t(work.titleKey)}
                   </h3>
 
                   <p className="mt-2 text-sm text-gray-300">
-                    {work.subtitle}
+                    {t(work.subtitleKey)}
                   </p>
 
                   <div className="mt-5 flex items-center gap-2 text-xs font-medium text-white/80 transition group-hover:text-sky-200">
-                    Explore creative direction
+                    {t("marketingExploreCreativeDirection")}
                     <span className="transition-transform group-hover:translate-x-1">
                       →
                     </span>
@@ -1042,11 +1018,11 @@ export default function DigitalMarketingPage() {
                   </div>
 
                   <h3 className="mt-5 text-lg font-semibold transition-colors duration-300 group-hover:text-sky-200">
-                    {step.title}
+                    {t(step.titleKey)}
                   </h3>
 
                   <p className="mt-3 text-sm leading-7 text-gray-400">
-                    {step.description}
+                    {t(step.descriptionKey)}
                   </p>
                 </div>
               ))}
@@ -1088,7 +1064,7 @@ export default function DigitalMarketingPage() {
               href="/contact"
               className="marketing-cta-button group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-sky-300 px-7 py-4 text-sm font-semibold text-[#07101d]"
             >
-              <span>Discuss Your Campaign</span>
+              <span>{t("marketingDiscussCampaign")}</span>
 
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 →

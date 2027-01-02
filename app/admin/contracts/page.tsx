@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import { TranslatedText } from "@/components/i18n/translated-text";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
@@ -70,9 +71,9 @@ export default async function AdminContractsPage() {
   if (!user || user.app_metadata?.role !== "admin") {
     return (
       <main className="min-h-screen bg-[#080b10] p-6 text-white">
-        <h1 className="text-xl font-semibold">Access restricted</h1>
+        <h1 className="text-xl font-semibold"><TranslatedText k="contractAccessRestricted" /></h1>
         <p className="mt-2 text-sm text-slate-400">
-          You do not have permission to view contract records.
+          <TranslatedText k="contractNoPermission" />
         </p>
       </main>
     );
@@ -106,16 +107,16 @@ export default async function AdminContractsPage() {
               href="/admin"
               className="mb-3 inline-flex text-sm text-slate-400 transition hover:text-[#45a5ff]"
             >
-              ← Back to Dashboard
+              ← <TranslatedText k="contractBackDashboard" />
             </Link>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#45a5ff]">
-              VEXORA / Administration
+              VEXORA / <TranslatedText k="managerAdminLabel" />
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
               Contracts
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-              Review contract records and monitor their current status.
+              <TranslatedText k="contractIntro" />
             </p>
           </div>
 
@@ -123,19 +124,17 @@ export default async function AdminContractsPage() {
             href="/admin/projects"
             className="rounded-xl border border-[#45a5ff]/30 bg-[#1687ff]/10 px-4 py-3 text-sm font-medium text-[#8bc7ff] transition hover:bg-[#1687ff]/20"
           >
-            View Projects →
+            <TranslatedText k="contractViewProjects" /> →
           </Link>
         </div>
 
         {error ? (
           <div className="mb-6 rounded-2xl border border-rose-400/20 bg-rose-400/5 p-5">
             <h2 className="font-medium text-rose-300">
-              Could not load contracts
+              <TranslatedText k="contractLoadFailed" />
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Supabase did not return the contract records. Check that the
-              contracts table exists and that your current account has the
-              required read permissions.
+              <TranslatedText k="contractLoadHelp" />
             </p>
             <p className="mt-2 break-words text-xs text-slate-500">
               {error.message}
@@ -145,20 +144,20 @@ export default async function AdminContractsPage() {
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
-            { label: "Loaded Contracts", value: total.toString(), detail: "Latest 100 records at most" },
-            { label: "Active / Signed", value: active.toString(), detail: "Among the loaded records" },
-            { label: "Pending / Draft", value: pending.toString(), detail: "Among the loaded records" },
-            { label: "Loaded Contract Value", value: formatAmount(value), detail: "Based on returned records" },
+            { label: "contractLoaded", value: total.toString(), detail: "contractLatest100" },
+            { label: "contractActiveSigned", value: active.toString(), detail: "contractAmongLoaded" },
+            { label: "contractPendingDraft", value: pending.toString(), detail: "contractAmongLoaded" },
+            { label: "contractLoadedValue", value: formatAmount(value), detail: "contractBasedReturned" },
           ].map((item) => (
             <article
               key={item.label}
               className="rounded-2xl border border-white/[0.08] bg-[#0d121b] p-5"
             >
-              <p className="text-sm text-slate-400">{item.label}</p>
+              <p className="text-sm text-slate-400"><TranslatedText k={item.label} /></p>
               <p className="mt-3 break-words text-2xl font-semibold tracking-tight">
                 {item.value}
               </p>
-              <p className="mt-2 text-xs text-slate-500">{item.detail}</p>
+              <p className="mt-2 text-xs text-slate-500"><TranslatedText k={item.detail} /></p>
             </article>
           ))}
         </section>
@@ -166,9 +165,9 @@ export default async function AdminContractsPage() {
         <section className="mt-8 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d121b]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-5 sm:px-6">
             <div>
-              <h2 className="text-lg font-semibold">Contract Register</h2>
+              <h2 className="text-lg font-semibold"><TranslatedText k="contractRegister" /></h2>
               <p className="mt-1 text-sm text-slate-400">
-                Records returned by Supabase under your current permissions.
+                <TranslatedText k="contractRecordsPermission" />
               </p>
             </div>
             <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">
@@ -181,10 +180,9 @@ export default async function AdminContractsPage() {
               <div className="mx-auto flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-xl text-slate-400">
                 §
               </div>
-              <h3 className="mt-4 font-medium">No contracts found</h3>
+              <h3 className="mt-4 font-medium"><TranslatedText k="contractEmpty" /></h3>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
-                No contract records were returned. Confirm the table and
-                permissions if you expected to see data here.
+                <TranslatedText k="contractEmptyHelp" />
               </p>
             </div>
           ) : !error ? (
@@ -192,13 +190,13 @@ export default async function AdminContractsPage() {
               <table className="w-full min-w-[900px] text-left text-sm">
                 <thead className="bg-white/[0.025] text-xs uppercase tracking-wider text-slate-500">
                   <tr>
-                    <th className="px-6 py-4 font-medium">Contract</th>
-                    <th className="px-6 py-4 font-medium">Client ID</th>
-                    <th className="px-6 py-4 font-medium">Project ID</th>
-                    <th className="px-6 py-4 font-medium">Value</th>
-                    <th className="px-6 py-4 font-medium">Start Date</th>
-                    <th className="px-6 py-4 font-medium">End Date</th>
-                    <th className="px-6 py-4 font-medium">Status</th>
+                    <th className="px-6 py-4 font-medium"><TranslatedText k="contractColumnContract" /></th>
+                    <th className="px-6 py-4 font-medium"><TranslatedText k="contractColumnClient" /></th>
+                    <th className="px-6 py-4 font-medium"><TranslatedText k="contractColumnProject" /></th>
+                    <th className="px-6 py-4 font-medium"><TranslatedText k="contractColumnValue" /></th>
+                    <th className="px-6 py-4 font-medium"><TranslatedText k="contractColumnStart" /></th>
+                    <th className="px-6 py-4 font-medium"><TranslatedText k="contractColumnEnd" /></th>
+                    <th className="px-6 py-4 font-medium"><TranslatedText k="contractColumnStatus" /></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.06]">
@@ -206,12 +204,12 @@ export default async function AdminContractsPage() {
                     <tr key={contract.id} className="transition hover:bg-white/[0.025]">
                       <td className="px-6 py-4">
                         <p className="font-medium text-white">
-                          <Link href={`/admin/contracts/${encodeURIComponent(contract.id)}`} className="transition hover:text-blue-400">{contract.title || contract.name || "Untitled contract"}</Link>
+                          <Link href={`/admin/contracts/${encodeURIComponent(contract.id)}`} className="transition hover:text-blue-400">{contract.title || contract.name || <TranslatedText k="contractUntitled" />}</Link>
                         </p>
                         <p className="mt-1 text-xs text-slate-500">
                           {contract.contract_number != null
-                            ? `Contract #${contract.contract_number}`
-                            : `ID: ${contract.id}`}
+                            ? <><TranslatedText k="contractNumberPrefix" /> #{contract.contract_number}</>
+                            : <>ID: {contract.id}</>}
                         </p>
                       </td>
                       <td className="px-6 py-4 font-mono text-xs text-slate-400">
@@ -231,7 +229,7 @@ export default async function AdminContractsPage() {
                       </td>
                       <td className="px-6 py-4">
                         <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs ${statusStyle(contract.status)}`}>
-                          {(contract.status || "Unknown").replaceAll("_", " ")}
+                          <TranslatedText k={`contractStatus_${(contract.status || "unknown").toLowerCase().replaceAll(" ", "_")}`} />
                         </span>
                       </td>
                     </tr>
@@ -242,8 +240,7 @@ export default async function AdminContractsPage() {
           ) : null}
 
           <div className="border-t border-white/[0.08] px-5 py-4 text-xs leading-5 text-slate-500 sm:px-6">
-            This page is read-only. It does not create, sign, update, or delete
-            contracts, and it does not assume that missing records are valid.
+            <TranslatedText k="contractFooterReadOnly" />
           </div>
         </section>
       </div>

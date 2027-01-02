@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 const contactMethods = [
   {
@@ -214,6 +215,7 @@ function NetworkVisual() {
 }
 
 export default function ContactPage() {
+  const { t } = useLanguage();
   const [form, setForm] = useState<FormData>(initialForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
@@ -522,8 +524,7 @@ export default function ContactPage() {
               </h3>
 
               <p className="mt-4 leading-7 text-gray-400">
-                Complete the form below. Your inquiry will be sent to our team
-                and saved for follow-up.
+                {t("contactFormIntro")}
               </p>
 
               <form
@@ -533,7 +534,7 @@ export default function ContactPage() {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="contact-name" className={labelClassName}>
-                      Full name *
+                      {t("fullName")} *
                     </label>
 
                     <input
@@ -554,7 +555,7 @@ export default function ContactPage() {
 
                   <div>
                     <label htmlFor="contact-email" className={labelClassName}>
-                      Email address *
+                      {t("emailAddress")} *
                     </label>
 
                     <input
@@ -575,7 +576,7 @@ export default function ContactPage() {
 
                   <div>
                     <label htmlFor="contact-phone" className={labelClassName}>
-                      Phone number
+                      {t("phone")}
                     </label>
 
                     <input
@@ -630,19 +631,19 @@ export default function ContactPage() {
                     }
                     className={inputClassName}
                   >
-                    <option value="">Select a service (optional)</option>
+                    <option value="">{t("contactServiceOptional")}</option>
                     <option value="Software Development">
-                      Software Development
+                      {t("contactSoftware")}
                     </option>
-                    <option value="Cybersecurity">Cybersecurity</option>
+                    <option value="Cybersecurity">{t("contactCybersecurity")}</option>
                     <option value="Networks & Infrastructure">
-                      Networks &amp; Infrastructure
+                      {t("contactNetworks")}
                     </option>
-                    <option value="Data Analytics">Data Analytics</option>
+                    <option value="Data Analytics">{t("contactAnalytics")}</option>
                     <option value="Digital Marketing">
-                      Digital Marketing
+                      {t("contactMarketing")}
                     </option>
-                    <option value="Other">Other</option>
+                    <option value="Other">{t("contactOther")}</option>
                   </select>
                 </div>
 
@@ -666,7 +667,7 @@ export default function ContactPage() {
 
                 <div>
                   <label htmlFor="contact-message" className={labelClassName}>
-                    Project details *
+                    {t("projectDetails")} *
                   </label>
 
                   <textarea
@@ -709,7 +710,7 @@ export default function ContactPage() {
                   className="group relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-[#1687ff]/40 bg-[#1687ff] px-6 py-3.5 font-semibold shadow-[0_12px_35px_rgba(22,135,255,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0875e5] hover:shadow-[0_18px_45px_rgba(22,135,255,0.28)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
                   <span className="relative z-10">
-                    {isSubmitting ? "Sending inquiry..." : "Send Inquiry"}
+                    {isSubmitting ? t("sending") : t("sendInquiry")}
                   </span>
 
                   {!isSubmitting && (

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type StudentProfile = {
   full_name: string | null;
@@ -60,42 +61,42 @@ const resources = [
   {
     category: "Web Development",
     title: "Next.js Documentation",
-    description: "Learn routing, rendering, server components and modern web development.",
+    description: "Learn routing, rendering, server components and modern web development.", descriptionKey: "studentResourceDesc1",
     url: "https://nextjs.org/docs",
     icon: "⌘",
   },
   {
     category: "Programming",
     title: "MDN Web Docs",
-    description: "Practical references for HTML, CSS, JavaScript and browser APIs.",
+    description: "Practical references for HTML, CSS, JavaScript and browser APIs.", descriptionKey: "studentResourceDesc2",
     url: "https://developer.mozilla.org/",
     icon: "</>",
   },
   {
     category: "Artificial Intelligence",
     title: "Hugging Face",
-    description: "Explore AI models, datasets and machine-learning projects.",
+    description: "Explore AI models, datasets and machine-learning projects.", descriptionKey: "studentResourceDesc3",
     url: "https://huggingface.co/",
     icon: "✳",
   },
   {
     category: "Cybersecurity",
     title: "OWASP",
-    description: "Security guides, application risks and practical best practices.",
+    description: "Security guides, application risks and practical best practices.", descriptionKey: "studentResourceDesc4",
     url: "https://owasp.org/",
     icon: "◈",
   },
   {
     category: "Cloud & Development",
     title: "GitHub Explore",
-    description: "Discover repositories, open-source projects and developer tools.",
+    description: "Discover repositories, open-source projects and developer tools.", descriptionKey: "studentResourceDesc5",
     url: "https://github.com/explore",
     icon: "⌘",
   },
   {
     category: "Technology News",
     title: "Google Developers Blog",
-    description: "Read official updates about developer tools, platforms and technologies.",
+    description: "Read official updates about developer tools, platforms and technologies.", descriptionKey: "studentResourceDesc6",
     url: "https://developers.googleblog.com/",
     icon: "↗",
   },
@@ -111,38 +112,38 @@ const navigation = [
 const eventSources = [
   {
     title: "Google Cloud Events",
-    description: "Cloud, AI, data and developer events from Google Cloud.",
+    description: "Cloud, AI, data and developer events from Google Cloud.", descriptionKey: "studentEventDesc1",
     url: "https://cloud.google.com/events",
     icon: "☁",
   },
   {
     title: "Microsoft Events",
-    description: "Technology sessions, workshops and Microsoft developer events.",
+    description: "Technology sessions, workshops and Microsoft developer events.", descriptionKey: "studentEventDesc2",
     url: "https://events.microsoft.com/",
     icon: "▦",
   },
   {
     title: "AWS Events",
-    description: "Explore cloud computing events, webinars and technical sessions.",
+    description: "Explore cloud computing events, webinars and technical sessions.", descriptionKey: "studentEventDesc3",
     url: "https://aws.amazon.com/events/",
     icon: "◇",
   },
   {
     title: "GitHub Events",
-    description: "Discover developer community events and GitHub sessions.",
+    description: "Discover developer community events and GitHub sessions.", descriptionKey: "studentEventDesc4",
     url: "https://github.com/resources/events",
     icon: "⌘",
   },
 ];
 
-function formatDate(value: string) {
+function formatDate(value: string, locale: string, fallback: string) {
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) {
-    return "Recently published";
+    return fallback;
   }
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat(locale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -155,7 +156,52 @@ function safeProgress(value: number) {
 }
 
 export default function StudentDashboard() {
+  const { t, locale } = useLanguage();
   const router = useRouter();
+
+  const categoryLabel = (value: string) => {
+    const keys: Record<string, string> = {
+      All: "settingsAllFilter", "Web Development": "studentCategoryWeb",
+      Programming: "studentCategoryProgramming", "Artificial Intelligence": "studentCategoryAI",
+      Cybersecurity: "adminCourseCategoryCybersecurity", "Cloud & Development": "studentCategoryCloud",
+      "Technology News": "studentCategoryNews",
+    };
+    return keys[value] ? t(keys[value]) : value;
+  };
+  const statusLabel = (value: string) => {
+    const key = value.toLowerCase().replaceAll("_", " ").replaceAll("-", " ");
+    const keys: Record<string, string> = {
+      approved: "studentStatusApproved", pending: "studentStatusPending",
+      rejected: "studentStatusRejected", active: "studentStatusActive",
+      cancelled: "studentStatusCancelled", canceled: "studentStatusCancelled",
+      accepted: "studentStatusAccepted", "in progress": "studentStatusInProgress",
+      todo: "studentStatusTodo", completed: "studentCompleted",
+      review: "studentStatusReview", blocked: "studentStatusBlocked",
+    };
+    return keys[key] ? t(keys[key]) : value.replaceAll("_", " ");
+  };
+  const priorityLabel = (value: string) => {
+    const key = value.toLowerCase();
+    const keys: Record<string, string> = { high: "studentPriorityHigh", urgent: "studentPriorityHigh", critical: "studentPriorityHigh", medium: "studentPriorityMedium", normal: "studentPriorityMedium", low: "studentPriorityLow" };
+    return keys[key] ? t(keys[key]) : value;
+  };
+  const levelLabel = (value: string) => {
+    const key = value.toLowerCase();
+    const keys: Record<string, string> = {
+      beginner: "adminCourseDifficulty_beginner",
+      intermediate: "adminCourseDifficulty_intermediate",
+      advanced: "adminCourseDifficulty_advanced",
+    };
+    return keys[key] ? t(keys[key]) : value;
+  };
+  const modeLabel = (value: string) => {
+    const key = value.toLowerCase().replaceAll("_", " ");
+    if (key === "in person" || key === "inperson") return t("academyFormatPerson");
+    if (key === "hybrid") return t("academyFormatHybrid");
+    if (key === "online") return t("academyFormatOnline");
+    return value;
+  };
+
 
   const [profile, setProfile] = useState<StudentProfile | null>(null);
   const [email, setEmail] = useState("");
@@ -429,7 +475,7 @@ export default function StudentDashboard() {
       const { error: signOutError } = await supabase.auth.signOut();
 
       if (signOutError) {
-        setError("Couldn't sign out. Please try again.");
+        setError(t("studentSignoutError"));
         return;
       }
 
@@ -437,7 +483,7 @@ export default function StudentDashboard() {
       router.refresh();
     } catch (caughtError) {
       console.error("Sign out failed:", caughtError);
-      setError("Couldn't sign out. Please try again.");
+      setError(t("studentSignoutError"));
     } finally {
       setSigningOut(false);
     }
@@ -459,7 +505,7 @@ export default function StudentDashboard() {
         category === "All" || resource.category === category;
 
       const text =
-        `${resource.title} ${resource.description} ${resource.category}`.toLowerCase();
+        `${resource.title} ${resource.description} ${categoryLabel(resource.category)}`.toLowerCase();
 
       return matchesCategory && text.includes(term);
     });
@@ -485,9 +531,9 @@ export default function StudentDashboard() {
 
   if (loading) {
     return (
-      <main className="student-loading">
+      <main dir={locale === "ar" ? "rtl" : "ltr"} className="student-loading">
         <div className="student-spinner" />
-        <p>Preparing your learning space...</p>
+        <p>{t("studentLoading")}</p>
 
         <style jsx>{`
           .student-loading {
@@ -519,19 +565,19 @@ export default function StudentDashboard() {
   }
 
   return (
-    <main className="student-app">
+    <main dir={locale === "ar" ? "rtl" : "ltr"} className="student-app">
       <aside className="student-sidebar">
         <Link href="/" className="brand">
           <Image src="/vexora-logo.png" alt="VEXORA" width={132} height={48} priority className="brand-logo" />
           <span>
             VEXORA
-            <small>STUDENT SPACE</small>
+            <small>{t("studentSpace")}</small>
           </span>
         </Link>
 
-        <p className="nav-heading">WORKSPACE</p>
+        <p className="nav-heading">{t("studentWorkspace")}</p>
 
-        <nav className="student-nav" aria-label="Student navigation">
+        <nav className="student-nav" aria-label={t("studentAuthenticatedNav")}>
           {navigation.map((item) => (
             <Link
               key={item.href}
@@ -542,7 +588,7 @@ export default function StudentDashboard() {
               <span className="nav-icon" aria-hidden="true">
                 {item.icon}
               </span>
-              <span>{item.label}</span>
+              <span>{item.label === "Overview" ? t("overview") : item.label === "Academy" ? t("academy") : item.label === "Profile & Security" ? t("profileSecurity") : t("studentMainWebsite")}</span>
               <span className="nav-arrow" aria-hidden="true">
                 ↗
               </span>
@@ -553,7 +599,7 @@ export default function StudentDashboard() {
         <div className="sidebar-bottom">
           <div className="secure-label">
             <span className="online-dot" />
-            Authenticated session
+            {t("studentAuthenticated")}
           </div>
 
           <button
@@ -563,7 +609,7 @@ export default function StudentDashboard() {
             disabled={signingOut}
           >
             <span aria-hidden="true">⇥</span>
-            {signingOut ? "Signing out..." : "Sign out"}
+            {signingOut ? t("studentSigningOut") : t("studentSignOut")}
           </button>
         </div>
       </aside>
@@ -571,8 +617,8 @@ export default function StudentDashboard() {
       <section className="student-main">
         <header className="topbar">
           <div>
-            <p className="eyebrow">VEXORA ACADEMY / STUDENT PORTAL</p>
-            <h1>My learning space</h1>
+            <p className="eyebrow">{t("studentPortal")}</p>
+            <h1>{t("studentMySpace")}</h1>
           </div>
 
           <div className="topbar-actions">
@@ -586,7 +632,7 @@ export default function StudentDashboard() {
               disabled={loading || newsLoading}
             >
               <span aria-hidden="true">↻</span>
-              <span>Refresh</span>
+              <span>{t("studentRefresh")}</span>
             </button>
           </div>
         </header>
@@ -602,18 +648,17 @@ export default function StudentDashboard() {
 
         <section className="welcome-panel">
           <div className="welcome-content">
-            <span className="welcome-tag">YOUR NEXT CHAPTER STARTS HERE</span>
+            <span className="welcome-tag">{t("studentWelcomeTag")}</span>
             <h2>
               Learn. Build.
               <br />
-              <span>Move forward.</span>
+              
             </h2>
             <p>
-              Access your courses, track your progress, explore new
-              technologies and keep building your technical skills.
+              {t("studentWelcomeDesc")}
             </p>
             <Link href="/academy" className="primary-button">
-              Explore the Academy <span aria-hidden="true">→</span>
+              {t("exploreAcademy")} <span aria-hidden="true">→</span>
             </Link>
           </div>
 
@@ -638,64 +683,64 @@ export default function StudentDashboard() {
           </div>
 
           <div className="profile-details">
-            <span className="muted-label">SIGNED IN AS</span>
-            <strong>{profile?.full_name || "Student"}</strong>
+            <span className="muted-label">{t("studentSignedIn")}</span>
+            <strong>{profile?.full_name || t("studentFallback")}</strong>
             <span>{email}</span>
           </div>
 
           <div className="session-status">
             <span className="online-dot" />
-            Session active
+            {t("studentSessionActive")}
           </div>
         </section>
 
-        <section className="stats-grid" aria-label="Learning statistics">
+        <section className="stats-grid" aria-label={t("studentLearningStats")}>
           <article className="stat-card">
             <span className="stat-icon blue">▤</span>
-            <span className="stat-label">Registered courses</span>
+            <span className="stat-label">{t("studentRegisteredCourses")}</span>
             <strong>{enrollments.length}</strong>
-            <small>Your total registrations</small>
+            <small>{t("studentTotalRegistrations")}</small>
           </article>
           <article className="stat-card">
             <span className="stat-icon cyan">◷</span>
-            <span className="stat-label">Active courses</span>
+            <span className="stat-label">{t("studentActiveCourses")}</span>
             <strong>{activeCourses}</strong>
-            <small>Currently in progress</small>
+            <small>{t("studentInProgress")}</small>
           </article>
           <article className="stat-card">
             <span className="stat-icon purple">✓</span>
-            <span className="stat-label">Completed courses</span>
+            <span className="stat-label">{t("studentCompletedCourses")}</span>
             <strong>{completedCourses}</strong>
-            <small>Successfully completed</small>
+            <small>{t("studentSuccessfullyCompleted")}</small>
           </article>
           <article className="stat-card">
             <span className="stat-icon gold">↗</span>
-            <span className="stat-label">Average progress</span>
+            <span className="stat-label">{t("studentAverageProgress")}</span>
             <strong>{averageProgress}%</strong>
-            <small>Across your courses</small>
+            <small>{t("studentAcrossCourses")}</small>
           </article>
         </section>
 
         <section className="section-block">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">YOUR WORKSPACE</p>
-              <h2>My Projects</h2>
-              <p className="section-description">Projects associated with your client account, including completed work.</p>
+              <p className="eyebrow">{t("workspace")}</p>
+              <h2>{t("myProjects")}</h2>
+              <p className="section-description">{t("studentProjectsDesc")}</p>
             </div>
-            <span className="resource-count">{studentProjects.length} projects</span>
+            <span className="resource-count">{studentProjects.length} {t("studentProjectsCount")}</span>
           </div>
-          {workspaceError && <div className="error-banner" role="alert"><span>{workspaceError}</span><button type="button" onClick={() => void loadStudent()}>Try again</button></div>}
+          {workspaceError && <div className="error-banner" role="alert"><span>{workspaceError}</span><button type="button" onClick={() => void loadStudent()}>{t("studentTryAgain")}</button></div>}
           {studentProjects.length === 0 ? (
-            <div className="empty-state"><span aria-hidden="true">✧</span><strong>No projects linked yet</strong><p>Projects explicitly linked to your student account will appear here as the VEXORA team updates them.</p><Link href="/contact" className="primary-button">Contact VEXORA ↗</Link></div>
+            <div className="empty-state"><span aria-hidden="true">✧</span><strong>{t("studentNoProjects")}</strong><p>{t("studentNoProjectsDesc")}</p><Link href="/contact" className="primary-button">{t("studentContactVexora")} ↗</Link></div>
           ) : (
             <div className="resource-grid">
               {studentProjects.map((project) => (
                 <article key={project.id} className="resource-card group relative overflow-hidden">
                   <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-cyan-400/10 blur-2xl transition group-hover:bg-cyan-400/20" />
-                  <div className="resource-top"><span className="resource-icon" aria-hidden="true">✦</span><span className={`status-pill ${project.status === "completed" ? "status-active" : "status-pending"}`}>{project.status.replaceAll("_", " ")}</span></div>
-                  <h3>{project.title}</h3><p>{project.description || "Project delivered by the VEXORA team."}</p>
-                  <div className="course-meta"><span>{Math.max(0, Math.min(100, Number(project.progress_percent) || 0))}% progress</span>{project.deadline && <span>Due {formatDate(project.deadline)}</span>}</div>
+                  <div className="resource-top"><span className="resource-icon" aria-hidden="true">✦</span><span className={`status-pill ${project.status === "completed" ? "status-active" : "status-pending"}`}>{statusLabel(project.status)}</span></div>
+                  <h3>{project.title}</h3><p>{project.description || t("studentProjectDelivered")}</p>
+                  <div className="course-meta"><span>{Math.max(0, Math.min(100, Number(project.progress_percent) || 0))}% {t("studentProgressLabel")}</span>{project.deadline && <span>{t("studentDue")} {formatDate(project.deadline, locale, t("studentDateUnavailable"))}</span>}</div>
                   <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all" style={{ width: `${Math.max(0, Math.min(100, Number(project.progress_percent) || 0))}%` }} /></div>
                 </article>
               ))}
@@ -704,19 +749,19 @@ export default function StudentDashboard() {
         </section>
 
         <section className="section-block">
-          <div className="section-heading"><div><p className="eyebrow">PROJECT COMMUNICATION</p><h2>My Project Requests</h2><p className="section-description">Track requests submitted for projects and the latest administrator response.</p></div><span className="resource-count">{projectRequests.length} requests</span></div>
-          {projectRequests.length === 0 ? <div className="empty-state"><span aria-hidden="true">⌁</span><strong>No project requests yet</strong><p>When you request a project from the VEXORA portfolio, its status will appear here.</p><Link href="/projects" className="primary-button">Explore projects ↗</Link></div> : (
+          <div className="section-heading"><div><p className="eyebrow">{t("studentProjectCommunication")}</p><h2>{t("studentProjectRequests")}</h2><p className="section-description">{t("studentTrackRequests")}</p></div><span className="resource-count">{projectRequests.length} {t("studentRequestsCount")}</span></div>
+          {projectRequests.length === 0 ? <div className="empty-state"><span aria-hidden="true">⌁</span><strong>{t("studentNoProjectRequests")}</strong><p>{t("studentNoProjectRequestsDesc")}</p><Link href="/projects" className="primary-button">{t("studentExploreProjectsAction")} ↗</Link></div> : (
             <div className="resource-grid">
-              {projectRequests.map((request) => <article key={request.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">⌁</span><span className={`status-pill ${request.status === "approved" || request.status === "completed" ? "status-active" : request.status === "rejected" ? "status-cancelled" : "status-pending"}`}>{request.status.replaceAll("_", " ")}</span></div><h3>{request.project_title}</h3><p>{request.message || "Project request submitted to VEXORA."}</p><div className="course-meta"><span>Submitted {formatDate(request.created_at)}</span><span>Updated {formatDate(request.updated_at)}</span></div></article>)}
+              {projectRequests.map((request) => <article key={request.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">⌁</span><span className={`status-pill ${request.status === "approved" || request.status === "completed" ? "status-active" : request.status === "rejected" ? "status-cancelled" : "status-pending"}`}>{statusLabel(request.status)}</span></div><h3>{request.project_title}</h3><p>{request.message || t("studentProjectSubmitted")}</p><div className="course-meta"><span>{t("studentSubmitted")} {formatDate(request.created_at, locale, t("studentDateUnavailable"))}</span><span>{t("studentUpdated")} {formatDate(request.updated_at, locale, t("studentDateUnavailable"))}</span></div></article>)}
             </div>
           )}
         </section>
 
         <section className="section-block">
-          <div className="section-heading"><div><p className="eyebrow">ASSIGNED BY VEXORA</p><h2>My Tasks</h2><p className="section-description">Tasks assigned to your account by the administration team. Update your progress as you work.</p></div><span className="resource-count">{studentTasks.length} tasks</span></div>
-          {studentTasks.length === 0 ? <div className="empty-state"><span aria-hidden="true">◈</span><strong>No assigned tasks</strong><p>Tasks assigned to your signed-in account will show up here automatically.</p></div> : (
+          <div className="section-heading"><div><p className="eyebrow">{t("studentAssignedByVexora")}</p><h2>{t("studentMyTasks")}</h2><p className="section-description">{t("studentTaskDesc")}</p></div><span className="resource-count">{studentTasks.length} {t("studentTasksCount")}</span></div>
+          {studentTasks.length === 0 ? <div className="empty-state"><span aria-hidden="true">◈</span><strong>{t("studentNoTasks")}</strong><p>{t("studentNoTasksDesc")}</p></div> : (
             <div className="resource-grid">
-              {studentTasks.map((task) => <article key={task.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">◈</span><span className={`status-pill ${task.status === "completed" ? "status-active" : task.status === "blocked" ? "status-cancelled" : "status-pending"}`}>{task.status.replaceAll("_", " ")}</span></div><h3>{task.title}</h3><p>{task.description || task.project_title}</p><div className="course-meta"><span>{task.project_title}</span><span>{task.priority} priority</span>{task.due_date && <span>Due {formatDate(task.due_date)}</span>}</div><label className="mt-4 block text-xs font-semibold uppercase tracking-wider text-slate-500">Update task status<select value={task.status} disabled={taskBusyId === task.id} onChange={(event) => void updateStudentTask(task, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080d16] px-3 py-2.5 text-sm normal-case text-white outline-none focus:border-cyan-300/50 disabled:opacity-50"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="review">Ready for review</option><option value="completed">Completed</option><option value="blocked">Blocked</option></select></label></article>)}
+              {studentTasks.map((task) => <article key={task.id} className="resource-card"><div className="resource-top"><span className="resource-icon" aria-hidden="true">◈</span><span className={`status-pill ${task.status === "completed" ? "status-active" : task.status === "blocked" ? "status-cancelled" : "status-pending"}`}>{statusLabel(task.status)}</span></div><h3>{task.title}</h3><p>{task.description || task.project_title}</p><div className="course-meta"><span>{task.project_title}</span><span>{priorityLabel(task.priority)} {t("studentPriority")}</span>{task.due_date && <span>{t("studentDue")} {formatDate(task.due_date, locale, t("studentDateUnavailable"))}</span>}</div><label className="mt-4 block text-xs font-semibold uppercase tracking-wider text-slate-500">{t("studentUpdateTaskStatus")}<select value={task.status} disabled={taskBusyId === task.id} onChange={(event) => void updateStudentTask(task, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080d16] px-3 py-2.5 text-sm normal-case text-white outline-none focus:border-cyan-300/50 disabled:opacity-50"><option value="todo">{t("studentTodo")}</option><option value="in_progress">{t("studentInProgressStatus")}</option><option value="review">{t("studentReadyReview")}</option><option value="completed">{t("studentCompleted")}</option><option value="blocked">{t("studentBlocked")}</option></select></label></article>)}
             </div>
           )}
         </section>
@@ -724,19 +769,19 @@ export default function StudentDashboard() {
         <section className="section-block">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">YOUR LEARNING JOURNEY</p>
-              <h2>My Courses</h2>
+              <p className="eyebrow">{t("studentLearningJourney")}</p>
+              <h2>{t("studentMyCourses")}</h2>
               <p className="section-description">
-                Track your registrations and learning progress.
+                {t("studentTrackCourses")}
               </p>
             </div>
-            <span className="resource-count">{enrollments.length} courses</span>
+            <span className="resource-count">{enrollments.length} {t("studentCoursesCount")}</span>
           </div>
 
           {coursesLoading ? (
             <div className="empty-state">
               <div className="mini-spinner" />
-              <p>Loading your courses...</p>
+              <p>{t("studentLoadingCourses")}</p>
             </div>
           ) : coursesError ? (
             <div className="error-banner" role="alert">
@@ -748,8 +793,8 @@ export default function StudentDashboard() {
           ) : enrollments.length === 0 ? (
             <div className="empty-state">
               <span aria-hidden="true">▤</span>
-              <strong>No enrolled courses yet</strong>
-              <p>Your registered courses will appear here.</p>
+              <strong>{t("studentNoEnrolledCourses")}</strong>
+              <p>{t("studentRegisteredCoursesAppear")}</p>
               <Link href="/academy" className="primary-button">
                 Explore the Academy ↗
               </Link>
@@ -771,7 +816,7 @@ export default function StudentDashboard() {
                       <span
                         className={`status-pill status-${enrollment.status}`}
                       >
-                        {enrollment.status.replace("_", " ")}
+                        {statusLabel(enrollment.status)}
                       </span>
                     </div>
 
@@ -786,14 +831,13 @@ export default function StudentDashboard() {
 
                     {enrollment.course && (
                       <div className="course-meta">
-                        <span>Level: {enrollment.course.difficulty}</span>
+                        <span>{t("studentCourseLevel")}: {levelLabel(enrollment.course.difficulty)}</span>
                         <span>
-                          Mode:{" "}
-                          {enrollment.course.course_type.replace("_", " ")}
+                          {t("studentCourseMode")}: {modeLabel(enrollment.course.course_type)}
                         </span>
                         {enrollment.course.estimated_hours !== null && (
                           <span>
-                            {enrollment.course.estimated_hours} learning hours
+                            {enrollment.course.estimated_hours} {t("studentLearningHours")}
                           </span>
                         )}
                       </div>
@@ -802,7 +846,7 @@ export default function StudentDashboard() {
                     <div
                       className="progress-track"
                       role="progressbar"
-                      aria-label={`Progress in ${enrollment.course?.title ?? "course"}`}
+                      aria-label={`${t("studentCourseProgress")} ${enrollment.course?.title ?? t("studentMyCourses")}`}
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-valuenow={progress}
@@ -814,12 +858,12 @@ export default function StudentDashboard() {
                     </div>
 
                     <div className="progress-label">
-                      <span>Course progress</span>
+                      <span>{t("studentCourseProgress")}</span>
                       <strong>{progress}%</strong>
                     </div>
 
                     <span className="course-enrolled-date">
-                      Enrolled {formatDate(enrollment.enrolled_at)}
+                      {t("studentEnrolled")} {formatDate(enrollment.enrolled_at, locale, t("studentDateUnavailable"))}
                     </span>
                   </article>
                 );
@@ -832,25 +876,25 @@ export default function StudentDashboard() {
         <section className="section-block">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">OFFLINE LEARNING</p>
-              <h2>Course registrations</h2>
+              <p className="eyebrow">{t("studentOfflineLearning")}</p>
+              <h2>{t("studentCourseRegistrations")}</h2>
               <p className="section-description">
                 Registration requests made with {email || "your account email"}.
               </p>
             </div>
-            <span className="resource-count">{courseRegistrations.length} requests</span>
+            <span className="resource-count">{courseRegistrations.length} {t("studentRequestsCount")}</span>
           </div>
           {registrationError ? (
             <div className="error-banner" role="alert">
               <span>{registrationError}</span>
-              <button type="button" onClick={() => void loadStudent()}>Try again</button>
+              <button type="button" onClick={() => void loadStudent()}>{t("studentTryAgain")}</button>
             </div>
           ) : courseRegistrations.length === 0 ? (
             <div className="empty-state">
               <span aria-hidden="true">◇</span>
-              <strong>No course requests found</strong>
-              <p>Offline course applications submitted with this email will appear here.</p>
-              <Link href="/academy" className="primary-button">Browse offline courses ↗</Link>
+              <strong>{t("studentNoCourseRequests")}</strong>
+              <p>{t("studentOfflineApplications")}</p>
+              <Link href="/academy" className="primary-button">{t("studentBrowseOffline")} ↗</Link>
             </div>
           ) : (
             <div className="resource-grid">
@@ -859,14 +903,14 @@ export default function StudentDashboard() {
                   <div className="resource-top">
                     <span className="resource-icon" aria-hidden="true">◇</span>
                     <span className={`status-pill status-${registration.status === "accepted" ? "active" : registration.status === "rejected" ? "cancelled" : "pending"}`}>
-                      {registration.status.replace("_", " ")}
+                      {statusLabel(registration.status)}
                     </span>
                   </div>
                   <h3>{registration.track}</h3>
-                  <p>Offline classroom course registration received by VEXORA Academy.</p>
+                  <p>{t("studentOfflineReceived")}</p>
                   <div className="course-meta">
                     <span>{registration.email}</span>
-                    <span>Submitted {formatDate(registration.created_at)}</span>
+                    <span>{t("studentSubmitted")} {formatDate(registration.created_at, locale, t("studentDateUnavailable"))}</span>
                   </div>
                 </article>
               ))}
@@ -877,10 +921,10 @@ export default function StudentDashboard() {
         <section className="section-block">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">KEEP EXPLORING</p>
-              <h2>Learning shortcuts</h2>
+              <p className="eyebrow">{t("studentKeepExploring")}</p>
+              <h2>{t("studentLearningShortcuts")}</h2>
               <p className="section-description">
-                Jump directly to the areas you need.
+                {t("studentShortcutsDesc")}
               </p>
             </div>
           </div>
@@ -888,9 +932,9 @@ export default function StudentDashboard() {
           <div className="shortcut-grid">
             <Link href="/academy" className="shortcut-card">
               <span className="shortcut-icon blue">▤</span>
-              <strong>Academy programs</strong>
-              <span>Explore learning programs and workshops.</span>
-              <span className="card-action">Browse programs ↗</span>
+              <strong>{t("studentAcademyPrograms")}</strong>
+              <span>{t("studentExploreLearning")}</span>
+              <span className="card-action">{t("studentBrowsePrograms")} ↗</span>
             </Link>
 
             <a
@@ -900,11 +944,11 @@ export default function StudentDashboard() {
               className="shortcut-card"
             >
               <span className="shortcut-icon purple">&lt;/&gt;</span>
-              <strong>Developer library</strong>
+              <strong>{t("studentDeveloperLibrary")}</strong>
               <span>
-                Study web technologies with practical references.
+                {t("studentStudyWeb")}
               </span>
-              <span className="card-action">Open library ↗</span>
+              <span className="card-action">{t("studentOpenLibrary")} ↗</span>
             </a>
 
             <a
@@ -914,11 +958,11 @@ export default function StudentDashboard() {
               className="shortcut-card"
             >
               <span className="shortcut-icon cyan">⌘</span>
-              <strong>Build with GitHub</strong>
+              <strong>{t("studentBuildGithub")}</strong>
               <span>
-                Discover real projects and open-source code.
+                {t("studentDiscoverProjects")}
               </span>
-              <span className="card-action">Explore projects ↗</span>
+              <span className="card-action">{t("studentExploreProjectsAction")} ↗</span>
             </a>
           </div>
         </section>
@@ -926,15 +970,14 @@ export default function StudentDashboard() {
         <section className="section-block">
           <div className="section-heading resources-heading">
             <div>
-              <p className="eyebrow">TECHNOLOGY RADAR</p>
-              <h2>Explore the tech world</h2>
+              <p className="eyebrow">{t("studentTechnologyRadar")}</p>
+              <h2>{t("studentExploreTechWorld")}</h2>
               <p className="section-description">
-                Official documentation, developer platforms and technology
-                updates.
+                {t("studentTechResourcesDesc")}
               </p>
             </div>
             <span className="resource-count">
-              {filteredResources.length} resources
+              {filteredResources.length} {t("studentResourcesCount")}
             </span>
           </div>
 
@@ -945,13 +988,13 @@ export default function StudentDashboard() {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search technologies..."
-                aria-label="Search technology resources"
+                placeholder={t("studentSearchTechnologies")}
+                aria-label={t("studentSearchResources")}
               />
             </label>
 
             <label className="category-select-label">
-              <span className="sr-only">Filter resources</span>
+              <span className="sr-only">{t("studentFilterResources")}</span>
               <select
                 value={category}
                 onChange={(event) => setCategory(event.target.value)}
@@ -974,18 +1017,18 @@ export default function StudentDashboard() {
                       {resource.icon}
                     </span>
                     <span className="resource-category">
-                      {resource.category}
+                      {categoryLabel(resource.category)}
                     </span>
                   </div>
                   <h3>{resource.title}</h3>
-                  <p>{resource.description}</p>
+                  <p>{t(resource.descriptionKey)}</p>
                   <a
                     href={resource.url}
                     target="_blank"
                     rel="noreferrer"
                     className="resource-link"
                   >
-                    Visit resource <span aria-hidden="true">↗</span>
+                    {t("studentVisitResource")} <span aria-hidden="true">↗</span>
                   </a>
                 </article>
               ))}
@@ -993,9 +1036,9 @@ export default function StudentDashboard() {
           ) : (
             <div className="empty-state">
               <span aria-hidden="true">⌕</span>
-              <strong>No resources found</strong>
+              <strong>{t("studentNoResources")}</strong>
               <p>
-                Try another search term or choose a different category.
+                {t("studentSearchAgain")}
               </p>
               <button
                 type="button"
@@ -1013,10 +1056,10 @@ export default function StudentDashboard() {
         <section className="section-block">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">LIVE DEVELOPMENT FEED</p>
-              <h2>Latest technology updates</h2>
+              <p className="eyebrow">{t("studentLiveFeed")}</p>
+              <h2>{t("studentLatestUpdates")}</h2>
               <p className="section-description">
-                Recent articles loaded from the technology feed.
+                {t("studentRecentArticles")}
               </p>
             </div>
             <button
@@ -1025,14 +1068,14 @@ export default function StudentDashboard() {
               onClick={() => void loadTechnologyNews()}
               disabled={newsLoading}
             >
-              {newsLoading ? "Loading..." : "↻ Refresh news"}
+              {newsLoading ? t("studentLoading") : `↻ ${t("studentRefreshNews")}`}
             </button>
           </div>
 
           {newsLoading ? (
             <div className="empty-state">
               <div className="mini-spinner" />
-              <p>Loading technology updates...</p>
+              <p>{t("studentLoadingUpdates")}</p>
             </div>
           ) : newsError ? (
             <div className="error-banner" role="alert">
@@ -1043,8 +1086,8 @@ export default function StudentDashboard() {
             </div>
           ) : articles.length === 0 ? (
             <div className="empty-state">
-              <strong>No updates available right now</strong>
-              <p>Please refresh in a little while.</p>
+              <strong>{t("studentNoUpdates")}</strong>
+              <p>{t("studentRefreshSoon")}</p>
             </div>
           ) : (
             <div className="resource-grid">
@@ -1055,7 +1098,7 @@ export default function StudentDashboard() {
                       ↗
                     </span>
                     <span className="resource-category">
-                      {article.tags[0] || "Technology"}
+                      {article.tags[0] || t("studentTechnologyFallback")}
                     </span>
                   </div>
                   <h3>{article.title}</h3>
@@ -1064,8 +1107,8 @@ export default function StudentDashboard() {
                       "Read the full article for more details."}
                   </p>
                   <div className="news-meta">
-                    <span>{formatDate(article.publishedAt)}</span>
-                    <span>{article.readingTime} min read</span>
+                    <span>{formatDate(article.publishedAt, locale, t("studentRecentlyPublished"))}</span>
+                    <span>{article.readingTime} {t("studentMinRead")}</span>
                   </div>
                   <a
                     href={article.url}
@@ -1073,7 +1116,7 @@ export default function StudentDashboard() {
                     rel="noreferrer"
                     className="resource-link"
                   >
-                    Read article <span aria-hidden="true">↗</span>
+                    {t("studentReadArticle")} <span aria-hidden="true">↗</span>
                   </a>
                 </article>
               ))}
@@ -1084,11 +1127,10 @@ export default function StudentDashboard() {
         <section className="section-block">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">LEARN IN THE COMMUNITY</p>
-              <h2>Technology events</h2>
+              <p className="eyebrow">{t("studentLearnCommunity")}</p>
+              <h2>{t("studentTechEvents")}</h2>
               <p className="section-description">
-                Open official event calendars to discover current sessions,
-                conferences and workshops.
+                {t("studentEventsDesc")}
               </p>
             </div>
           </div>
@@ -1106,8 +1148,8 @@ export default function StudentDashboard() {
                   {event.icon}
                 </span>
                 <strong>{event.title}</strong>
-                <span>{event.description}</span>
-                <span className="card-action">Explore events ↗</span>
+                <span>{t(event.descriptionKey)}</span>
+                <span className="card-action">{t("studentExploreEvents")} ↗</span>
               </a>
             ))}
           </div>
@@ -1115,7 +1157,7 @@ export default function StudentDashboard() {
 
         <footer className="student-footer">
           <span>© {new Date().getFullYear()} VEXORA Technology</span>
-          <Link href="/contact">Contact the team ↗</Link>
+          <Link href="/contact">{t("studentContactTeam")} ↗</Link>
         </footer>
       </section>
 

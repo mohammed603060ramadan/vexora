@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type HomepageProject = {
   id: string;
@@ -368,6 +369,7 @@ function SocialIcon({ name }: { name: string }) {
 }
 
 export default function Home() {
+  const { t, dir, locale } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [publishedEvents, setPublishedEvents] = useState<HomepageEvent[]>([]);
@@ -473,7 +475,7 @@ export default function Home() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <main id="top" className="vexora-site">
+    <main id="top" dir={dir} className="vexora-site">
       {/* =========================================================
           VEXORA ADVANCED TECHNOLOGY BACKGROUND
           ========================================================= */}
@@ -604,8 +606,8 @@ export default function Home() {
           <Link
             href="/admin-login"
             className="brand"
-            aria-label="VEXORA administrator login"
-            title="Administrator login"
+            aria-label={t("homeAdminLogin")}
+            title={t("homeAdminLogin")}
             onClick={closeMenu}
           >
             <Image
@@ -623,7 +625,7 @@ export default function Home() {
             type="button"
             className={`menu-toggle ${menuOpen ? "menu-toggle-open" : ""}`}
             aria-label={
-              menuOpen ? "Close navigation menu" : "Open navigation menu"
+              menuOpen ? t("closeMenu") : t("openMenu")
             }
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
@@ -637,32 +639,32 @@ export default function Home() {
           <nav
             id="primary-navigation"
             className={`main-nav ${menuOpen ? "main-nav-open" : ""}`}
-            aria-label="Main navigation"
+            aria-label={t("mainNavigation")}
           >
             <Link href="/services" onClick={closeMenu}>
-              Services
+              {t("navServices")}
             </Link>
 
             <Link href="/about" onClick={closeMenu}>
-              About
+              {t("navAbout")}
             </Link>
 
-            <Link href="/academy" onClick={closeMenu}>Academy</Link>
+            <Link href="/academy" onClick={closeMenu}>{t("navAcademy")}</Link>
 
             <Link href="/projects" onClick={closeMenu}>
-              Projects
+              {t("navProjects")}
             </Link>
 
             <Link href="/events" onClick={closeMenu}>
-              Events
+              {t("navEvents")}
             </Link>
 
             <Link href="/consultation" onClick={closeMenu}>
-              Free consultation
+              {t("navConsultation")}
             </Link>
 
             <Link href="/contact" onClick={closeMenu}>
-              Contact
+              {t("navContact")}
             </Link>
 
             <Link
@@ -670,7 +672,7 @@ export default function Home() {
               className="nav-login"
               onClick={closeMenu}
             >
-              {isAuthenticated ? "My account" : "Client login"}
+              {isAuthenticated ? t("homeMyAccount") : t("homeClientLogin")}
             </Link>
 
             <Link
@@ -678,7 +680,7 @@ export default function Home() {
               className="button button-small"
               onClick={closeMenu}
             >
-              Let&apos;s Talk <span aria-hidden="true">↗</span>
+              {t("homeTalk")} <span aria-hidden="true">↗</span>
             </Link>
           </nav>
         </div>
@@ -691,35 +693,31 @@ export default function Home() {
           <div className="hero-copy">
             <div className="eyebrow reveal">
               <span className="status-dot" />
-              TECHNOLOGY · STRATEGY · GROWTH
+              {t("homeHeroEyebrow")}
             </div>
 
             <h1 className="hero-title reveal">
-              Make your next
-              <br />
-              move <span className="gradient-text">intelligent.</span>
+              {t("homeHeroTitle")}
             </h1>
 
             <p className="hero-description reveal">
-              VEXORA brings software engineering, cybersecurity, networks,
-              data analytics, and digital marketing together to help
-              businesses build with clarity and move forward with confidence.
+              {t("homeHeroIntro")}
             </p>
 
             <div className="hero-actions reveal">
               <Link href="/services" className="button">
-                Explore our services <span aria-hidden="true">↗</span>
+                {t("homeExploreServices")} <span aria-hidden="true">↗</span>
               </Link>
 
               <Link href="/contact" className="button button-outline">
-                Start a conversation
+                {t("aboutStartConversation")}
               </Link>
             </div>
 
             <div className="hero-proof reveal">
               <span className="proof-line" />
               <span>
-                One technology partner. Multiple ways to move forward.
+                {t("homeHeroProof")}
               </span>
             </div>
           </div>
@@ -792,7 +790,7 @@ export default function Home() {
       <section id="services" className="section page-width">
         <div className="section-heading reveal">
           <div>
-            <p className="section-kicker">WHAT WE DO / 01</p>
+            <p className="section-kicker">{t("homeWhatWeDo")}</p>
 
             <h2>
               Technology built around{" "}
@@ -801,7 +799,7 @@ export default function Home() {
           </div>
 
           <p className="section-intro">
-            From your first idea to your next stage of growth, explore
+            {t("homeServicesIntro")}
             services designed to solve real problems and create practical
             value.
           </p>
@@ -825,18 +823,18 @@ export default function Home() {
 
               <ServiceVisual type={service.number} />
 
-              <h3>{service.title}</h3>
+              <h3>{t(`aboutCapTitle${service.number}`)}</h3>
 
-              <p>{service.description}</p>
+              <p>{t(`aboutCapDesc${service.number}`)}</p>
 
               <div className="tag-list">
-                {service.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
+                {service.tags.map((tag, tagIndex) => (
+                  <span key={tag}>{t(`aboutCapTag${service.number}${["a", "b", "c"][tagIndex]}`)}</span>
                 ))}
               </div>
 
               <div className="card-link">
-                Explore service <span aria-hidden="true">↗</span>
+                {t("homeExploreService")} <span aria-hidden="true">↗</span>
               </div>
             </Link>
           ))}
@@ -844,7 +842,7 @@ export default function Home() {
 
         <div className="section-bottom-link reveal">
           <Link href="/services" className="text-link">
-            View all services <span aria-hidden="true">→</span>
+            {t("homeAllServices")} <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
@@ -855,11 +853,11 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-cyan-400/[0.07] blur-[110px]" />
         <div className="page-width relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-3xl">
-            <p className="section-kicker">VEXORA ADVISORY / COMPLIMENTARY SESSION</p>
-            <h2 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-5xl">A clearer next step starts with <span className="gradient-text">a free consultation.</span></h2>
-            <p className="mt-5 max-w-2xl text-sm leading-8 text-slate-300 sm:text-base">Tell us about your business challenge, technology needs, or growth plans. Our team will help you identify priorities and practical next steps.</p>
+            <p className="section-kicker">{t("homeConsultKicker")}</p>
+            <h2 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-5xl">{t("homeFreeConsultation")}</h2>
+            <p className="mt-5 max-w-2xl text-sm leading-8 text-slate-300 sm:text-base">{t("homeConsultIntro")}</p>
           </div>
-          <Link href="/consultation" className="button shrink-0">Request a free consultation <span aria-hidden="true">↗</span></Link>
+          <Link href="/consultation" className="button shrink-0">{t("homeRequestConsultation")} <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
 
@@ -892,7 +890,7 @@ export default function Home() {
           </div>
 
           <div className="about-copy reveal">
-            <p className="section-kicker">ABOUT VEXORA / 02</p>
+            <p className="section-kicker">{t("homeAbout")}</p>
 
             <h2>
               Good technology starts with{" "}
@@ -900,14 +898,14 @@ export default function Home() {
             </h2>
 
             <p>
-              We combine technical thinking with a clear understanding of
+              {t("aboutWho1")}
               business needs. Our goal is to recommend and build solutions
               that are useful, secure, and made to support the people who use
               them.
             </p>
 
             <p>
-              Our work connects software, security, infrastructure, data, and
+              {t("aboutWho2")}
               digital strategy—so technology can work as one coherent system.
             </p>
 
@@ -923,7 +921,7 @@ export default function Home() {
       <section id="academy" className="section page-width academy-section">
         <div className="section-heading reveal">
           <div>
-            <p className="section-kicker">VEXORA ACADEMY / 03</p>
+            <p className="section-kicker">{t("homeAcademy")}</p>
 
             <h2>
               Learn skills.{" "}
@@ -932,7 +930,7 @@ export default function Home() {
           </div>
 
           <p className="section-intro">
-            Training paths for learners who want to understand technology,
+            {t("homeAcademyIntro")}
             practise useful skills, and keep developing.
           </p>
         </div>
@@ -941,7 +939,7 @@ export default function Home() {
           {learningPaths.map((path, index) => (
             <article
               className="learning-card reveal"
-              key={path.label}
+              key={t(`homeLearningLabel${index + 1}`)}
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="learning-icon" aria-hidden="true">
@@ -950,14 +948,14 @@ export default function Home() {
 
               <p className="learning-label">{path.label}</p>
 
-              <h3>{path.title}</h3>
+              <h3>{t(`homeLearningTitle${index + 1}`)}</h3>
 
               <p className="learning-description">
-                {path.description}
+                {t(`homeLearningDesc${index + 1}`)}
               </p>
 
               <Link href="/academy" className="text-link">
-                Explore learning path <span aria-hidden="true">↗</span>
+                {t("homeLearningPath")} <span aria-hidden="true">↗</span>
               </Link>
             </article>
           ))}
@@ -966,10 +964,10 @@ export default function Home() {
         <div className="academy-banner reveal">
           <div>
             <p className="section-kicker">
-              YOUR NEXT STEP STARTS HERE
+              {t("homeAcademyNext")}
             </p>
 
-            <h3>Ready to start learning with VEXORA?</h3>
+            <h3>{t("homeAcademyTitle")}</h3>
 
             <p>
               Visit the Academy page for training information and
@@ -999,7 +997,7 @@ export default function Home() {
         <div className="page-width">
           <div className="section-heading reveal">
             <div>
-              <p className="section-kicker">LET&apos;S CONNECT / 04</p>
+              <p className="section-kicker">{t("homeConnect")}</p>
 
               <h2>
                 Choose your{" "}
@@ -1019,12 +1017,12 @@ export default function Home() {
                 ↗
               </div>
 
-              <p className="section-kicker">FOR BUSINESSES</p>
+              <p className="section-kicker">{t("homeBusinesses")}</p>
 
-              <h3>Have a project in mind?</h3>
+              <h3>{t("homeProjectTitle")}</h3>
 
               <p>
-                Tell us about your business, project goals, and the challenges
+                {t("homeBusinessIntro")}
                 you want to solve. Share the details through our client inquiry
                 form.
               </p>
@@ -1043,12 +1041,12 @@ export default function Home() {
                 ✳
               </div>
 
-              <p className="section-kicker">FOR LEARNERS</p>
+              <p className="section-kicker">{t("homeLearners")}</p>
 
-              <h3>Ready to learn and grow?</h3>
+              <h3>{t("homeLearnTitle")}</h3>
 
               <p>
-                Explore technology training and send your registration through
+                {t("homeStudentIntro")}
                 the student form. Course availability and details are provided
                 through the Academy.
               </p>
@@ -1077,7 +1075,7 @@ export default function Home() {
       <section id="projects" className="section page-width projects-section">
         <div className="project-panel reveal">
           <div className="project-panel-copy">
-            <p className="section-kicker">BUILT WITH PURPOSE / 05</p>
+            <p className="section-kicker">{t("homeGetStarted")}</p>
 
             <h2>
               Let&apos;s turn a challenge into a{" "}
@@ -1128,7 +1126,7 @@ export default function Home() {
       <section id="contact" className="contact-section">
         <div className="page-width contact-layout">
           <div className="contact-copy reveal">
-            <p className="section-kicker">CONTACT / 06</p>
+            <p className="section-kicker">{t("homeContactSection")}</p>
 
             <h2>
               Let&apos;s build something{" "}
@@ -1148,7 +1146,7 @@ export default function Home() {
               </span>
 
               <span>
-                <small>EMAIL</small>
+                <small>{t("homeEmailLabel")}</small>
                 <strong>{EMAIL}</strong>
               </span>
 
@@ -1168,8 +1166,8 @@ export default function Home() {
               </span>
 
               <span>
-                <small>WHATSAPP</small>
-                <strong>Chat with VEXORA</strong>
+                <small>{t("homeWhatsappLabel")}</small>
+                <strong>{t("homeChatVexora")}</strong>
               </span>
 
               <span className="contact-arrow" aria-hidden="true">
@@ -1183,7 +1181,7 @@ export default function Home() {
               </span>
 
               <span>
-                <small>CONTACT PAGE</small>
+                <small>{t("homeContactMore")}</small>
                 <strong>More ways to reach us</strong>
               </span>
 
@@ -1215,7 +1213,7 @@ export default function Home() {
             </h2>
 
             <p>
-              Follow VEXORA across our social channels and stay close to new
+              {t("homeSocialIntro")}
               technology, projects, insights, and updates.
             </p>
           </div>
@@ -1239,7 +1237,7 @@ export default function Home() {
 
                 <span className="social-link-copy">
                   <strong>{social.name}</strong>
-                  <small>OPEN PROFILE</small>
+                  <small>{t("homeOpenProfile")}</small>
                 </span>
 
                 <span className="social-arrow" aria-hidden="true">
@@ -1254,29 +1252,29 @@ export default function Home() {
       {featuredProjects.length > 0 && (
         <section className="section page-width" aria-labelledby="homepage-projects-title">
           <div className="section-heading">
-            <p className="eyebrow">SELECTED WORK</p>
-            <h2 id="homepage-projects-title">Projects approved for public showcase.</h2>
-            <p>Explore selected work published by the VEXORA team.</p>
+            <p className="eyebrow">{t("homeSelectedWork")}</p>
+            <h2 id="homepage-projects-title">{t("homeProjectsTitle")}</h2>
+            <p>{t("homeProjectsIntro")}</p>
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((project) => (
               <article key={project.id} className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition hover:border-blue-400/30">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">{project.status.replaceAll("_", " ")}</p>
                 <h3 className="mt-3 text-xl font-semibold text-white">{project.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-400">{project.description || "Project details will be shared soon."}</p>
+                <p className="mt-3 text-sm leading-6 text-slate-400">{project.description || t("homeDetailsSoon")}</p>
               </article>
             ))}
           </div>
-          <div className="mt-7 flex flex-wrap justify-center gap-3"><Link href="/projects" className="button button-small">Explore selected projects <span aria-hidden="true">↗</span></Link><Link href="/portfolio" className="button button-small button-outline">View portfolio gallery <span aria-hidden="true">↗</span></Link></div>
+          <div className="mt-7 flex flex-wrap justify-center gap-3"><Link href="/projects" className="button button-small">{t("homeExploreProjects")} <span aria-hidden="true">↗</span></Link><Link href="/portfolio" className="button button-small button-outline">{t("homePortfolio")} <span aria-hidden="true">↗</span></Link></div>
         </section>
       )}
 
       {publishedEvents.length > 0 && (
         <section className="section page-width" aria-labelledby="homepage-events-title">
           <div className="section-heading">
-            <p className="eyebrow">VEXORA CALENDAR</p>
-            <h2 id="homepage-events-title">Events that move ideas forward.</h2>
-            <p>Explore the latest published VEXORA sessions, workshops and community events.</p>
+            <p className="eyebrow">{t("homeCalendar")}</p>
+            <h2 id="homepage-events-title">{t("homeEventsTitle")}</h2>
+            <p>{t("homeEventsIntro")}</p>
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {publishedEvents.map((event) => (
@@ -1297,12 +1295,12 @@ export default function Home() {
                   </span>
                 </div>
                 <h3 className="relative mt-5 text-xl font-semibold leading-snug text-white transition group-hover:text-blue-100">{event.title}</h3>
-                <p className="relative mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{event.description || "More details will be announced soon."}</p>
+                <p className="relative mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{event.description || t("homeEventDetailsSoon")}</p>
                 <div className="relative mt-5 space-y-3 border-t border-white/[0.08] pt-4 text-xs text-slate-400">
                   {event.event_date && (
                     <p className="flex items-center gap-2.5">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4 shrink-0 text-blue-300" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" /></svg>
-                      {new Intl.DateTimeFormat("en", { day: "2-digit", month: "long", year: "numeric" }).format(new Date(event.event_date + "T12:00:00"))}
+                      {new Intl.DateTimeFormat(locale, { day: "2-digit", month: "long", year: "numeric" }).format(new Date(event.event_date + "T12:00:00"))}
                     </p>
                   )}
                   {event.start_time && (
@@ -1321,7 +1319,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <div className="mt-7 text-center"><Link href="/events" className="button button-small">Explore all events <span aria-hidden="true">↗</span></Link></div>
+          <div className="mt-7 text-center"><Link href="/events" className="button button-small">{t("homeExploreEvents")} <span aria-hidden="true">↗</span></Link></div>
         </section>
       )}
 
@@ -1344,22 +1342,22 @@ export default function Home() {
             />
           </Link>
 
-          <p>Technology that moves your business forward.</p>
+          <p>{t("homeFooterLine")}</p>
 
           <div className="footer-links">
-            <Link href="/services">Services</Link>
-            <Link href="/about">About</Link>
-            <Link href="/academy">Academy</Link>
-            <Link href="/events">Events</Link>
-            <Link href="/projects">Projects</Link>
-            <Link href="/contact">Contact</Link>
+            <Link href="/services">{t("navServices")}</Link>
+            <Link href="/about">{t("navAbout")}</Link>
+            <Link href="/academy">{t("homeAcademyLink")}</Link>
+            <Link href="/events">{t("navEvents")}</Link>
+            <Link href="/projects">{t("navProjects")}</Link>
+            <Link href="/contact">{t("navContact")}</Link>
           </div>
         </div>
 
         <div className="page-width footer-bottom">
           <span>© 2026 VEXORA Technology. All rights reserved.</span>
 
-          <a href="#top">Back to top ↑</a>
+          <a href="#top">{t("homeBackTop")}</a>
         </div>
       </footer>
 

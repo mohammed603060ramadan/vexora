@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Manager = {
   id?: string;
@@ -11,6 +12,7 @@ type Manager = {
 };
 
 export default function AdminManagersPage() {
+  const { t, locale, dir } = useLanguage();
   const [managers, setManagers] = useState<Manager[]>([]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,7 +37,7 @@ export default function AdminManagersPage() {
 
       if (!response.ok) {
         throw new Error(
-          result.error || "Failed to load administrator accounts."
+          result.error || t("managerLoadFailed")
         );
       }
 
@@ -45,12 +47,12 @@ export default function AdminManagersPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "An error occurred while loading administrators."
+          : t("managerLoadError")
       );
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     let cancelled = false;
@@ -94,7 +96,7 @@ export default function AdminManagersPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [t]);
 
   async function handleCreate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -105,11 +107,11 @@ export default function AdminManagersPage() {
     const normalizedEmail = email.trim().toLowerCase();
 
     if (!normalizedEmail) {
-      setError("Please enter an email address.");
+      setError(t("managerEmailRequired"));
       return;
     }
     if (password.length < 12 || password.length > 128 || password.trim() !== password) {
-      setError("Use an initial password of 12–128 characters with no leading or trailing spaces.");
+      setError(t("managerPasswordRule"));
       return;
     }
 
@@ -131,11 +133,11 @@ export default function AdminManagersPage() {
 
       if (!response.ok) {
         throw new Error(
-          result.error || "Failed to create the administrator account."
+          result.error || t("managerCreateFailed")
         );
       }
 
-      setMessage("Administrator account created. Share the initial password through a secure channel and ask the new administrator to change it after signing in.");
+      setMessage(t("managerCreatedNotice"));
       setEmail("");
       setPassword("");
 
@@ -144,7 +146,7 @@ export default function AdminManagersPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "An error occurred while creating the account."
+          : t("managerCreateError")
       );
     } finally {
       setSaving(false);
@@ -155,17 +157,17 @@ export default function AdminManagersPage() {
     const id = manager.user_id ?? manager.id;
 
     if (!id) {
-      setError("The administrator ID is invalid.");
+      setError(t("managerInvalidId"));
       return;
     }
 
     if (!manager.email) {
-      setError("The email address for this account could not be identified.");
+      setError(t("managerEmailMissing"));
       return;
     }
 
     const confirmed = window.confirm(
-      `Are you sure you want to remove administrator privileges from ${manager.email}? The user account itself will not be deleted.`
+      `${t("managerConfirmRemove")} ${manager.email}? ${t("managerAccountRetained")}`
     );
 
     if (!confirmed) {
@@ -189,18 +191,18 @@ export default function AdminManagersPage() {
 
       if (!response.ok) {
         throw new Error(
-          result.error || "Failed to remove administrator privileges."
+          result.error || t("managerRemoveFailed")
         );
       }
 
-      setMessage("Administrator privileges removed successfully.");
+      setMessage(t("managerRemovedNotice"));
 
       await loadManagers(false);
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "An error occurred while removing administrator privileges."
+          : t("managerRemoveError")
       );
     } finally {
       setDeletingId("");
@@ -209,22 +211,21 @@ export default function AdminManagersPage() {
 
   return (
     <main
-      dir="ltr"
+      dir={dir}
       className="min-h-screen bg-[#060914] px-4 py-8 text-white sm:px-6 lg:px-10"
     >
       <div className="mx-auto max-w-6xl">
         <header className="mb-8">
           <p className="mb-3 text-sm font-semibold tracking-widest text-blue-400">
-            VEXORA / ADMINISTRATION
+            VEXORA / {t("managerAdminLabel")}
           </p>
 
           <h1 className="text-3xl font-bold sm:text-4xl">
-            Administrator Management
+            {t("managerTitle")}
           </h1>
 
           <p className="mt-3 max-w-2xl leading-7 text-slate-400">
-            Manage administrator accounts and access privileges from one
-            central location.
+            {t("managerIntro")}
           </p>
         </header>
 
@@ -249,11 +250,11 @@ export default function AdminManagersPage() {
         <section className="mb-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-2xl shadow-blue-950/20 sm:p-7">
           <div className="mb-6">
             <h2 className="text-xl font-bold">
-              Create Administrator Account
+              {t("managerCreateTitle")}
             </h2>
 
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Create the account from the protected server endpoint and assign an initial password. Use a unique password and share it only through a secure channel.
+              {t("managerCreateIntro")}
             </p>
           </div>
 
@@ -277,15 +278,15 @@ export default function AdminManagersPage() {
                 maxLength={254}
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="admin@example.com"
+                placeholder={t("managerEmailPlaceholder")}
                 className="w-full rounded-xl border border-white/10 bg-[#0b1020] px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
 
             <div>
-              <label htmlFor="manager-password" className="mb-2 block text-sm text-slate-300">Initial Password</label>
-              <input id="manager-password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 12 characters" className="w-full rounded-xl border border-white/10 bg-[#0b1020] px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
-              <p className="mt-2 text-xs leading-5 text-slate-500">Minimum 12 characters. Never reuse your own password.</p>
+              <label htmlFor="manager-password" className="mb-2 block text-sm text-slate-300">{t("managerInitialPassword")}</label>
+              <input id="manager-password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={t("managerPasswordPlaceholder")} className="w-full rounded-xl border border-white/10 bg-[#0b1020] px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+              <p className="mt-2 text-xs leading-5 text-slate-500">{t("managerPasswordHint")}</p>
             </div>
 
             <div className="sm:col-span-2">
@@ -297,10 +298,10 @@ export default function AdminManagersPage() {
                 {saving ? (
                   <>
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                    Creating account...
+                    {t("managerCreating")}
                   </>
                 ) : (
-                  "Create Administrator"
+                  t("managerCreateButton")
                 )}
               </button>
             </div>
@@ -311,11 +312,11 @@ export default function AdminManagersPage() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-xl font-bold">
-                Current Administrators
+                {t("managerCurrentTitle")}
               </h2>
 
               <p className="mt-2 text-sm text-slate-400">
-                Total Accounts: {managers.length}
+                {t("managerTotalAccounts")}: {managers.length}
               </p>
             </div>
 
@@ -325,24 +326,23 @@ export default function AdminManagersPage() {
               disabled={loading}
               className="rounded-xl border border-white/10 px-4 py-2 text-sm transition hover:border-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {loading ? "Refreshing..." : "Refresh List"}
+              {loading ? t("managerRefreshing") : t("managerRefresh")}
             </button>
           </div>
 
           {loading ? (
             <div className="flex items-center justify-center gap-3 py-12 text-slate-400">
               <span className="h-5 w-5 animate-spin rounded-full border-2 border-blue-400/30 border-t-blue-400" />
-              Loading administrators...
+              {t("managerLoading")}
             </div>
           ) : managers.length === 0 ? (
             <div className="rounded-xl border border-dashed border-white/10 px-4 py-12 text-center">
               <p className="font-medium text-slate-300">
-                No administrator accounts found.
+                {t("managerEmpty")}
               </p>
 
               <p className="mt-2 text-sm text-slate-500">
-                You can refresh the list or review the service access
-                configuration.
+                {t("managerEmptyHint")}
               </p>
             </div>
           ) : (
@@ -351,19 +351,19 @@ export default function AdminManagersPage() {
                 <thead>
                   <tr className="border-b border-white/10 text-slate-400">
                     <th className="px-3 py-4 font-medium">
-                      Email Address
+                      {t("managerEmail")}
                     </th>
 
                     <th className="px-3 py-4 font-medium">
-                      Email Verification
+                      {t("managerEmailVerification")}
                     </th>
 
                     <th className="px-3 py-4 font-medium">
-                      Date Added
+                      {t("managerDateAdded")}
                     </th>
 
                     <th className="px-3 py-4 font-medium">
-                      Actions
+                      {t("managerActions")}
                     </th>
                   </tr>
                 </thead>
@@ -379,7 +379,7 @@ export default function AdminManagersPage() {
                         className="border-b border-white/5 transition hover:bg-white/[0.02] last:border-0"
                       >
                         <td className="px-3 py-4 text-slate-200">
-                          {manager.email ?? "Email unavailable"}
+                          {manager.email ?? t("managerEmailUnavailable")}
                         </td>
 
                         <td className="px-3 py-4">
@@ -398,7 +398,7 @@ export default function AdminManagersPage() {
                           {manager.created_at
                             ? new Date(
                                 manager.created_at
-                              ).toLocaleDateString("en-US")
+                              ).toLocaleDateString(locale === "ar" ? "ar-EG" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : locale === "es" ? "es-ES" : "en-US")
                             : "—"}
                         </td>
 
@@ -411,7 +411,7 @@ export default function AdminManagersPage() {
                           >
                             {deletingId === id
                               ? "Removing..."
-                              : "Remove Privileges"}
+                              : t("managerRemovePrivileges")}
                           </button>
                         </td>
                       </tr>
@@ -424,8 +424,7 @@ export default function AdminManagersPage() {
         </section>
 
         <footer className="mt-6 text-center text-xs leading-6 text-slate-500">
-          VEXORA Administration · Removing administrator privileges does not
-          delete the underlying user account.
+          VEXORA {t("managerAdminLabel")} · {t("managerFooter")}
         </footer>
       </div>
     </main>

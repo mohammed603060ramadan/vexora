@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
+import { useLanguage } from "@/components/i18n/language-provider";
 
 type Client = {
   id: string;
@@ -85,12 +86,12 @@ function escapeCsv(value: unknown) {
   return `"${text.replace(/"/g, '""')}"`;
 }
 
-function downloadClientsCsv(clients: Client[]) {
+function downloadClientsCsv(clients: Client[], companyLabel: string) {
   const headers = [
     "Name",
     "Email",
     "Phone",
-    "Company",
+    companyLabel,
     "Notes",
     "Created At",
   ];
@@ -128,6 +129,7 @@ function downloadClientsCsv(clients: Client[]) {
 }
 
 export default function ClientsPage() {
+  const { t } = useLanguage();
   const [clients, setClients] = useState<Client[]>([]);
   const [courseRegistrations, setCourseRegistrations] = useState<
     CourseRegistration[]
@@ -163,7 +165,7 @@ export default function ClientsPage() {
 
     if (queryError) {
       setCourseRegistrationsError(
-        "Course registrations could not be loaded. Check the Academy registration table and admin permissions."
+        `${t("courseRegistrations")} could not be loaded. Check the Academy registration table and admin permissions.`
       );
       setCourseRegistrations([]);
       return;
@@ -512,12 +514,11 @@ export default function ClientsPage() {
             </p>
 
             <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Client Management
+              {t("clientManagement")}
             </h1>
 
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
-              Manage your relationships, contact information, and client
-              projects from one workspace.
+              {t("clientManagementDesc")}
             </p>
           </div>
 
@@ -529,16 +530,16 @@ export default function ClientsPage() {
               className={buttonClass}
             >
               <span aria-hidden="true">↻</span>
-              {refreshing ? "Refreshing..." : "Refresh"}
+              {refreshing ? t("refreshing") : t("refresh")}
             </button>
 
             <button
               type="button"
               disabled={loading || clients.length === 0}
-              onClick={() => downloadClientsCsv(filteredClients)}
+              onClick={() => downloadClientsCsv(filteredClients, t("company"))}
               className={buttonClass}
             >
-              Export CSV
+              {t("exportCsv")}
             </button>
 
             <button
@@ -546,7 +547,7 @@ export default function ClientsPage() {
               onClick={openNewForm}
               className="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-400"
             >
-              + Add Client
+              {t("addClient")}
             </button>
           </div>
         </header>
@@ -560,7 +561,7 @@ export default function ClientsPage() {
             <span>{message}</span>
             <button
               type="button"
-              aria-label="Dismiss success message"
+              aria-label={t("dismissSuccess")}
               onClick={() => setMessage("")}
               className="text-emerald-200 hover:text-white"
             >
@@ -577,7 +578,7 @@ export default function ClientsPage() {
             <span className="break-words">{error}</span>
             <button
               type="button"
-              aria-label="Dismiss error message"
+              aria-label={t("dismissError")}
               onClick={() => setError("")}
               className="shrink-0 text-red-200 hover:text-white"
             >
@@ -589,27 +590,27 @@ export default function ClientsPage() {
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
             {
-              label: "Total Clients",
+              label: t("totalClients"),
               value: clients.length,
-              description: "All registered clients",
+              description: t("allRegisteredClients"),
               icon: "01",
             },
             {
-              label: "Companies",
+              label: t("companies"),
               value: companyCount,
-              description: "Clients with a company",
+              description: t("clientsWithCompany"),
               icon: "02",
             },
             {
-              label: "Email Contacts",
+              label: t("emailContacts"),
               value: emailCount,
-              description: "Clients with an email",
+              description: t("clientsWithEmail"),
               icon: "03",
             },
             {
-              label: "Phone Contacts",
+              label: t("phoneContacts"),
               value: phoneCount,
-              description: "Clients with a phone number",
+              description: t("clientsWithPhone"),
               icon: "04",
             },
           ].map((stat) => (
@@ -650,11 +651,11 @@ export default function ClientsPage() {
                   id="client-form-title"
                   className="text-xl font-semibold text-white"
                 >
-                  {editingId ? "Edit Client" : "Create New Client"}
+                  {editingId ? t("editClient") : t("createNewClient")}
                 </h2>
 
                 <p className="mt-2 text-sm text-slate-400">
-                  Fields marked with * are required.
+                  {t("requiredFields")}
                 </p>
               </div>
 
@@ -680,7 +681,7 @@ export default function ClientsPage() {
                     onChange={(event) =>
                       updateField("name", event.target.value)
                     }
-                    placeholder="Client full name"
+                    placeholder={t("clientFullName")}
                     className={inputClass}
                   />
                 </label>
@@ -694,7 +695,7 @@ export default function ClientsPage() {
                     onChange={(event) =>
                       updateField("email", event.target.value)
                     }
-                    placeholder="client@example.com"
+                    placeholder={t("emailExample")}
                     className={inputClass}
                   />
                 </label>
@@ -708,7 +709,7 @@ export default function ClientsPage() {
                     onChange={(event) =>
                       updateField("phone", event.target.value)
                     }
-                    placeholder="+20..."
+                    placeholder={t("phoneExample")}
                     className={inputClass}
                   />
                 </label>
@@ -721,7 +722,7 @@ export default function ClientsPage() {
                     onChange={(event) =>
                       updateField("company", event.target.value)
                     }
-                    placeholder="Company name"
+                    placeholder={t("companyName")}
                     className={inputClass}
                   />
                 </label>
@@ -735,7 +736,7 @@ export default function ClientsPage() {
                     onChange={(event) =>
                       updateField("notes", event.target.value)
                     }
-                    placeholder="Client requirements, preferences, and important information..."
+                    placeholder={t("clientNotesPlaceholder")}
                     className={`${inputClass} resize-y`}
                   />
 
@@ -776,12 +777,12 @@ export default function ClientsPage() {
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-lg font-semibold text-white">
-                  Client Directory
+                  {t("clientDirectory")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
                   {loading
-                    ? "Loading client records..."
+                    ? t("loadingClientRecords")
                     : `${filteredClients.length} of ${clients.length} clients`}
                 </p>
               </div>
@@ -790,37 +791,37 @@ export default function ClientsPage() {
             <div className="grid gap-3 lg:grid-cols-[minmax(200px,1fr)_190px_190px]">
               <input
                 type="search"
-                aria-label="Search clients"
+                aria-label={t("searchClients")}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search name, email, phone, company..."
+                placeholder={t("searchClientsPlaceholder")}
                 className={inputClass}
               />
 
               <select
-                aria-label="Filter client type"
+                aria-label={t("filterClientType")}
                 value={filter}
                 onChange={(event) =>
                   setFilter(event.target.value as FilterType)
                 }
                 className={inputClass}
               >
-                <option value="all">All client types</option>
-                <option value="companies">Companies</option>
-                <option value="individuals">Individuals</option>
+                <option value="all">{t("allClientTypes")}</option>
+                <option value="companies">{t("companies")}</option>
+                <option value="individuals">{t("individuals")}</option>
               </select>
 
               <select
-                aria-label="Sort clients"
+                aria-label={t("sortClients")}
                 value={sort}
                 onChange={(event) =>
                   setSort(event.target.value as SortType)
                 }
                 className={inputClass}
               >
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-                <option value="name">Name A–Z</option>
+                <option value="newest">{t("newestFirst")}</option>
+                <option value="oldest">{t("oldestFirst")}</option>
+                <option value="name">{t("nameAZ")}</option>
               </select>
             </div>
           </div>
@@ -865,10 +866,10 @@ export default function ClientsPage() {
               <table className="w-full min-w-[950px] text-left text-sm">
                 <thead className="bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400">
                   <tr>
-                    <th className="px-5 py-4 font-medium">Client</th>
-                    <th className="px-5 py-4 font-medium">Contact</th>
-                    <th className="px-5 py-4 font-medium">Company</th>
-                    <th className="px-5 py-4 font-medium">Added</th>
+                    <th className="px-5 py-4 font-medium">{t("client")}</th>
+                    <th className="px-5 py-4 font-medium">{t("contact")}</th>
+                    <th className="px-5 py-4 font-medium">{t("company")}</th>
+                    <th className="px-5 py-4 font-medium">{t("added")}</th>
                     <th className="px-5 py-4 text-right font-medium">
                       Actions
                     </th>
@@ -961,7 +962,7 @@ export default function ClientsPage() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
-                    Client Details
+                    {t("clientDetails")}
                   </p>
 
                   <h2
@@ -972,14 +973,14 @@ export default function ClientsPage() {
                   </h2>
 
                   <p className="mt-2 text-sm text-slate-400">
-                    {selectedClient.company || "Individual client"}
+                    {selectedClient.company || t("individualClient")}
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setSelectedClient(null)}
-                  aria-label="Close client details"
+                  aria-label={t("closeClientDetails")}
                   className={buttonClass}
                 >
                   Close
@@ -990,18 +991,18 @@ export default function ClientsPage() {
                 {[
                   {
                     label: "Email",
-                    value: selectedClient.email || "Not provided",
+                    value: selectedClient.email || t("notProvided"),
                   },
                   {
                     label: "Phone",
-                    value: selectedClient.phone || "Not provided",
+                    value: selectedClient.phone || t("notProvided"),
                   },
                   {
-                    label: "Company",
-                    value: selectedClient.company || "Not provided",
+                    label: t("company"),
+                    value: selectedClient.company || t("notProvided"),
                   },
                   {
-                    label: "Client Since",
+                    label: t("clientSince"),
                     value: formatDate(selectedClient.created_at),
                   },
                 ].map((item) => (
@@ -1018,7 +1019,7 @@ export default function ClientsPage() {
               </div>
 
               <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-                <p className="text-xs text-slate-500">Notes</p>
+                <p className="text-xs text-slate-500">{t("notes")}</p>
                 <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-300">
                   {selectedClient.notes || "No notes have been added."}
                 </p>
@@ -1123,7 +1124,7 @@ export default function ClientsPage() {
                   Academy / Offline learning
                 </p>
                 <h2 className="mt-1 text-xl font-semibold text-white">
-                  Course registrations
+                  {t("courseRegistrations")}
                 </h2>
                 <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-400">
                   Applications are listed with the email address and course
@@ -1154,11 +1155,11 @@ export default function ClientsPage() {
                 <table className="w-full min-w-[720px] text-left text-sm">
                   <thead className="text-xs uppercase tracking-wider text-slate-500">
                     <tr>
-                      <th className="px-3 py-3 font-medium">Student</th>
-                      <th className="px-3 py-3 font-medium">Email</th>
-                      <th className="px-3 py-3 font-medium">Course</th>
-                      <th className="px-3 py-3 font-medium">Status</th>
-                      <th className="px-3 py-3 font-medium">Submitted</th>
+                      <th className="px-3 py-3 font-medium">{t("student")}</th>
+                      <th className="px-3 py-3 font-medium">{t("email")}</th>
+                      <th className="px-3 py-3 font-medium">{t("course")}</th>
+                      <th className="px-3 py-3 font-medium">{t("status")}</th>
+                      <th className="px-3 py-3 font-medium">{t("submitted")}</th>
                     </tr>
                   </thead>
 
@@ -1203,7 +1204,7 @@ export default function ClientsPage() {
         </section>
 
         <footer className="border-t border-slate-800 pt-5 text-center text-xs text-slate-500">
-          VEXORA Technology · Client Management Workspace
+          VEXORA Technology · {t("clientManagement")} Workspace
         </footer>
       </div>
     </main>
