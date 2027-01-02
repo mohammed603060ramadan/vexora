@@ -229,7 +229,7 @@ export default function AdminUsersPage() {
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:min-w-[700px]">
               <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchUsers")} aria-label={t("searchUsers")} className="min-w-0 rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" />
-              <select value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)} aria-label="Filter by role" className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
+              <select value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)} aria-label="{t("allRoles")}" className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
                 <option value="All">{t("allRoles")}</option>
                 <option value="Admin">Admin</option>
                 <option value="Manager">Manager</option>
@@ -237,7 +237,7 @@ export default function AdminUsersPage() {
                 <option value="Client">Client</option>
                 <option value="Student">Student</option>
               </select>
-              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filter by status" className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
+              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="{t("allStatuses")}" className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
                 <option value="All">{t("allStatuses")}</option>
                 <option value="Active">{t("active")}</option>
                 <option value="Pending">{t("pending")}</option>
@@ -247,13 +247,13 @@ export default function AdminUsersPage() {
           </div>
 
           {loading ? (
-            <div className="px-6 py-20 text-center text-sm text-slate-400">Loading real user accounts...</div>
+            <div className="px-6 py-20 text-center text-sm text-slate-400">{t("usersLoadingAccounts")}</div>
           ) : filteredUsers.length === 0 ? (
             <div className="px-6 py-20 text-center">
               <div className="text-3xl text-slate-500">◎</div>
-              <h3 className="mt-4 font-medium">No users found</h3>
-              <p className="mt-2 text-sm text-slate-500">Try another search or clear the filters.</p>
-              <button type="button" onClick={() => { setSearch(""); setRoleFilter("All"); setStatusFilter("All"); }} className="mt-4 text-sm text-blue-300">Clear filters</button>
+              <h3 className="mt-4 font-medium">{t("usersNoneFound")}</h3>
+              <p className="mt-2 text-sm text-slate-500">{t("usersTryFilters")}</p>
+              <button type="button" onClick={() => { setSearch(""); setRoleFilter("All"); setStatusFilter("All"); }} className="mt-4 text-sm text-blue-300">{t("usersClearFilters")}</button>
             </div>
           ) : (
             <>
@@ -261,12 +261,12 @@ export default function AdminUsersPage() {
                 <table className="w-full min-w-[850px] text-left text-sm">
                   <thead className="bg-white/[0.025] text-xs uppercase tracking-wider text-slate-500">
                     <tr>
-                      <th className="px-5 py-4 font-medium">User</th>
-                      <th className="px-5 py-4 font-medium">Role</th>
-                      <th className="px-5 py-4 font-medium">Status</th>
-                      <th className="px-5 py-4 font-medium">Last active</th>
-                      <th className="px-5 py-4 font-medium">Joined</th>
-                      <th className="px-5 py-4 text-right font-medium">Actions</th>
+                      <th className="px-5 py-4 font-medium">{t("usersColumnUser")}</th>
+                      <th className="px-5 py-4 font-medium">{t("usersColumnRole")}</th>
+                      <th className="px-5 py-4 font-medium">{t("usersColumnStatus")}</th>
+                      <th className="px-5 py-4 font-medium">{t("usersLastActive")}</th>
+                      <th className="px-5 py-4 font-medium">{t("usersJoined")}</th>
+                      <th className="px-5 py-4 text-right font-medium">{t("usersActions")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/[0.06]">
@@ -288,8 +288,8 @@ export default function AdminUsersPage() {
                         <td className="px-5 py-4 text-xs text-slate-400">{user.joined}</td>
                         <td className="px-5 py-4">
                           <div className="flex justify-end gap-2">
-                            <button type="button" onClick={() => setSelectedId(user.id)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:bg-white/[0.05]">View</button>
-                            <button type="button" onClick={() => void suspendUser(user)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400 hover:border-rose-400/30 hover:text-rose-300">{user.status === "Suspended" ? "Restore" : "Suspend"}</button>
+                            <button type="button" onClick={() => setSelectedId(user.id)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:bg-white/[0.05]">{t("usersView")}</button>
+                            <button type="button" onClick={() => void suspendUser(user)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400 hover:border-rose-400/30 hover:text-rose-300">{user.status === "Suspended" ? t("usersRestore") : t("usersSuspend")}</button>
                           </div>
                         </td>
                       </tr>
@@ -313,8 +313,8 @@ export default function AdminUsersPage() {
                     <div className="mt-4 flex items-center justify-between border-t border-white/[0.07] pt-3">
                       <span className={`text-xs ${roleStyle[user.role]}`}>{user.role}</span>
                       <div className="flex gap-2">
-                        <button type="button" onClick={() => setSelectedId(user.id)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300">View</button>
-                        <button type="button" onClick={() => void suspendUser(user)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400">{user.status === "Suspended" ? "Restore" : "Suspend"}</button>
+                        <button type="button" onClick={() => setSelectedId(user.id)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300">{t("usersView")}</button>
+                        <button type="button" onClick={() => void suspendUser(user)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400">{user.status === "Suspended" ? t("usersRestore") : t("usersSuspend")}</button>
                       </div>
                     </div>
                   </article>
@@ -324,14 +324,14 @@ export default function AdminUsersPage() {
           )}
 
           <div className="flex flex-col gap-2 border-t border-white/[0.07] px-5 py-4 text-xs text-slate-500 sm:flex-row sm:justify-between">
-            <span>Showing {filteredUsers.length} of {users.length} users</span>
-            <span>VEXORA Access Management · Live accounts</span>
+            <span>{t("usersShowing")} {filteredUsers.length} {t("usersOf")} {users.length} {t("usersTotal")}</span>
+            <span>{t("usersAccessManagement")}</span>
           </div>
         </section>
 
         <footer className="flex flex-col gap-2 border-t border-white/[0.06] pt-5 text-xs leading-5 text-slate-600 sm:flex-row sm:justify-between">
-          <p>VEXORA Admin · User management</p>
-          <p>Connected to Supabase Auth · Account changes are saved</p>
+          <p>VEXORA Admin · {t("usersAdminFooter")}</p>
+          <p>{t("usersConnectedAuth")}</p>
         </footer>
       </div>
 
@@ -340,11 +340,11 @@ export default function AdminUsersPage() {
           <section role="dialog" aria-modal="true" aria-labelledby="user-detail-title" className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-white/10 bg-[#0c111b] shadow-2xl sm:rounded-2xl">
             <div className="flex items-start justify-between border-b border-white/[0.08] p-5">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-blue-300">Account profile</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-blue-300">{t("usersAccountProfile")}</p>
                 <h2 id="user-detail-title" className="mt-2 text-xl font-semibold">{selectedUser.name}</h2>
                 <p className="mt-1 text-xs text-slate-500">{selectedUser.id}</p>
               </div>
-              <button type="button" onClick={() => setSelectedId(null)} aria-label="Close user details" className="rounded-lg border border-white/10 px-3 py-2 text-slate-400 hover:text-white">✕</button>
+              <button type="button" onClick={() => setSelectedId(null)} aria-label={t("usersCloseDetails")} className="rounded-lg border border-white/10 px-3 py-2 text-slate-400 hover:text-white">✕</button>
             </div>
             <div className="space-y-5 p-5">
               <div className="flex items-center gap-4 rounded-xl border border-white/[0.07] bg-[#080c14] p-4">
@@ -358,7 +358,7 @@ export default function AdminUsersPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-white/[0.07] p-4">
-                  <p className="text-xs text-slate-500">Account status</p>
+                  <p className="text-xs text-slate-500">{t("usersAccountStatus")}</p>
                   <span className={`mt-2 inline-block rounded-full border px-2.5 py-1 text-xs ${statusStyle[selectedUser.status]}`}>{selectedUser.status}</span>
                 </div>
                 <div className="rounded-xl border border-white/[0.07] p-4">
@@ -368,7 +368,7 @@ export default function AdminUsersPage() {
               </div>
 
               <label className="block text-xs text-slate-400">
-                Account role
+                {t("usersAccountRole")}
                 <select disabled={saving} value={selectedUser.role} onChange={(event) => void updateUser(selectedUser.id, { role: event.target.value as UserRole })} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
                   <option value="Admin">Admin</option>
                   <option value="Manager">Manager</option>
@@ -379,7 +379,7 @@ export default function AdminUsersPage() {
               </label>
 
               <label className="block text-xs text-slate-400">
-                Account status
+                {t("usersAccountStatus")}
                 <select disabled={saving} value={selectedUser.status} onChange={(event) => void updateUser(selectedUser.id, { status: event.target.value as UserStatus })} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
                   <option value="Active" disabled={selectedUser.status === "Pending"}>Active</option>
                   <option value="Pending" disabled>Pending (email confirmation)</option>
@@ -423,7 +423,7 @@ export default function AdminUsersPage() {
                 <input maxLength={150} value={form.company} onChange={(event) => setForm({ ...form, company: event.target.value })} placeholder="Company or organization" className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60" />
               </label>
               <label className="block text-xs text-slate-400">
-                Account role
+                {t("usersAccountRole")}
                 <select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as UserRole })} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
                   <option value="Client">Client</option>
                   <option value="Employee">Employee</option>
