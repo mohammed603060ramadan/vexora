@@ -231,11 +231,11 @@ export default function AdminUsersPage() {
               <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchUsers")} aria-label={t("searchUsers")} className="min-w-0 rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" />
               <select value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)} aria-label={t("allRoles")} className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
                 <option value="All">{t("allRoles")}</option>
-                <option value="Admin">Admin</option>
-                <option value="Manager">Manager</option>
-                <option value="Employee">Employee</option>
-                <option value="Client">Client</option>
-                <option value="Student">Student</option>
+                <option value="Admin">{t("usersRoleAdmin")}</option>
+                <option value="Manager">{t("usersRoleManager")}</option>
+                <option value="Employee">{t("usersRoleEmployee")}</option>
+                <option value="Client">{t("usersRoleClient")}</option>
+                <option value="Student">{t("usersRoleStudent")}</option>
               </select>
               <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label={t("allStatuses")} className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
                 <option value="All">{t("allStatuses")}</option>
@@ -359,7 +359,7 @@ export default function AdminUsersPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-white/[0.07] p-4">
                   <p className="text-xs text-slate-500">{t("usersAccountStatus")}</p>
-                  <span className={`mt-2 inline-block rounded-full border px-2.5 py-1 text-xs ${statusStyle[selectedUser.status]}`}>{selectedUser.status}</span>
+                  <span className={`mt-2 inline-block rounded-full border px-2.5 py-1 text-xs ${statusStyle[selectedUser.status]}`}>{t(`usersStatus${selectedUser.status}`)}</span>
                 </div>
                 <div className="rounded-xl border border-white/[0.07] p-4">
                   <p className="text-xs text-slate-500">Joined</p>
@@ -370,27 +370,27 @@ export default function AdminUsersPage() {
               <label className="block text-xs text-slate-400">
                 {t("usersAccountRole")}
                 <select disabled={saving} value={selectedUser.role} onChange={(event) => void updateUser(selectedUser.id, { role: event.target.value as UserRole })} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
-                  <option value="Admin">Admin</option>
-                  <option value="Manager">Manager</option>
-                  <option value="Employee">Employee</option>
-                  <option value="Client">Client</option>
-                  <option value="Student">Student</option>
+                  <option value="Admin">{t("usersRoleAdmin")}</option>
+                  <option value="Manager">{t("usersRoleManager")}</option>
+                  <option value="Employee">{t("usersRoleEmployee")}</option>
+                  <option value="Client">{t("usersRoleClient")}</option>
+                  <option value="Student">{t("usersRoleStudent")}</option>
                 </select>
               </label>
 
               <label className="block text-xs text-slate-400">
                 {t("usersAccountStatus")}
                 <select disabled={saving} value={selectedUser.status} onChange={(event) => void updateUser(selectedUser.id, { status: event.target.value as UserStatus })} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
-                  <option value="Active" disabled={selectedUser.status === "Pending"}>Active</option>
-                  <option value="Pending" disabled>Pending (email confirmation)</option>
-                  <option value="Suspended">Suspended</option>
+                  <option value="Active" disabled={selectedUser.status === "Pending"}>{t("usersStatusActive")}</option>
+                  <option value="Pending" disabled>{t("usersStatusPending")}</option>
+                  <option value="Suspended">{t("usersStatusSuspended")}</option>
                 </select>
               </label>
 
               <p className="rounded-xl border border-amber-300/15 bg-amber-300/[0.05] p-3 text-xs leading-5 text-amber-100/80">
                 Role and suspension changes are applied to the real Supabase Auth account. Pending status is determined by email confirmation.
               </p>
-              <button type="button" onClick={() => setSelectedId(null)} className="w-full rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-400">Done</button>
+              <button type="button" onClick={() => setSelectedId(null)} className="w-full rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-400">{t("usersDone")}</button>
             </div>
           </section>
         </div>
@@ -401,10 +401,10 @@ export default function AdminUsersPage() {
           <section role="dialog" aria-modal="true" aria-labelledby="add-user-title" className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-white/10 bg-[#0c111b] shadow-2xl sm:rounded-2xl">
             <div className="flex items-center justify-between border-b border-white/[0.08] p-5">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-blue-300">Directory tools</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-blue-300">{t("usersDirectoryTools")}</p>
                 <h2 id="add-user-title" className="mt-2 text-xl font-semibold">{t("inviteUser")}</h2>
               </div>
-              <button type="button" onClick={() => setShowForm(false)} aria-label="Close form" className="rounded-lg border border-white/10 px-3 py-2 text-slate-400">✕</button>
+              <button type="button" onClick={() => setShowForm(false)} aria-label={t("usersCloseForm")} className="rounded-lg border border-white/10 px-3 py-2 text-slate-400">✕</button>
             </div>
             <form onSubmit={addUser} className="space-y-4 p-5">
               <p className="rounded-xl border border-amber-300/15 bg-amber-300/[0.05] p-3 text-xs leading-5 text-amber-100/80">
@@ -425,11 +425,11 @@ export default function AdminUsersPage() {
               <label className="block text-xs text-slate-400">
                 {t("usersAccountRole")}
                 <select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as UserRole })} className="mt-2 w-full rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-white outline-none focus:border-blue-400/60">
-                  <option value="Client">Client</option>
-                  <option value="Employee">Employee</option>
-                  <option value="Manager">Manager</option>
-                  <option value="Student">Student</option>
-                  <option value="Admin">Admin</option>
+                  <option value="Client">{t("usersRoleClient")}</option>
+                  <option value="Employee">{t("usersRoleEmployee")}</option>
+                  <option value="Manager">{t("usersRoleManager")}</option>
+                  <option value="Student">{t("usersRoleStudent")}</option>
+                  <option value="Admin">{t("usersRoleAdmin")}</option>
                 </select>
               </label>
               <div className="flex gap-3 border-t border-white/[0.07] pt-4">
