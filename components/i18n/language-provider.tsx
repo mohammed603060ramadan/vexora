@@ -2880,6 +2880,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "registration500to2000": "500–2,000 دولار",
     "registration2000to5000": "2,000–5,000 دولار",
     "registration5000plus": "5,000 دولار فأكثر",
+    "serviceSoftwareDevelopment": "تطوير البرمجيات",
+    "serviceCybersecurity": "الأمن السيبراني",
+    "serviceNetworks": "الشبكات والبنية التحتية",
+    "serviceDataAnalytics": "تحليل البيانات",
+    "serviceDigitalMarketing": "التسويق الرقمي",
   },
   "en": {
     "language": "Language",
@@ -5757,6 +5762,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "registration500to2000": "$500–$2,000",
     "registration2000to5000": "$2,000–$5,000",
     "registration5000plus": "$5,000+",
+    "serviceSoftwareDevelopment": "Software Development",
+    "serviceCybersecurity": "Cybersecurity",
+    "serviceNetworks": "Networks & Infrastructure",
+    "serviceDataAnalytics": "Data Analytics",
+    "serviceDigitalMarketing": "Digital Marketing",
   },
   "fr": {
     "language": "Langue",
@@ -8634,6 +8644,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "registration500to2000": "500–2 000 $",
     "registration2000to5000": "2 000–5 000 $",
     "registration5000plus": "5 000 $ et plus",
+    "serviceSoftwareDevelopment": "Développement logiciel",
+    "serviceCybersecurity": "Cybersécurité",
+    "serviceNetworks": "Réseaux et infrastructure",
+    "serviceDataAnalytics": "Analyse de données",
+    "serviceDigitalMarketing": "Marketing numérique",
   },
   "de": {
     "language": "Sprache",
@@ -11511,6 +11526,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "registration500to2000": "500–2.000 $",
     "registration2000to5000": "2.000–5.000 $",
     "registration5000plus": "5.000 $+",
+    "serviceSoftwareDevelopment": "Softwareentwicklung",
+    "serviceCybersecurity": "Cybersicherheit",
+    "serviceNetworks": "Netzwerke und Infrastruktur",
+    "serviceDataAnalytics": "Datenanalyse",
+    "serviceDigitalMarketing": "Digitales Marketing",
   },
   "es": {
     "language": "Idioma",
@@ -14387,6 +14407,11 @@ const messages: Record<Locale, Record<string, string>> = {
     "registration500to2000": "500–2.000 $",
     "registration2000to5000": "2.000–5.000 $",
     "registration5000plus": "5.000 $ o más",
+    "serviceSoftwareDevelopment": "Desarrollo de software",
+    "serviceCybersecurity": "Ciberseguridad",
+    "serviceNetworks": "Redes e infraestructura",
+    "serviceDataAnalytics": "Análisis de datos",
+    "serviceDigitalMarketing": "Marketing digital",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
