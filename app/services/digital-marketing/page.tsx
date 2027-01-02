@@ -370,21 +370,21 @@ export default function DigitalMarketingPage() {
 
           <div className="mt-12 grid max-w-lg grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:gap-5">
             <div className="marketing-mini-stat">
-              <p className="text-lg font-semibold sm:text-xl">Strategy</p>
+              <p className="text-lg font-semibold sm:text-xl">{t("marketingPillarStrategy")}</p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
                 {t("marketingBuiltAroundGoals")}
               </p>
             </div>
 
             <div className="marketing-mini-stat">
-              <p className="text-lg font-semibold sm:text-xl">Creative</p>
+              <p className="text-lg font-semibold sm:text-xl">{t("marketingPillarCreative")}</p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
                 {t("marketingMadeToStandOut")}
               </p>
             </div>
 
             <div className="marketing-mini-stat">
-              <p className="text-lg font-semibold sm:text-xl">Analytics</p>
+              <p className="text-lg font-semibold sm:text-xl">{t("marketingPillarAnalytics")}</p>
               <p className="mt-1 text-[10px] text-gray-500 sm:text-xs">
                 {t("marketingMeasuredRefined")}
               </p>
@@ -1064,7 +1064,7 @@ export default function DigitalMarketingPage() {
               href="/contact"
               className="marketing-cta-button group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-sky-300 px-7 py-4 text-sm font-semibold text-[#07101d]"
             >
-              <span>Discuss Your Campaign</span>
+              <span>{t("marketingDiscussCampaign")}</span>
 
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 →
