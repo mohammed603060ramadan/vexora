@@ -229,7 +229,7 @@ export default function AdminUsersPage() {
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:min-w-[700px]">
               <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchUsers")} aria-label={t("searchUsers")} className="min-w-0 rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-blue-400/60" />
-              <select value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)} aria-label="{t("allRoles")}" className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
+              <select value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)} aria-label={t("allRoles")} className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
                 <option value="All">{t("allRoles")}</option>
                 <option value="Admin">Admin</option>
                 <option value="Manager">Manager</option>
@@ -237,7 +237,7 @@ export default function AdminUsersPage() {
                 <option value="Client">Client</option>
                 <option value="Student">Student</option>
               </select>
-              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="{t("allStatuses")}" className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
+              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label={t("allStatuses")} className="rounded-xl border border-white/10 bg-[#080c14] px-3 py-3 text-sm text-slate-300 outline-none focus:border-blue-400/60">
                 <option value="All">{t("allStatuses")}</option>
                 <option value="Active">{t("active")}</option>
                 <option value="Pending">{t("pending")}</option>
