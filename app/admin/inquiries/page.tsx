@@ -372,7 +372,7 @@ export default function InquiriesPage() {
                   required
                   value={form.full_name}
                   onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                  placeholder="Client name"
+                  placeholder={t("inquiryClientName")}
                 />
               </label>
 
@@ -403,7 +403,7 @@ export default function InquiriesPage() {
                   className={inputClass}
                   value={form.company}
                   onChange={(e) => setForm({ ...form, company: e.target.value })}
-                  placeholder="Company name"
+                  placeholder={t("inquiryCompanyName")}
                 />
               </label>
 
@@ -414,7 +414,7 @@ export default function InquiriesPage() {
                   value={form.service}
                   onChange={(e) => setForm({ ...form, service: e.target.value })}
                 >
-                  <option value="">Select a service</option>
+                  <option value="">{t("inquirySelectService")}</option>
                   <option>Software Development</option>
                   <option>Cybersecurity</option>
                   <option>Networks & Infrastructure</option>
@@ -434,8 +434,8 @@ export default function InquiriesPage() {
                   <option value="website">{t("website")}</option>
                   <option value="referral">{t("referral")}</option>
                   <option value="social_media">{t("socialMedia")}</option>
-                  <option value="email">Email</option>
-                  <option value="phone">Phone</option>
+                  <option value="email">{t("inquiryEmailSource")}</option>
+                  <option value="phone">{t("inquiryPhoneSource")}</option>
                   <option value="other">{t("other")}</option>
                 </select>
               </label>
