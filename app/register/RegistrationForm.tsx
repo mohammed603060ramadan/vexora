@@ -54,7 +54,7 @@ export default function RegistrationForm({ kind }: { kind: FormKind }) {
   return (
     <main className="min-h-screen bg-[#060a11] px-4 py-12 text-white sm:px-6">
       <div className="mx-auto max-w-3xl">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-blue-300 transition hover:text-white"><span aria-hidden="true">←</span> Back to VEXORA</Link>
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-blue-300 transition hover:text-white"><span aria-hidden="true">←</span> {t("registrationBackHome")}</Link>
         <header className={"mt-8 rounded-3xl border p-6 sm:p-9 " + (isStudent ? "border-cyan-400/15 bg-gradient-to-br from-[#10283a] via-[#0c1421] to-[#090e17]" : "border-blue-400/15 bg-gradient-to-br from-[#12213a] via-[#0c1421] to-[#090e17]")}>
           <p className={"text-xs font-semibold uppercase tracking-[0.22em] " + (isStudent ? "text-cyan-300" : "text-blue-300")}>{isStudent ? "VEXORA Academy / Registration" : "VEXORA / Business"}</p>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{isStudent ? "Start your learning journey" : "Tell us about your project"}<span className={isStudent ? "text-cyan-300" : "text-blue-400"}>.</span></h1>
@@ -65,7 +65,7 @@ export default function RegistrationForm({ kind }: { kind: FormKind }) {
         <form onSubmit={submit} className="mt-6 space-y-5 rounded-3xl border border-white/[0.08] bg-[#0b1019] p-5 sm:p-8">
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block text-sm text-slate-300">{t("nameLabel")}
-              <input className={fieldClass} autoComplete="name" maxLength={100} required value={form.fullName} onChange={(e) => update("fullName", e.target.value)} placeholder="Your full name" />
+              <input className={fieldClass} autoComplete="name" maxLength={100} required value={form.fullName} onChange={(e) => update("fullName", e.target.value)} placeholder={t("registrationFullNamePlaceholder")} />
             </label>
             <label className="block text-sm text-slate-300">{t("emailLabel")}
               <input className={fieldClass} type="email" autoComplete="email" maxLength={254} required value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="you@example.com" />
@@ -75,11 +75,11 @@ export default function RegistrationForm({ kind }: { kind: FormKind }) {
             </label>
             {isStudent ? (
               <label className="block text-sm text-slate-300">{t("countryLabel")}
-                <input className={fieldClass} autoComplete="country-name" maxLength={100} value={form.country} onChange={(e) => update("country", e.target.value)} placeholder="Your country" />
+                <input className={fieldClass} autoComplete="country-name" maxLength={100} value={form.country} onChange={(e) => update("country", e.target.value)} placeholder={t("registrationCountryPlaceholder")} />
               </label>
             ) : (
               <label className="block text-sm text-slate-300">{t("companyLabel")}
-                <input className={fieldClass} autoComplete="organization" maxLength={150} value={form.company} onChange={(e) => update("company", e.target.value)} placeholder="Company name (optional)" />
+                <input className={fieldClass} autoComplete="organization" maxLength={150} value={form.company} onChange={(e) => update("company", e.target.value)} placeholder={t("registrationCompanyOptional")} />
               </label>
             )}
           </div>
