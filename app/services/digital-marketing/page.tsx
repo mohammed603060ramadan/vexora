@@ -174,7 +174,7 @@ function AnimatedNumber({
 
   return (
     <>
-      {count.toLocaleString(locale, {
+      {count.toLocaleString("en-US", {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals,
       })}
@@ -860,7 +860,7 @@ export default function DigitalMarketingPage() {
                       key={tagKey}
                       className="rounded-full border border-white/[0.08] bg-white/[0.015] px-2.5 py-1.5 text-[10px] text-gray-400 transition duration-300 group-hover:border-sky-300/20 group-hover:text-sky-200"
                     >
-                      {tag}
+                      {t(tagKey)}
                     </span>
                   ))}
                 </div>
