@@ -1683,9 +1683,9 @@ export default function AcademyPage() {
                   {selectedCourse.isOffline ? (
                     <>
                       <button type="button" onClick={openRegistration} className="academy-button academy-focus mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#176fbd] px-5 py-3.5 font-semibold hover:bg-[#2084dc]">
-                        Register for free classroom training <Icon name="arrow" size={18} />
+                        {t("academyOfflineRegister")} <Icon name="arrow" size={18} />
                       </button>
-                      <p className="mt-3 text-center text-xs leading-5 text-gray-500">All classroom training is free. Submit your registration and our team will contact you.</p>
+                      <p className="mt-3 text-center text-xs leading-5 text-gray-500">{t("academyOfflineFreeNote")}</p>
                     </>
                   ) : (
                     <>
@@ -1703,32 +1703,32 @@ export default function AcademyPage() {
                     <Icon name="check" size={32} />
                   </span>
                   <h2 id="course-dialog-title" className="mt-5 text-2xl font-bold">
-                    Registration received
+                    {t("academyRegistrationReceived")}
                   </h2>
                   <p className="mx-auto mt-3 max-w-md leading-7 text-gray-400">
-                    Your free training registration has been sent to the VEXORA Academy team. We will contact you with the next steps.
+                    {t("academyRegistrationSent")}
                   </p>
                   <button
                     type="button"
                     onClick={closeAllOverlays}
                     className="academy-button academy-focus mt-7 rounded-lg border border-white/15 px-5 py-3 font-semibold hover:bg-white/[0.04]"
                   >
-                    Close preview
+                    {t("academyClosePreview")}
                   </button>
                 </div>
               ) : (
                 <>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-200">
-                    Offline training registration
+                    {t("academyOfflineRegistration")}
                   </p>
                   <h2
                     id="course-dialog-title"
                     className="mt-3 text-2xl font-bold"
                   >
-                    Register for offline training
+                    {t("academyRegisterOffline")}
                   </h2>
                   <p className="mt-2 text-sm leading-6 text-gray-400">
-                    Selected program:{" "}
+                    {t("academySelectedProgram")}{" "}
                     <span className="font-semibold text-white">
                       {selectedCourse.title}
                     </span>
@@ -1740,7 +1740,7 @@ export default function AcademyPage() {
                         htmlFor="academy-name"
                         className="mb-2 block text-sm text-gray-300"
                       >
-                        Full name
+                        {t("academyFullName")}
                       </label>
                       <input
                         id="academy-name"
@@ -1752,7 +1752,7 @@ export default function AcademyPage() {
                         maxLength={100}
                         value={learnerName}
                         onChange={(event) => setLearnerName(event.target.value)}
-                        placeholder="Enter your name"
+                        placeholder={t("academyEnterName")}
                         className="academy-focus w-full rounded-lg border border-white/10 bg-[#080d15] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-blue-300/50"
                       />
                     </div>
@@ -1762,7 +1762,7 @@ export default function AcademyPage() {
                         htmlFor="academy-email"
                         className="mb-2 block text-sm text-gray-300"
                       >
-                        Email address
+                        {t("academyEmailAddress")}
                       </label>
                       <input
                         id="academy-email"
@@ -1783,7 +1783,7 @@ export default function AcademyPage() {
                         htmlFor="academy-format"
                         className="mb-2 block text-sm text-gray-300"
                       >
-                        Preferred format
+                        {t("academyPreferredFormat")}
                       </label>
                       <select
                         id="academy-format"
@@ -1823,7 +1823,7 @@ export default function AcademyPage() {
                       </p>
                     )}
                     <p className="text-xs leading-5 text-gray-500">
-                      Your registration is securely submitted to the VEXORA team for review.
+                      {t("academySecureSubmit")}
                     </p>
                   </form>
                 </>
@@ -1833,7 +1833,7 @@ export default function AcademyPage() {
         </div>
       )}
 
-      {/* Certificate preview and print layout */}
+      {/* {t("academyCertificatePreview")} and print layout */}
       {certificateOpen && (
         <div
           className="academy-print-area fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-black/85 p-4 backdrop-blur-sm sm:p-8"
@@ -1847,10 +1847,10 @@ export default function AcademyPage() {
             <div className="academy-no-print mb-4 flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-white">
-                  Certificate preview
+                  {t("academyCertificatePreview")}
                 </p>
                 <p className="mt-1 text-xs text-gray-400">
-                  Sample design · Not an issued credential
+                  {t("academySampleNotIssued")}
                 </p>
               </div>
               <button
@@ -1891,43 +1891,43 @@ export default function AcademyPage() {
 
                   <div className="mx-auto mt-5 flex max-w-xl items-center gap-3 sm:mt-6">
                     <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#b79b56] to-[#b79b56]" />
-                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a713c] sm:text-xs">Certificate of</span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a713c] sm:text-xs">{t("academyCertificateOf")}</span>
                     <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#b79b56] to-[#b79b56]" />
                   </div>
 
                   <h2 className="mt-2 font-serif text-3xl font-bold tracking-wide text-[#1b3554] sm:text-5xl">
-                    Achievement
+                    {t("academyAchievement")}
                   </h2>
                   <p className="mt-2 font-serif text-sm italic text-[#61748b] sm:text-lg">
-                    Learning · Practice · Progress
+                    {t("academyLearningPractice")}
                   </p>
 
                   <p className="mx-auto mt-5 max-w-2xl text-[11px] leading-6 text-[#526b88] sm:mt-6 sm:text-sm sm:leading-7">
-                    This preview illustrates the VEXORA Academy certificate style for eligible learning programs. Official credentials are issued only after completion requirements and approval are verified.
+                    {t("academyCertificateExplanation")}
                   </p>
 
                   <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.28em] text-[#8a713c] sm:mt-6 sm:text-xs">
-                    PROUDLY PRESENTED TO
+                    {t("academyPresentedTo")}
                   </p>
 
                   <p className="mx-auto mt-2 max-w-2xl break-words font-serif text-2xl italic text-[#1b3554] sm:mt-3 sm:text-4xl">
-                    {learnerName.trim() || "Your Name Here"}
+                    {learnerName.trim() || t("academyYourName")}
                   </p>
                   <div className="mx-auto mt-3 h-px w-2/3 max-w-md bg-gradient-to-r from-transparent via-[#b79b56] to-transparent" />
 
                   <div className="mx-auto mt-6 grid max-w-xl grid-cols-2 gap-6 sm:mt-8 sm:gap-10">
                     <div className="border-t border-[#b5a477] pt-2.5">
-                      <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-[#526b88] sm:text-[10px]">Academic Director</p>
-                      <p className="mt-1 text-[8px] text-[#7188a3] sm:text-[10px]">Signature upon official issue</p>
+                      <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-[#526b88] sm:text-[10px]">{t("academyAcademicDirector")}</p>
+                      <p className="mt-1 text-[8px] text-[#7188a3] sm:text-[10px]">{t("academySignatureNote")}</p>
                     </div>
                     <div className="border-t border-[#b5a477] pt-2.5">
-                      <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-[#526b88] sm:text-[10px]">Credential reference</p>
-                      <p className="mt-1 font-mono text-[8px] text-[#7188a3] sm:text-[10px]">PREVIEW · NOT ISSUED</p>
+                      <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-[#526b88] sm:text-[10px]">{t("academyCredentialRef")}</p>
+                      <p className="mt-1 font-mono text-[8px] text-[#7188a3] sm:text-[10px]">{t("academyPreviewNotIssued")}</p>
                     </div>
                   </div>
 
                   <p className="mt-6 text-[8px] font-bold uppercase tracking-[0.2em] text-[#8a713c] sm:mt-8 sm:text-[10px]">
-                    SAMPLE PREVIEW · NOT A VALID CREDENTIAL
+                    {t("academyInvalidCredential")}
                   </p>
                 </div>
               </div>
@@ -1939,7 +1939,7 @@ export default function AcademyPage() {
                 onClick={() => setCertificateOpen(false)}
                 className="academy-button academy-focus rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-gray-200 hover:bg-white/[0.05]"
               >
-                Close preview
+                {t("academyClosePreview")}
               </button>
               <button
                 type="button"
