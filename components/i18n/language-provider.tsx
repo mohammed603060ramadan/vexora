@@ -2853,6 +2853,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "inquiryPhoneSource": "الهاتف",
     "settingsImportantPreview": "تنبيه: تغيير حالة عنصر أو إزالته يؤثر على معاينة الإعدادات فقط. لا ينشئ مسارات جديدة ولا يغيّر القائمة الجانبية أو يفرض صلاحيات داخل التطبيق.",
     "settingsVersion": "الإعدادات v1.1",
+    "registrationBackHome": "العودة إلى VEXORA",
+    "registrationFullNamePlaceholder": "اسمك بالكامل",
+    "registrationCountryPlaceholder": "بلدك",
+    "registrationCompanyOptional": "اسم الشركة (اختياري)",
   },
   "en": {
     "language": "Language",
@@ -5703,6 +5707,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "inquiryPhoneSource": "Phone",
     "settingsImportantPreview": "Important: toggling or removing an item changes this settings preview only. It does not create routes, change the sidebar, or enforce permissions in the application.",
     "settingsVersion": "Settings v1.1",
+    "registrationBackHome": "Back to VEXORA",
+    "registrationFullNamePlaceholder": "Your full name",
+    "registrationCountryPlaceholder": "Your country",
+    "registrationCompanyOptional": "Company name (optional)",
   },
   "fr": {
     "language": "Langue",
@@ -8553,6 +8561,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "inquiryPhoneSource": "Téléphone",
     "settingsImportantPreview": "Important : activer ou supprimer un élément ne modifie que cet aperçu des paramètres. Cela ne crée pas de routes, ne change pas la barre latérale et n’applique pas les autorisations dans l’application.",
     "settingsVersion": "Paramètres v1.1",
+    "registrationBackHome": "Retour à VEXORA",
+    "registrationFullNamePlaceholder": "Votre nom complet",
+    "registrationCountryPlaceholder": "Votre pays",
+    "registrationCompanyOptional": "Nom de l’entreprise (facultatif)",
   },
   "de": {
     "language": "Sprache",
@@ -11403,6 +11415,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "inquiryPhoneSource": "Telefon",
     "settingsImportantPreview": "Wichtig: Das Aktivieren oder Entfernen eines Elements ändert nur diese Einstellungs-Vorschau. Es erstellt keine Routen, ändert nicht die Seitenleiste und setzt keine Berechtigungen in der Anwendung durch.",
     "settingsVersion": "Einstellungen v1.1",
+    "registrationBackHome": "Zurück zu VEXORA",
+    "registrationFullNamePlaceholder": "Ihr vollständiger Name",
+    "registrationCountryPlaceholder": "Ihr Land",
+    "registrationCompanyOptional": "Firmenname (optional)",
   },
   "es": {
     "language": "Idioma",
@@ -14252,6 +14268,10 @@ const messages: Record<Locale, Record<string, string>> = {
     "inquiryPhoneSource": "Teléfono",
     "settingsImportantPreview": "Importante: activar o quitar un elemento solo cambia esta vista previa de configuración. No crea rutas, no modifica la barra lateral ni aplica permisos en la aplicación.",
     "settingsVersion": "Configuración v1.1",
+    "registrationBackHome": "Volver a VEXORA",
+    "registrationFullNamePlaceholder": "Tu nombre completo",
+    "registrationCountryPlaceholder": "Tu país",
+    "registrationCompanyOptional": "Nombre de la empresa (opcional)",
   }
 };
 type LanguageContextValue = { locale: Locale; dir: "rtl" | "ltr"; setLocale: (locale: Locale) => void; t: (key: string) => string };
